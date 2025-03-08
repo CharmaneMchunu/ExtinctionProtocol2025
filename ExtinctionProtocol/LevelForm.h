@@ -1,0 +1,201 @@
+#pragma once
+#include "Question.h"
+#include "global.h"
+#include "QuestionForm.h"
+
+namespace ExtinctionProtocol {
+
+	using namespace System;
+	using namespace System::ComponentModel;
+	using namespace System::Collections;
+	using namespace System::Windows::Forms;
+	using namespace System::Data;
+	using namespace System::Drawing;
+
+	/// <summary>
+	/// Summary for MyForm
+	/// </summary>
+	public ref class LevelForm : public System::Windows::Forms::Form
+	{
+	public:
+		LevelForm(void)
+		{
+			InitializeComponent();
+			//
+			//TODO: Add the constructor code here
+			//
+		}
+
+	protected:
+		/// <summary>
+		/// Clean up any resources being used.
+		/// </summary>
+		~LevelForm()
+		{
+			if (components)
+			{
+				delete components;
+			}
+		}
+	public: System::Windows::Forms::Label^ lblLevel;
+
+
+	private: System::Windows::Forms::Button^ button1;
+
+	public: System::Windows::Forms::Label^ lblStoryline;
+	public: System::Windows::Forms::PictureBox^ pbxLevel;
+	private: System::Windows::Forms::Timer^ tmrStory;
+	public:
+
+	public:
+
+	private: System::ComponentModel::IContainer^ components;
+	protected:
+
+	private:
+		/// <summary>
+		/// Required designer variable.
+		/// </summary>
+
+
+#pragma region Windows Form Designer generated code
+		/// <summary>
+		/// Required method for Designer support - do not modify
+		/// the contents of this method with the code editor.
+		/// </summary>
+		void InitializeComponent(void)
+		{
+			this->components = (gcnew System::ComponentModel::Container());
+			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(LevelForm::typeid));
+			this->lblLevel = (gcnew System::Windows::Forms::Label());
+			this->button1 = (gcnew System::Windows::Forms::Button());
+			this->lblStoryline = (gcnew System::Windows::Forms::Label());
+			this->pbxLevel = (gcnew System::Windows::Forms::PictureBox());
+			this->tmrStory = (gcnew System::Windows::Forms::Timer(this->components));
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxLevel))->BeginInit();
+			this->SuspendLayout();
+			// 
+			// lblLevel
+			// 
+			this->lblLevel->Anchor = System::Windows::Forms::AnchorStyles::Top;
+			this->lblLevel->AutoSize = true;
+			this->lblLevel->BackColor = System::Drawing::Color::Black;
+			this->lblLevel->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 24, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->lblLevel->ForeColor = System::Drawing::Color::White;
+			this->lblLevel->Location = System::Drawing::Point(389, 19);
+			this->lblLevel->Name = L"lblLevel";
+			this->lblLevel->Size = System::Drawing::Size(87, 37);
+			this->lblLevel->TabIndex = 0;
+			this->lblLevel->Text = L"Lvl 1";
+			// 
+			// button1
+			// 
+			this->button1->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
+			this->button1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 17, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->button1->Location = System::Drawing::Point(347, 485);
+			this->button1->Name = L"button1";
+			this->button1->Size = System::Drawing::Size(188, 56);
+			this->button1->TabIndex = 3;
+			this->button1->Text = L"Begin";
+			this->button1->UseVisualStyleBackColor = true;
+			this->button1->Visible = false;
+			this->button1->Click += gcnew System::EventHandler(this, &LevelForm::button1_Click);
+			// 
+			// lblStoryline
+			// 
+			this->lblStoryline->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Left)
+				| System::Windows::Forms::AnchorStyles::Right));
+			this->lblStoryline->BackColor = System::Drawing::Color::Black;
+			this->lblStoryline->BorderStyle = System::Windows::Forms::BorderStyle::Fixed3D;
+			this->lblStoryline->Font = (gcnew System::Drawing::Font(L"Segoe UI", 18, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->lblStoryline->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(128)),
+				static_cast<System::Int32>(static_cast<System::Byte>(0)));
+			this->lblStoryline->Location = System::Drawing::Point(100, 424);
+			this->lblStoryline->Name = L"lblStoryline";
+			this->lblStoryline->Size = System::Drawing::Size(684, 155);
+			this->lblStoryline->TabIndex = 4;
+			this->lblStoryline->Text = L"(Story line)";
+			this->lblStoryline->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
+			this->lblStoryline->Visible = false;
+			// 
+			// pbxLevel
+			// 
+			this->pbxLevel->Dock = System::Windows::Forms::DockStyle::Fill;
+			this->pbxLevel->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxLevel.Image")));
+			this->pbxLevel->Location = System::Drawing::Point(0, 0);
+			this->pbxLevel->Name = L"pbxLevel";
+			this->pbxLevel->Size = System::Drawing::Size(887, 597);
+			this->pbxLevel->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
+			this->pbxLevel->TabIndex = 5;
+			this->pbxLevel->TabStop = false;
+			this->pbxLevel->Click += gcnew System::EventHandler(this, &LevelForm::button1_Click);
+			this->pbxLevel->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &LevelForm::pbxLevel_Paint);
+			// 
+			// tmrStory
+			// 
+			this->tmrStory->Enabled = true;
+			this->tmrStory->Interval = 1000;
+			this->tmrStory->Tick += gcnew System::EventHandler(this, &LevelForm::tmrStory_Tick);
+			// 
+			// LevelForm
+			// 
+			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			this->BackColor = System::Drawing::Color::White;
+			this->ClientSize = System::Drawing::Size(887, 597);
+			this->Controls->Add(this->button1);
+			this->Controls->Add(this->lblLevel);
+			this->Controls->Add(this->lblStoryline);
+			this->Controls->Add(this->pbxLevel);
+			this->DoubleBuffered = true;
+			this->ForeColor = System::Drawing::SystemColors::ControlText;
+			this->Name = L"LevelForm";
+			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
+			this->Text = L"Level";
+			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
+			this->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &LevelForm::LevelForm_Paint);
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxLevel))->EndInit();
+			this->ResumeLayout(false);
+			this->PerformLayout();
+
+		}
+#pragma endregion
+	private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (chapters[currLevel].hasNextQuestion()) {
+			Question currQues = chapters[currLevel].getNextQuestion();
+
+			QuestionForm^ secondForm = gcnew QuestionForm();
+			secondForm->pbxQuestion->Image = Image::FromFile(gcnew String(currQues.getImagePath().c_str()));
+			secondForm->lblQuestion->Text = gcnew String(currQues.getText().c_str());
+			
+			int index = 3;
+			for (Option queOpts: currQues.getOptions()) {
+				secondForm->gbxOptions->Controls[index]->Text = gcnew String(queOpts.getText().c_str());
+				secondForm->gbxOptions->Controls[index]->Visible = true;
+				index--;
+			}
+			
+			this->Hide();
+			secondForm->Show();
+		}
+		else {
+			this->Close();
+			loadNextLevel();
+		}
+	}
+
+private: System::Void LevelForm_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
+
+}
+private: System::Void pbxLevel_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
+
+}
+private: System::Void tmrStory_Tick(System::Object^ sender, System::EventArgs^ e) {
+	lblStoryline->Visible = true;
+	tmrStory->Enabled = false;
+}
+};
+}

@@ -1,0 +1,393 @@
+#pragma once
+#include "Question.h"
+#include "global.h"
+
+namespace ExtinctionProtocol {
+
+	using namespace System;
+	using namespace System::ComponentModel;
+	using namespace System::Collections;
+	using namespace System::Windows::Forms;
+	using namespace System::Data;
+	using namespace System::Drawing;
+
+	/// <summary>
+	/// Summary for QuestionForm
+	/// </summary>
+	public ref class QuestionForm : public System::Windows::Forms::Form
+	{
+	public:
+		QuestionForm(void)
+		{
+			InitializeComponent();
+			//
+			//TODO: Add the constructor code here
+			//
+		}
+
+		void loadQuestion() {
+			QuestionForm^ secondForm = this; // Points to the current form
+			
+			secondForm->lblQuestion->Visible = false;
+			secondForm->gbxOptions->Visible = false;
+			secondForm->tmrQuestion->Enabled = true;
+			secondForm->tmrOptions->Enabled = true;
+
+			Question currQues = chapters[currLevel].getNextQuestion(); // Gets next question from the level class
+
+			secondForm->pbxQuestion->Image = Image::FromFile(gcnew String(currQues.getImagePath().c_str())); // Changes background image to correspond with the question's image
+			secondForm->lblQuestion->Text = gcnew String(currQues.getText().c_str()); // Changes question displayed on the label
+
+			RadioButton^ rb;
+			for each (Control ^ ctrl in gbxOptions->Controls) { // Changes visibility of the radio buttons in gbxOptions to false
+				rb = dynamic_cast<RadioButton^>(ctrl);
+				rb->Visible = false;
+			}
+
+			int index = 3;
+			for (Option queOpts : currQues.getOptions()) { // Loops through the options of the current question
+				secondForm->gbxOptions->Controls[index]->Text = gcnew String(queOpts.getText().c_str()); // Changes the radio button's text at the specified index to the option's text
+				secondForm->gbxOptions->Controls[index]->Visible = true; // Changes visibility of the radio button if op
+
+				index--;
+			}
+		}
+
+	protected:
+		/// <summary>
+		/// Clean up any resources being used.
+		/// </summary>
+		~QuestionForm()
+		{
+			if (components)
+			{
+				delete components;
+			}
+		}
+	private: System::Windows::Forms::PictureBox^ pictureBox1;
+	public: System::Windows::Forms::PictureBox^ pbxQuestion;
+	private: System::Windows::Forms::Panel^ panel1;
+	public:
+	private: System::Windows::Forms::Panel^ panel2;
+	public: System::Windows::Forms::Label^ lblQuestion;
+	private:
+	public: System::Windows::Forms::PictureBox^ pbxQuestions;
+	public: System::Windows::Forms::GroupBox^ gbxOptions;
+
+	public: System::Windows::Forms::RadioButton^ rdbOpt4;
+	private:
+	public: System::Windows::Forms::RadioButton^ rdbOpt3;
+	public: System::Windows::Forms::RadioButton^ rdbOpt2;
+	public: System::Windows::Forms::RadioButton^ rdbOpt1;
+	private: System::Windows::Forms::Timer^ tmrQuestion;
+	private: System::Windows::Forms::Timer^ tmrOptions;
+	private: System::ComponentModel::IContainer^ components;
+	private: System::Windows::Forms::PictureBox^ pbxTimer;
+	private: System::Windows::Forms::Panel^ pnlTextDialog;
+	private: System::Windows::Forms::PictureBox^ pbxDialogImage;
+
+	public:	 
+	private: RadioButton^ selectedOpt;
+
+	protected:
+
+	private:
+		/// <summary>
+		/// Required designer variable.
+		/// </summary>
+
+
+#pragma region Windows Form Designer generated code
+		/// <summary>
+		/// Required method for Designer support - do not modify
+		/// the contents of this method with the code editor.
+		/// </summary>
+		void InitializeComponent(void)
+		{
+			this->components = (gcnew System::ComponentModel::Container());
+			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(QuestionForm::typeid));
+			this->pictureBox1 = (gcnew System::Windows::Forms::PictureBox());
+			this->pbxQuestion = (gcnew System::Windows::Forms::PictureBox());
+			this->panel1 = (gcnew System::Windows::Forms::Panel());
+			this->panel2 = (gcnew System::Windows::Forms::Panel());
+			this->lblQuestion = (gcnew System::Windows::Forms::Label());
+			this->pbxQuestions = (gcnew System::Windows::Forms::PictureBox());
+			this->gbxOptions = (gcnew System::Windows::Forms::GroupBox());
+			this->rdbOpt4 = (gcnew System::Windows::Forms::RadioButton());
+			this->rdbOpt3 = (gcnew System::Windows::Forms::RadioButton());
+			this->rdbOpt2 = (gcnew System::Windows::Forms::RadioButton());
+			this->rdbOpt1 = (gcnew System::Windows::Forms::RadioButton());
+			this->tmrQuestion = (gcnew System::Windows::Forms::Timer(this->components));
+			this->tmrOptions = (gcnew System::Windows::Forms::Timer(this->components));
+			this->pbxTimer = (gcnew System::Windows::Forms::PictureBox());
+			this->pnlTextDialog = (gcnew System::Windows::Forms::Panel());
+			this->pbxDialogImage = (gcnew System::Windows::Forms::PictureBox());
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxQuestion))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxQuestions))->BeginInit();
+			this->gbxOptions->SuspendLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxTimer))->BeginInit();
+			this->pnlTextDialog->SuspendLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxDialogImage))->BeginInit();
+			this->SuspendLayout();
+			// 
+			// pictureBox1
+			// 
+			this->pictureBox1->Dock = System::Windows::Forms::DockStyle::Fill;
+			this->pictureBox1->Location = System::Drawing::Point(0, 0);
+			this->pictureBox1->Name = L"pictureBox1";
+			this->pictureBox1->Size = System::Drawing::Size(887, 597);
+			this->pictureBox1->TabIndex = 0;
+			this->pictureBox1->TabStop = false;
+			// 
+			// pbxQuestion
+			// 
+			this->pbxQuestion->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxQuestion.BackgroundImage")));
+			this->pbxQuestion->BackgroundImageLayout = System::Windows::Forms::ImageLayout::None;
+			this->pbxQuestion->Dock = System::Windows::Forms::DockStyle::Fill;
+			this->pbxQuestion->Location = System::Drawing::Point(0, 0);
+			this->pbxQuestion->Name = L"pbxQuestion";
+			this->pbxQuestion->Size = System::Drawing::Size(887, 597);
+			this->pbxQuestion->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
+			this->pbxQuestion->TabIndex = 1;
+			this->pbxQuestion->TabStop = false;
+			this->pbxQuestion->Click += gcnew System::EventHandler(this, &QuestionForm::pbxQuestion_Click);
+			// 
+			// panel1
+			// 
+			this->panel1->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
+			this->panel1->BackColor = System::Drawing::Color::Aqua;
+			this->panel1->Location = System::Drawing::Point(661, 19);
+			this->panel1->Name = L"panel1";
+			this->panel1->Size = System::Drawing::Size(140, 15);
+			this->panel1->TabIndex = 2;
+			// 
+			// panel2
+			// 
+			this->panel2->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
+			this->panel2->BackColor = System::Drawing::Color::Red;
+			this->panel2->Location = System::Drawing::Point(661, 49);
+			this->panel2->Name = L"panel2";
+			this->panel2->Size = System::Drawing::Size(208, 15);
+			this->panel2->TabIndex = 3;
+			// 
+			// lblQuestion
+			// 
+			this->lblQuestion->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
+				| System::Windows::Forms::AnchorStyles::Right));
+			this->lblQuestion->BackColor = System::Drawing::Color::Transparent;
+			this->lblQuestion->Font = (gcnew System::Drawing::Font(L"Segoe UI", 18, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->lblQuestion->Location = System::Drawing::Point(98, 238);
+			this->lblQuestion->Name = L"lblQuestion";
+			this->lblQuestion->Size = System::Drawing::Size(713, 83);
+			this->lblQuestion->TabIndex = 4;
+			this->lblQuestion->Text = L"Question";
+			this->lblQuestion->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
+			this->lblQuestion->Visible = false;
+			// 
+			// pbxQuestions
+			// 
+			this->pbxQuestions->Dock = System::Windows::Forms::DockStyle::Fill;
+			this->pbxQuestions->Location = System::Drawing::Point(0, 0);
+			this->pbxQuestions->Name = L"pbxQuestions";
+			this->pbxQuestions->Size = System::Drawing::Size(887, 597);
+			this->pbxQuestions->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
+			this->pbxQuestions->TabIndex = 5;
+			this->pbxQuestions->TabStop = false;
+			// 
+			// gbxOptions
+			// 
+			this->gbxOptions->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Left)
+				| System::Windows::Forms::AnchorStyles::Right));
+			this->gbxOptions->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"gbxOptions.BackgroundImage")));
+			this->gbxOptions->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+			this->gbxOptions->Controls->Add(this->rdbOpt4);
+			this->gbxOptions->Controls->Add(this->rdbOpt3);
+			this->gbxOptions->Controls->Add(this->rdbOpt2);
+			this->gbxOptions->Controls->Add(this->rdbOpt1);
+			this->gbxOptions->Location = System::Drawing::Point(238, 371);
+			this->gbxOptions->Name = L"gbxOptions";
+			this->gbxOptions->Size = System::Drawing::Size(453, 151);
+			this->gbxOptions->TabIndex = 6;
+			this->gbxOptions->TabStop = false;
+			this->gbxOptions->Visible = false;
+			// 
+			// rdbOpt4
+			// 
+			this->rdbOpt4->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Right));
+			this->rdbOpt4->AutoSize = true;
+			this->rdbOpt4->FlatAppearance->CheckedBackColor = System::Drawing::Color::Red;
+			this->rdbOpt4->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 16, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->rdbOpt4->Location = System::Drawing::Point(274, 99);
+			this->rdbOpt4->Name = L"rdbOpt4";
+			this->rdbOpt4->Size = System::Drawing::Size(153, 30);
+			this->rdbOpt4->TabIndex = 3;
+			this->rdbOpt4->TabStop = true;
+			this->rdbOpt4->Text = L"radioButton4";
+			this->rdbOpt4->UseVisualStyleBackColor = true;
+			this->rdbOpt4->Visible = false;
+			this->rdbOpt4->Click += gcnew System::EventHandler(this, &QuestionForm::rdbOpt1_CheckedChanged);
+			// 
+			// rdbOpt3
+			// 
+			this->rdbOpt3->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Left));
+			this->rdbOpt3->AutoSize = true;
+			this->rdbOpt3->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 16, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->rdbOpt3->Location = System::Drawing::Point(33, 99);
+			this->rdbOpt3->Name = L"rdbOpt3";
+			this->rdbOpt3->Size = System::Drawing::Size(153, 30);
+			this->rdbOpt3->TabIndex = 2;
+			this->rdbOpt3->TabStop = true;
+			this->rdbOpt3->Text = L"radioButton3";
+			this->rdbOpt3->UseVisualStyleBackColor = true;
+			this->rdbOpt3->Visible = false;
+			this->rdbOpt3->CheckedChanged += gcnew System::EventHandler(this, &QuestionForm::rdbOpt1_CheckedChanged);
+			// 
+			// rdbOpt2
+			// 
+			this->rdbOpt2->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
+			this->rdbOpt2->AutoSize = true;
+			this->rdbOpt2->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 16, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->rdbOpt2->Location = System::Drawing::Point(274, 19);
+			this->rdbOpt2->Name = L"rdbOpt2";
+			this->rdbOpt2->Size = System::Drawing::Size(153, 30);
+			this->rdbOpt2->TabIndex = 1;
+			this->rdbOpt2->TabStop = true;
+			this->rdbOpt2->Text = L"radioButton2";
+			this->rdbOpt2->UseVisualStyleBackColor = true;
+			this->rdbOpt2->Visible = false;
+			this->rdbOpt2->CheckedChanged += gcnew System::EventHandler(this, &QuestionForm::rdbOpt1_CheckedChanged);
+			// 
+			// rdbOpt1
+			// 
+			this->rdbOpt1->AutoSize = true;
+			this->rdbOpt1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 16, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->rdbOpt1->Location = System::Drawing::Point(33, 29);
+			this->rdbOpt1->Name = L"rdbOpt1";
+			this->rdbOpt1->Size = System::Drawing::Size(153, 30);
+			this->rdbOpt1->TabIndex = 0;
+			this->rdbOpt1->TabStop = true;
+			this->rdbOpt1->Text = L"radioButton1";
+			this->rdbOpt1->UseVisualStyleBackColor = true;
+			this->rdbOpt1->Visible = false;
+			this->rdbOpt1->CheckedChanged += gcnew System::EventHandler(this, &QuestionForm::rdbOpt1_CheckedChanged);
+			// 
+			// tmrQuestion
+			// 
+			this->tmrQuestion->Enabled = true;
+			this->tmrQuestion->Interval = 1200;
+			this->tmrQuestion->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrQuestion_Tick);
+			// 
+			// tmrOptions
+			// 
+			this->tmrOptions->Enabled = true;
+			this->tmrOptions->Interval = 2000;
+			this->tmrOptions->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrOptions_Tick);
+			// 
+			// pbxTimer
+			// 
+			this->pbxTimer->Anchor = System::Windows::Forms::AnchorStyles::Top;
+			this->pbxTimer->Location = System::Drawing::Point(426, 12);
+			this->pbxTimer->Name = L"pbxTimer";
+			this->pbxTimer->Size = System::Drawing::Size(52, 51);
+			this->pbxTimer->TabIndex = 7;
+			this->pbxTimer->TabStop = false;
+			// 
+			// pnlTextDialog
+			// 
+			this->pnlTextDialog->Controls->Add(this->pbxDialogImage);
+			this->pnlTextDialog->Dock = System::Windows::Forms::DockStyle::Fill;
+			this->pnlTextDialog->Location = System::Drawing::Point(0, 0);
+			this->pnlTextDialog->Name = L"pnlTextDialog";
+			this->pnlTextDialog->Size = System::Drawing::Size(887, 597);
+			this->pnlTextDialog->TabIndex = 8;
+			this->pnlTextDialog->Visible = false;
+			// 
+			// pbxDialogImage
+			// 
+			this->pbxDialogImage->Dock = System::Windows::Forms::DockStyle::Fill;
+			this->pbxDialogImage->Location = System::Drawing::Point(0, 0);
+			this->pbxDialogImage->Name = L"pbxDialogImage";
+			this->pbxDialogImage->Size = System::Drawing::Size(887, 597);
+			this->pbxDialogImage->TabIndex = 0;
+			this->pbxDialogImage->TabStop = false;
+			// 
+			// QuestionForm
+			// 
+			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			this->ClientSize = System::Drawing::Size(887, 597);
+			this->Controls->Add(this->pnlTextDialog);
+			this->Controls->Add(this->pbxTimer);
+			this->Controls->Add(this->gbxOptions);
+			this->Controls->Add(this->lblQuestion);
+			this->Controls->Add(this->panel2);
+			this->Controls->Add(this->panel1);
+			this->Controls->Add(this->pbxQuestion);
+			this->Controls->Add(this->pictureBox1);
+			this->Controls->Add(this->pbxQuestions);
+			this->Name = L"QuestionForm";
+			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
+			this->Text = L"Questions";
+			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxQuestion))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxQuestions))->EndInit();
+			this->gbxOptions->ResumeLayout(false);
+			this->gbxOptions->PerformLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxTimer))->EndInit();
+			this->pnlTextDialog->ResumeLayout(false);
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxDialogImage))->EndInit();
+			this->ResumeLayout(false);
+
+		}
+#pragma endregion
+
+private: System::Void tmrQuestion_Tick(System::Object^ sender, System::EventArgs^ e) {
+	lblQuestion->Visible = true;
+	tmrQuestion->Enabled = false;
+}
+
+private: System::Void tmrOptions_Tick(System::Object^ sender, System::EventArgs^ e) {
+	gbxOptions->Visible = true;
+	tmrOptions->Enabled = false;
+}
+
+private: System::Void pbxQuestion_Click(System::Object^ sender, System::EventArgs^ e) {
+	int selIndex = 4;
+	RadioButton^ rb;
+	for each (Control ^ ctrl in gbxOptions->Controls) {
+		selIndex--;
+		rb = dynamic_cast<RadioButton^>(ctrl);
+		if (rb->Checked) {
+			if (chapters[currLevel].questions[currQuestion].options[selIndex].isCorrectAns()) {
+				// Add code to adjust add fuel if in level 1
+			}
+			else {
+				// Add code to decrease fuel if in level 2
+			}
+
+			rb->Checked = false;
+			if (chapters[currLevel].hasNextQuestion()) {
+				loadQuestion();
+			}
+			else {
+				this->Close();
+				loadNextLevel();
+			}
+			break;
+		}
+	}
+}
+
+private: System::Void rdbOpt1_CheckedChanged(System::Object^ sender, System::EventArgs^ e) {
+
+}
+
+};
+}
