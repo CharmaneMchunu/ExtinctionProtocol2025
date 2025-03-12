@@ -35,6 +35,7 @@ namespace ExtinctionProtocol {
 
 			Question currQues = chapters[currLevel].getNextQuestion(); // Gets next question from the level class
 
+			secondForm->BackgroundImage = Image::FromFile(gcnew String(currQues.getImagePath().c_str())); // Changes background image to correspond with the question's image
 			secondForm->pbxQuestion->Image = Image::FromFile(gcnew String(currQues.getImagePath().c_str())); // Changes background image to correspond with the question's image
 			secondForm->lblQuestion->Text = gcnew String(currQues.getText().c_str()); // Changes question displayed on the label
 
@@ -46,11 +47,17 @@ namespace ExtinctionProtocol {
 
 			int index = 3;
 			for (Option queOpts : currQues.getOptions()) { // Loops through the options of the current question
+				secondForm->gbxOptions->Controls[index]->Visible = true; // Changes visibility of the radio button if option at index exists
 				secondForm->gbxOptions->Controls[index]->Text = gcnew String(queOpts.getText().c_str()); // Changes the radio button's text at the specified index to the option's text
-				secondForm->gbxOptions->Controls[index]->Visible = true; // Changes visibility of the radio button if op
-
+				secondForm->gbxOptions->Controls[index]->Visible = true;
 				index--;
 			}
+
+			lbltime->Text = "00:15";
+			lbltime->ForeColor = Color::White;
+			tmrDecreTime->Enabled = false;
+			queTime = 15;
+			tmrDecreTime->Enabled = true;
 		}
 
 	protected:
@@ -85,6 +92,10 @@ namespace ExtinctionProtocol {
 	private: System::Windows::Forms::PictureBox^ pbxTimer;
 	private: System::Windows::Forms::Panel^ pnlTextDialog;
 	private: System::Windows::Forms::PictureBox^ pbxDialogImage;
+	private: System::Windows::Forms::Label^ lbltime;
+	public: System::Windows::Forms::Timer^ tmrDecreTime;
+	public: int queTime;
+
 
 	public:	 
 	private: RadioButton^ selectedOpt;
@@ -122,6 +133,8 @@ namespace ExtinctionProtocol {
 			this->pbxTimer = (gcnew System::Windows::Forms::PictureBox());
 			this->pnlTextDialog = (gcnew System::Windows::Forms::Panel());
 			this->pbxDialogImage = (gcnew System::Windows::Forms::PictureBox());
+			this->lbltime = (gcnew System::Windows::Forms::Label());
+			this->tmrDecreTime = (gcnew System::Windows::Forms::Timer(this->components));
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxQuestion))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxQuestions))->BeginInit();
@@ -145,6 +158,7 @@ namespace ExtinctionProtocol {
 			this->pbxQuestion->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxQuestion.BackgroundImage")));
 			this->pbxQuestion->BackgroundImageLayout = System::Windows::Forms::ImageLayout::None;
 			this->pbxQuestion->Dock = System::Windows::Forms::DockStyle::Fill;
+			this->pbxQuestion->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxQuestion.Image")));
 			this->pbxQuestion->Location = System::Drawing::Point(0, 0);
 			this->pbxQuestion->Name = L"pbxQuestion";
 			this->pbxQuestion->Size = System::Drawing::Size(887, 597);
@@ -157,7 +171,7 @@ namespace ExtinctionProtocol {
 			// 
 			this->panel1->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
 			this->panel1->BackColor = System::Drawing::Color::Aqua;
-			this->panel1->Location = System::Drawing::Point(661, 19);
+			this->panel1->Location = System::Drawing::Point(661, 16);
 			this->panel1->Name = L"panel1";
 			this->panel1->Size = System::Drawing::Size(140, 15);
 			this->panel1->TabIndex = 2;
@@ -176,11 +190,13 @@ namespace ExtinctionProtocol {
 			this->lblQuestion->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
 				| System::Windows::Forms::AnchorStyles::Right));
 			this->lblQuestion->BackColor = System::Drawing::Color::Transparent;
-			this->lblQuestion->Font = (gcnew System::Drawing::Font(L"Segoe UI", 18, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->lblQuestion->Font = (gcnew System::Drawing::Font(L"Segoe UI", 20, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblQuestion->Location = System::Drawing::Point(98, 238);
+			this->lblQuestion->ForeColor = System::Drawing::Color::White;
+			this->lblQuestion->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"lblQuestion.Image")));
+			this->lblQuestion->Location = System::Drawing::Point(163, 238);
 			this->lblQuestion->Name = L"lblQuestion";
-			this->lblQuestion->Size = System::Drawing::Size(713, 83);
+			this->lblQuestion->Size = System::Drawing::Size(579, 83);
 			this->lblQuestion->TabIndex = 4;
 			this->lblQuestion->Text = L"Question";
 			this->lblQuestion->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
@@ -200,15 +216,16 @@ namespace ExtinctionProtocol {
 			// 
 			this->gbxOptions->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Left)
 				| System::Windows::Forms::AnchorStyles::Right));
+			this->gbxOptions->BackColor = System::Drawing::Color::Transparent;
 			this->gbxOptions->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"gbxOptions.BackgroundImage")));
 			this->gbxOptions->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->gbxOptions->Controls->Add(this->rdbOpt4);
 			this->gbxOptions->Controls->Add(this->rdbOpt3);
 			this->gbxOptions->Controls->Add(this->rdbOpt2);
 			this->gbxOptions->Controls->Add(this->rdbOpt1);
-			this->gbxOptions->Location = System::Drawing::Point(238, 371);
+			this->gbxOptions->Location = System::Drawing::Point(259, 371);
 			this->gbxOptions->Name = L"gbxOptions";
-			this->gbxOptions->Size = System::Drawing::Size(453, 151);
+			this->gbxOptions->Size = System::Drawing::Size(387, 151);
 			this->gbxOptions->TabIndex = 6;
 			this->gbxOptions->TabStop = false;
 			this->gbxOptions->Visible = false;
@@ -217,12 +234,14 @@ namespace ExtinctionProtocol {
 			// 
 			this->rdbOpt4->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Right));
 			this->rdbOpt4->AutoSize = true;
+			this->rdbOpt4->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->rdbOpt4->FlatAppearance->CheckedBackColor = System::Drawing::Color::Red;
-			this->rdbOpt4->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 16, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->rdbOpt4->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 19, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->rdbOpt4->Location = System::Drawing::Point(274, 99);
+			this->rdbOpt4->ForeColor = System::Drawing::Color::White;
+			this->rdbOpt4->Location = System::Drawing::Point(186, 95);
 			this->rdbOpt4->Name = L"rdbOpt4";
-			this->rdbOpt4->Size = System::Drawing::Size(153, 30);
+			this->rdbOpt4->Size = System::Drawing::Size(175, 34);
 			this->rdbOpt4->TabIndex = 3;
 			this->rdbOpt4->TabStop = true;
 			this->rdbOpt4->Text = L"radioButton4";
@@ -234,11 +253,13 @@ namespace ExtinctionProtocol {
 			// 
 			this->rdbOpt3->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Left));
 			this->rdbOpt3->AutoSize = true;
-			this->rdbOpt3->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 16, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->rdbOpt3->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+			this->rdbOpt3->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 19, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->rdbOpt3->Location = System::Drawing::Point(33, 99);
+			this->rdbOpt3->ForeColor = System::Drawing::Color::White;
+			this->rdbOpt3->Location = System::Drawing::Point(33, 95);
 			this->rdbOpt3->Name = L"rdbOpt3";
-			this->rdbOpt3->Size = System::Drawing::Size(153, 30);
+			this->rdbOpt3->Size = System::Drawing::Size(175, 34);
 			this->rdbOpt3->TabIndex = 2;
 			this->rdbOpt3->TabStop = true;
 			this->rdbOpt3->Text = L"radioButton3";
@@ -250,11 +271,13 @@ namespace ExtinctionProtocol {
 			// 
 			this->rdbOpt2->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
 			this->rdbOpt2->AutoSize = true;
-			this->rdbOpt2->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 16, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->rdbOpt2->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+			this->rdbOpt2->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 19, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->rdbOpt2->Location = System::Drawing::Point(274, 19);
+			this->rdbOpt2->ForeColor = System::Drawing::Color::White;
+			this->rdbOpt2->Location = System::Drawing::Point(186, 29);
 			this->rdbOpt2->Name = L"rdbOpt2";
-			this->rdbOpt2->Size = System::Drawing::Size(153, 30);
+			this->rdbOpt2->Size = System::Drawing::Size(175, 34);
 			this->rdbOpt2->TabIndex = 1;
 			this->rdbOpt2->TabStop = true;
 			this->rdbOpt2->Text = L"radioButton2";
@@ -265,11 +288,13 @@ namespace ExtinctionProtocol {
 			// rdbOpt1
 			// 
 			this->rdbOpt1->AutoSize = true;
-			this->rdbOpt1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 16, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->rdbOpt1->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+			this->rdbOpt1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 19, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
+			this->rdbOpt1->ForeColor = System::Drawing::Color::White;
 			this->rdbOpt1->Location = System::Drawing::Point(33, 29);
 			this->rdbOpt1->Name = L"rdbOpt1";
-			this->rdbOpt1->Size = System::Drawing::Size(153, 30);
+			this->rdbOpt1->Size = System::Drawing::Size(175, 34);
 			this->rdbOpt1->TabIndex = 0;
 			this->rdbOpt1->TabStop = true;
 			this->rdbOpt1->Text = L"radioButton1";
@@ -286,23 +311,25 @@ namespace ExtinctionProtocol {
 			// tmrOptions
 			// 
 			this->tmrOptions->Enabled = true;
-			this->tmrOptions->Interval = 2000;
+			this->tmrOptions->Interval = 1750;
 			this->tmrOptions->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrOptions_Tick);
 			// 
 			// pbxTimer
 			// 
 			this->pbxTimer->Anchor = System::Windows::Forms::AnchorStyles::Top;
-			this->pbxTimer->Location = System::Drawing::Point(426, 12);
+			this->pbxTimer->BackColor = System::Drawing::Color::Transparent;
+			this->pbxTimer->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxTimer.Image")));
+			this->pbxTimer->Location = System::Drawing::Point(426, 16);
 			this->pbxTimer->Name = L"pbxTimer";
-			this->pbxTimer->Size = System::Drawing::Size(52, 51);
+			this->pbxTimer->Size = System::Drawing::Size(41, 42);
+			this->pbxTimer->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
 			this->pbxTimer->TabIndex = 7;
 			this->pbxTimer->TabStop = false;
 			// 
 			// pnlTextDialog
 			// 
 			this->pnlTextDialog->Controls->Add(this->pbxDialogImage);
-			this->pnlTextDialog->Dock = System::Windows::Forms::DockStyle::Fill;
-			this->pnlTextDialog->Location = System::Drawing::Point(0, 0);
+			this->pnlTextDialog->Location = System::Drawing::Point(200, 1000);
 			this->pnlTextDialog->Name = L"pnlTextDialog";
 			this->pnlTextDialog->Size = System::Drawing::Size(887, 597);
 			this->pnlTextDialog->TabIndex = 8;
@@ -317,11 +344,35 @@ namespace ExtinctionProtocol {
 			this->pbxDialogImage->TabIndex = 0;
 			this->pbxDialogImage->TabStop = false;
 			// 
+			// lbltime
+			// 
+			this->lbltime->Anchor = System::Windows::Forms::AnchorStyles::Top;
+			this->lbltime->AutoSize = true;
+			this->lbltime->BackColor = System::Drawing::Color::Transparent;
+			this->lbltime->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 18, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->lbltime->ForeColor = System::Drawing::Color::White;
+			this->lbltime->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"lbltime.Image")));
+			this->lbltime->Location = System::Drawing::Point(409, 71);
+			this->lbltime->Name = L"lbltime";
+			this->lbltime->Size = System::Drawing::Size(76, 29);
+			this->lbltime->TabIndex = 9;
+			this->lbltime->Text = L"00:15";
+			// 
+			// tmrDecreTime
+			// 
+			this->tmrDecreTime->Enabled = true;
+			this->tmrDecreTime->Interval = 1000;
+			this->tmrDecreTime->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrDecreTime_Tick);
+			// 
 			// QuestionForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			this->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"$this.BackgroundImage")));
+			this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->ClientSize = System::Drawing::Size(887, 597);
+			this->Controls->Add(this->lbltime);
 			this->Controls->Add(this->pnlTextDialog);
 			this->Controls->Add(this->pbxTimer);
 			this->Controls->Add(this->gbxOptions);
@@ -331,10 +382,12 @@ namespace ExtinctionProtocol {
 			this->Controls->Add(this->pbxQuestion);
 			this->Controls->Add(this->pictureBox1);
 			this->Controls->Add(this->pbxQuestions);
+			this->DoubleBuffered = true;
 			this->Name = L"QuestionForm";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"Questions";
 			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
+			this->Click += gcnew System::EventHandler(this, &QuestionForm::pbxQuestion_Click);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->EndInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxQuestion))->EndInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxQuestions))->EndInit();
@@ -344,6 +397,7 @@ namespace ExtinctionProtocol {
 			this->pnlTextDialog->ResumeLayout(false);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxDialogImage))->EndInit();
 			this->ResumeLayout(false);
+			this->PerformLayout();
 
 		}
 #pragma endregion
@@ -365,7 +419,7 @@ private: System::Void pbxQuestion_Click(System::Object^ sender, System::EventArg
 		selIndex--;
 		rb = dynamic_cast<RadioButton^>(ctrl);
 		if (rb->Checked) {
-			if (chapters[currLevel].questions[currQuestion].options[selIndex].isCorrectAns()) {
+			if (chapters[currLevel].getQuestionAt(currQuestion).getOptionAt(selIndex).isCorrectAns()) {
 				// Add code to adjust add fuel if in level 1
 			}
 			else {
@@ -386,8 +440,30 @@ private: System::Void pbxQuestion_Click(System::Object^ sender, System::EventArg
 }
 
 private: System::Void rdbOpt1_CheckedChanged(System::Object^ sender, System::EventArgs^ e) {
-
+	selectedOpt = dynamic_cast<RadioButton^>(sender);
 }
 
+private: System::Void tmrDecreTime_Tick(System::Object^ sender, System::EventArgs^ e) {
+	queTime--;
+
+	if (queTime < 10) {
+		lbltime->ForeColor = Color::Red;
+		lbltime->Text = gcnew String("00:0" + queTime);
+	}
+	else {
+		lbltime->ForeColor = Color::White;
+		lbltime->Text = gcnew String("00:" + queTime);
+	}
+
+	if (queTime == 0) {
+		tmrDecreTime->Enabled = false;
+		if (selectedOpt) {
+			pbxQuestion_Click(sender, e);
+		}
+		else {
+			MessageBox::Show("You lose!!");
+		}
+	}
+}
 };
 }

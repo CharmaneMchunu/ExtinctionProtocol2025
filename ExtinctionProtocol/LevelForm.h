@@ -79,13 +79,14 @@ namespace ExtinctionProtocol {
 			// 
 			this->lblLevel->Anchor = System::Windows::Forms::AnchorStyles::Top;
 			this->lblLevel->AutoSize = true;
-			this->lblLevel->BackColor = System::Drawing::Color::Black;
-			this->lblLevel->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 24, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			this->lblLevel->BackColor = System::Drawing::Color::Transparent;
+			this->lblLevel->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 28, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->lblLevel->ForeColor = System::Drawing::Color::White;
-			this->lblLevel->Location = System::Drawing::Point(389, 19);
+			this->lblLevel->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"lblLevel.Image")));
+			this->lblLevel->Location = System::Drawing::Point(382, 18);
 			this->lblLevel->Name = L"lblLevel";
-			this->lblLevel->Size = System::Drawing::Size(87, 37);
+			this->lblLevel->Size = System::Drawing::Size(105, 44);
 			this->lblLevel->TabIndex = 0;
 			this->lblLevel->Text = L"Lvl 1";
 			// 
@@ -107,15 +108,15 @@ namespace ExtinctionProtocol {
 			// 
 			this->lblStoryline->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Left)
 				| System::Windows::Forms::AnchorStyles::Right));
-			this->lblStoryline->BackColor = System::Drawing::Color::Black;
+			this->lblStoryline->BackColor = System::Drawing::Color::Transparent;
 			this->lblStoryline->BorderStyle = System::Windows::Forms::BorderStyle::Fixed3D;
 			this->lblStoryline->Font = (gcnew System::Drawing::Font(L"Segoe UI", 18, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblStoryline->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(128)),
-				static_cast<System::Int32>(static_cast<System::Byte>(0)));
-			this->lblStoryline->Location = System::Drawing::Point(100, 424);
+			this->lblStoryline->ForeColor = System::Drawing::Color::White;
+			this->lblStoryline->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"lblStoryline.Image")));
+			this->lblStoryline->Location = System::Drawing::Point(133, 369);
 			this->lblStoryline->Name = L"lblStoryline";
-			this->lblStoryline->Size = System::Drawing::Size(684, 155);
+			this->lblStoryline->Size = System::Drawing::Size(620, 210);
 			this->lblStoryline->TabIndex = 4;
 			this->lblStoryline->Text = L"(Story line)";
 			this->lblStoryline->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
@@ -145,6 +146,7 @@ namespace ExtinctionProtocol {
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::White;
+			this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->ClientSize = System::Drawing::Size(887, 597);
 			this->Controls->Add(this->button1);
 			this->Controls->Add(this->lblLevel);
@@ -168,6 +170,7 @@ namespace ExtinctionProtocol {
 			Question currQues = chapters[currLevel].getNextQuestion();
 
 			QuestionForm^ secondForm = gcnew QuestionForm();
+			secondForm->BackgroundImage = Image::FromFile(gcnew String(currQues.getImagePath().c_str()));
 			secondForm->pbxQuestion->Image = Image::FromFile(gcnew String(currQues.getImagePath().c_str()));
 			secondForm->lblQuestion->Text = gcnew String(currQues.getText().c_str());
 			
@@ -179,6 +182,8 @@ namespace ExtinctionProtocol {
 			}
 			
 			this->Hide();
+			secondForm->queTime = 15;
+			secondForm->tmrDecreTime->Enabled = true;
 			secondForm->Show();
 		}
 		else {
