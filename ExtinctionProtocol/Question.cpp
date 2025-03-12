@@ -13,6 +13,13 @@ namespace ExtinctionProtocol {
 		return queImagePath;
 	}
 
+	Option Question::getOptionAt(int index) {
+		options.shrink_to_fit();
+		if (index > -1 && index < options.size()) {
+			return options[index];
+		}
+	}
+
 	vector<Option> Question::getOptions() {
 		return options;
 	}

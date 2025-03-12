@@ -21,6 +21,13 @@ namespace ExtinctionProtocol {
 		return false;
 	}
 
+	Question Level::getQuestionAt(int index) {
+		questions.shrink_to_fit();
+		if (index > -1 && index < questions.size()) {
+			return questions[index];
+		}
+	}
+
 	Question Level::getNextQuestion() {
 		if (hasNextQuestion()) {
 			currQuestion++;

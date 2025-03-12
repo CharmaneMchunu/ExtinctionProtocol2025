@@ -10,13 +10,14 @@ namespace ExtinctionProtocol {
 	{
 	private:
 		string storyLine;
+		vector<Question> questions;
 
 	public:
 		Level() { storyLine = "Extinction Protocol"; questions = {}; }
 		Level(string newStoryLine, vector<Question> newQuestions);
-		vector<Question> questions;
 		string getStoryLine();
 		bool hasNextQuestion(); // Checks if more questions exists
+		Question getQuestionAt(int index);
 		Question getNextQuestion(); // Gets the next question
 	};
 }
