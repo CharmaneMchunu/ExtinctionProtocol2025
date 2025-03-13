@@ -99,6 +99,7 @@ namespace ExtinctionProtocol {
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"Extinction Protocol";
 			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
+			this->Load += gcnew System::EventHandler(this, &MainForm::MainForm_Load);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->EndInit();
 			this->ResumeLayout(false);
 
@@ -106,9 +107,19 @@ namespace ExtinctionProtocol {
 #pragma endregion
 	
 	private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
+
+		// Play button click sound synchronously
+		System::Media::SoundPlayer^ clickSound = gcnew System::Media::SoundPlayer("buttonClickSound.wav");
+		clickSound->PlaySync(); // Play the sound synchronously (blocks until sound finishes)
+
 		this->Hide();
 		GameInfo^ secondForm = gcnew GameInfo();
 		secondForm->Show();
 	}
-	};
+	private: System::Void MainForm_Load(System::Object^ sender, System::EventArgs^ e) {
+		// Path to the background sound
+		System::Media::SoundPlayer^ backgroundSound = gcnew System::Media::SoundPlayer("mainBackground.wav");
+		backgroundSound->PlayLooping(); // Play the background sound in a loop
+	}
+};
 }

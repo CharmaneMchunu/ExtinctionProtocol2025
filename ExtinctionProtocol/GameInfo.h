@@ -119,9 +119,13 @@ namespace ExtinctionProtocol {
 		}
 #pragma endregion
 	private: System::Void GameInfo_Load(System::Object^ sender, System::EventArgs^ e) {
+		// Path to the background sound
+		System::Media::SoundPlayer^ backgroundSound = gcnew System::Media::SoundPlayer("IntroSound.wav");
+		backgroundSound->PlayLooping(); // Play the background sound in a loop
 	}
 
 	private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
+		
 		this->Close();
 		LevelForm^ secondForm = gcnew LevelForm();
 		string scurlevel = "Lvl " + std::to_string(currLevel + 1);
