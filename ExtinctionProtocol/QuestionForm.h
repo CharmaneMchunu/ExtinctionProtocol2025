@@ -1,6 +1,7 @@
 #pragma once
 #include "Question.h"
 #include "global.h"
+#include "FuelBar.h"
 
 namespace ExtinctionProtocol {
 
@@ -23,6 +24,43 @@ namespace ExtinctionProtocol {
 			//
 			//TODO: Add the constructor code here
 			//
+			this->panel2->Visible = true;
+
+			fuelBar = gcnew FuelBar();
+			fuelBar->MaxFuel = 8;  // Full bar = 8 units 
+		
+			if (currLevel == 0) {
+				fuelBar->CurrentFuel = 0;  // Start empty for Level 1
+			}
+			else {
+				fuelBar->CurrentFuel = previousFuel;  // Keep fuel for next levels
+			}
+			fuelBar->Location = Point(661, 49);  // Adjust position
+			fuelBar->UpdateAppearance(); 
+			fuelBar->Dock = DockStyle::Left;
+
+			this->panel2->Controls->Clear();  // Remove anything inside panel2
+			this->panel2->Controls->Add(fuelBar);
+
+			// Create "Out of Fuel" label (hidden initially)
+			outOfFuelLabel = gcnew Label();
+			outOfFuelLabel->Text = "You're out of fuel!!";
+			outOfFuelLabel->Font = gcnew Drawing::Font("Segoe UI",40, FontStyle::Bold);
+			outOfFuelLabel->ForeColor = Color::Red;
+			outOfFuelLabel->BackColor = Color::Black;
+			outOfFuelLabel->Size = Drawing::Size(300, 50);
+			outOfFuelLabel->Location = Point(270, 280);
+			outOfFuelLabel->Visible = false;
+			this->Controls->Add(outOfFuelLabel);
+
+			// Create restart button (hidden initially)
+			restartButton = gcnew Button();
+			restartButton->Text = "Restart";
+			restartButton->Size = Drawing::Size(100, 50);
+			restartButton->Location = Point(350, 350);
+			restartButton->Visible = false;
+			restartButton->Click += gcnew EventHandler(this, &QuestionForm::OnRestartButtonClick);
+			this->Controls->Add(restartButton);
 		}
 
 		void loadQuestion() {
@@ -71,6 +109,10 @@ namespace ExtinctionProtocol {
 				delete components;
 			}
 		}
+	public: FuelBar^ fuelBar;
+	private:Button^ restartButton;
+	private:Label^ outOfFuelLabel;
+	private:static int previousFuel;
 	private: System::Windows::Forms::PictureBox^ pictureBox1;
 	public: System::Windows::Forms::PictureBox^ pbxQuestion;
 	private: System::Windows::Forms::Panel^ panel1;
@@ -179,7 +221,7 @@ namespace ExtinctionProtocol {
 			// panel2
 			// 
 			this->panel2->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
-			this->panel2->BackColor = System::Drawing::Color::Red;
+			this->panel2->BackColor = System::Drawing::Color::LightGray;
 			this->panel2->Location = System::Drawing::Point(661, 49);
 			this->panel2->Name = L"panel2";
 			this->panel2->Size = System::Drawing::Size(208, 15);
@@ -400,6 +442,24 @@ namespace ExtinctionProtocol {
 			this->PerformLayout();
 
 		}
+		// Method to handle fuel depletion
+		void HandleFuelDepletion() {
+			if (fuelBar->CurrentFuel == 0) {
+				outOfFuelLabel->Visible = true;
+				restartButton->Visible = true;
+			}
+		}
+
+		// Event handler for restart button click
+		void OnRestartButtonClick(Object^ sender, EventArgs^ e) {
+			restartButton->Visible = false;
+			outOfFuelLabel->Visible = false;
+			fuelBar->CurrentFuel = 0; // Reset fuel to 0%
+			fuelBar->UpdateAppearance();
+			previousFuel = 0;
+			loadQuestion();
+		}
+
 #pragma endregion
 
 private: System::Void tmrQuestion_Tick(System::Object^ sender, System::EventArgs^ e) {
@@ -420,19 +480,39 @@ private: System::Void pbxQuestion_Click(System::Object^ sender, System::EventArg
 		rb = dynamic_cast<RadioButton^>(ctrl);
 		if (rb->Checked) {
 			if (chapters[currLevel].getQuestionAt(currQuestion).getOptionAt(selIndex).isCorrectAns()) {
-				// Add code to adjust add fuel if in level 1
+				// Level 1: Increase fuel for correct answers
+				if (currLevel == 0) {
+					++(*this->fuelBar); 
+				}
 			}
 			else {
-				// Add code to decrease fuel if in level 2
+				// Level 1 & 2: Decrease fuel for wrong answers
+				if (currLevel == 0 || currLevel == 1) {
+					--(*this->fuelBar); 
+				}
+			}
+
+			// If fuel reaches 0, show "Out of Fuel" and Restart Button
+			if (fuelBar->CurrentFuel == 0) {
+				outOfFuelLabel->Visible = true;
+				restartButton->Visible = true;
+				this->Invalidate();
+			}
+
+			// Level 3: Hide the fuel bar
+			if (currLevel == 2) {
+				this->fuelBar->Visible = false;
 			}
 
 			rb->Checked = false;
-			if (chapters[currLevel].hasNextQuestion()) {
-				loadQuestion();
+			// If this is the last question in the level, save fuel and load the next level
+			if (!chapters[currLevel].hasNextQuestion()) {
+				previousFuel = fuelBar->CurrentFuel; // Save current fuel for next level
+				this->Close(); // Close current form
+				loadNextLevel(); // Start next level
 			}
 			else {
-				this->Close();
-				loadNextLevel();
+				loadQuestion(); // Load the next question
 			}
 			break;
 		}

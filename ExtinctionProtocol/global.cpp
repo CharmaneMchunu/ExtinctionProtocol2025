@@ -69,6 +69,8 @@ void loadNextLevel() {
 
 		secondForm->Show();
 	}
+	
+
 	else {
 		// Add Code to display players final score/results
 	}
