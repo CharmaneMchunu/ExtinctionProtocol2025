@@ -133,6 +133,7 @@
     <ClCompile Include="TransparentLabel.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="FuelBar.h" />
     <ClInclude Include="GameInfo.h">
       <FileType>CppForm</FileType>
     </ClInclude>
