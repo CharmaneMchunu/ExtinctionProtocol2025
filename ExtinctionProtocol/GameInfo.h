@@ -156,13 +156,7 @@ namespace ExtinctionProtocol {
 
 	private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
 		this->Close();
-		LevelForm^ secondForm = gcnew LevelForm();
-		string scurlevel = "Lvl " + std::to_string(currLevel + 1);
-
-		secondForm->lblLevel->Text = gcnew System::String(scurlevel.c_str());
-		secondForm->lblStoryline->Text = gcnew System::String(chapters[currLevel].getStoryLine().c_str());
-
-		secondForm->Show();
+		loadNextLevel();
 	}
 	};
 }

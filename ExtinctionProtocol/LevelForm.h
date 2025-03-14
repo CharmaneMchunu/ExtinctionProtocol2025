@@ -114,9 +114,9 @@ namespace ExtinctionProtocol {
 				static_cast<System::Byte>(0)));
 			this->lblStoryline->ForeColor = System::Drawing::Color::White;
 			this->lblStoryline->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"lblStoryline.Image")));
-			this->lblStoryline->Location = System::Drawing::Point(133, 369);
+			this->lblStoryline->Location = System::Drawing::Point(180, 359);
 			this->lblStoryline->Name = L"lblStoryline";
-			this->lblStoryline->Size = System::Drawing::Size(620, 210);
+			this->lblStoryline->Size = System::Drawing::Size(536, 210);
 			this->lblStoryline->TabIndex = 4;
 			this->lblStoryline->Text = L"(Story line)";
 			this->lblStoryline->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
@@ -176,12 +176,14 @@ namespace ExtinctionProtocol {
 			
 			int index = 3;
 			for (Option queOpts: currQues.getOptions()) {
+				secondForm->gbxOptions->Controls[index]->Visible = true;
 				secondForm->gbxOptions->Controls[index]->Text = gcnew String(queOpts.getText().c_str());
 				secondForm->gbxOptions->Controls[index]->Visible = true;
 				index--;
 			}
 			
 			this->Hide();
+			secondForm->pnlOxygen->Width = oxyLevel.getOxygenLevel();
 			secondForm->queTime = 15;
 			secondForm->tmrDecreTime->Enabled = true;
 			secondForm->Show();

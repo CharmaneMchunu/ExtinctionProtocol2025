@@ -5,8 +5,9 @@ using namespace std;
 using namespace ExtinctionProtocol;
 using namespace System::Drawing;
 
-int currLevel = 0; // variable to index current level
+int currLevel = -1; // variable to index current level
 int currQuestion = -1; // variable to index current question of a level
+Oxygen oxyLevel = Oxygen();
 
 Option opt1 = Option("True", "Images/Lv3 Question 5 A.png", true);
 Option opt2 = Option("False", "Images/Lv3 Question 5 B.png", false);
@@ -51,26 +52,26 @@ Option opt26 = Option("False", "Images/Lv3 Question 5 B.png", false);
 Question que8 = Question("Taking a scientist who can find resources on other planets will be beneficial.", "Images/Lv3 Question 1.png", { opt25, opt26 }, "TF");
 
 
-Level lev1 = Level("The year is 2098 and earth is dying . The skies are red , the oceans are boiling and the cities are in ruins.", {que1, que2, que3, que4, que5, que6, que7, que8 });
+Level lev1 = Level("The year is 2098 and earth is dying . The skies are red , the oceans are boiling and the cities are in ruins.", { que1, que2, que3, que4, que5, que6, que7, que8 });
 Level lev2 = Level("Up,up and away.. So long farewell Earth", { que1, que2, que3 });
 Level lev3 = Level("Mayday, mayday!!! We're about to crash", { que1, que2, que3 });
 Level chapters[3] = {lev1, lev2, lev3}; // Initializers levels into an array
 
 void loadNextLevel() {
-	if (currLevel < 3) {
+	if (currLevel < 2) {
 		currLevel++;
-		currQuestion = 0;
+		currQuestion = -1;
+
 		LevelForm^ secondForm = gcnew LevelForm();
 		string scurlevel = "Lvl " + std::to_string(currLevel + 1);
 
+		secondForm->BackgroundImage = Image::FromFile("Images/Level " + (currLevel + 1) + ".png");
 		secondForm->pbxLevel->Image = Image::FromFile("Images/Level "+(currLevel + 1)+".png"); // Changes levelform background image to correspond to levels theme image
 		secondForm->lblLevel->Text = gcnew System::String(scurlevel.c_str());
 		secondForm->lblStoryline->Text = gcnew System::String(chapters[currLevel].getStoryLine().c_str()); // Changes text to correspond with level's story line
 
 		secondForm->Show();
 	}
-	
-
 	else {
 		// Add Code to display players final score/results
 	}

@@ -121,7 +121,8 @@ namespace ExtinctionProtocol {
 	private:static int previousFuel;
 	private: System::Windows::Forms::PictureBox^ pictureBox1;
 	public: System::Windows::Forms::PictureBox^ pbxQuestion;
-	private: System::Windows::Forms::Panel^ panel1;
+	public: System::Windows::Forms::Panel^ pnlOxygen;
+	private: System::Windows::Forms::Panel^ pnlOxyback;
 	public:
 	private: System::Windows::Forms::Panel^ panel2;
 	public: System::Windows::Forms::Label^ lblQuestion;
@@ -170,7 +171,8 @@ namespace ExtinctionProtocol {
 			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(QuestionForm::typeid));
 			this->pictureBox1 = (gcnew System::Windows::Forms::PictureBox());
 			this->pbxQuestion = (gcnew System::Windows::Forms::PictureBox());
-			this->panel1 = (gcnew System::Windows::Forms::Panel());
+			this->pnlOxygen = (gcnew System::Windows::Forms::Panel());
+			this->pnlOxyback = (gcnew System::Windows::Forms::Panel());
 			this->panel2 = (gcnew System::Windows::Forms::Panel());
 			this->lblQuestion = (gcnew System::Windows::Forms::Label());
 			this->pbxQuestions = (gcnew System::Windows::Forms::PictureBox());
@@ -188,6 +190,7 @@ namespace ExtinctionProtocol {
 			this->tmrDecreTime = (gcnew System::Windows::Forms::Timer(this->components));
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxQuestion))->BeginInit();
+			this->pnlOxyback->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxQuestions))->BeginInit();
 			this->gbxOptions->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxTimer))->BeginInit();
@@ -218,14 +221,24 @@ namespace ExtinctionProtocol {
 			this->pbxQuestion->TabStop = false;
 			this->pbxQuestion->Click += gcnew System::EventHandler(this, &QuestionForm::pbxQuestion_Click);
 			// 
-			// panel1
+			// pnlOxygen
 			// 
-			this->panel1->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
-			this->panel1->BackColor = System::Drawing::Color::Aqua;
-			this->panel1->Location = System::Drawing::Point(661, 16);
-			this->panel1->Name = L"panel1";
-			this->panel1->Size = System::Drawing::Size(140, 15);
-			this->panel1->TabIndex = 2;
+			this->pnlOxygen->BackColor = System::Drawing::Color::Aqua;
+			this->pnlOxygen->Dock = System::Windows::Forms::DockStyle::Left;
+			this->pnlOxygen->Location = System::Drawing::Point(0, 0);
+			this->pnlOxygen->Name = L"pnlOxygen";
+			this->pnlOxygen->Size = System::Drawing::Size(81, 15);
+			this->pnlOxygen->TabIndex = 2;
+			// 
+			// pnlOxyback
+			// 
+			this->pnlOxyback->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
+			this->pnlOxyback->BackColor = System::Drawing::Color::LightGray;
+			this->pnlOxyback->Controls->Add(this->pnlOxygen);
+			this->pnlOxyback->Location = System::Drawing::Point(661, 16);
+			this->pnlOxyback->Name = L"pnlOxyback";
+			this->pnlOxyback->Size = System::Drawing::Size(208, 15);
+			this->pnlOxyback->TabIndex = 3;
 			// 
 			// panel2
 			// 
@@ -283,14 +296,14 @@ namespace ExtinctionProtocol {
 			// 
 			// rdbOpt4
 			// 
-			this->rdbOpt4->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Right));
+			this->rdbOpt4->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Left));
 			this->rdbOpt4->AutoSize = true;
 			this->rdbOpt4->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->rdbOpt4->FlatAppearance->CheckedBackColor = System::Drawing::Color::Red;
 			this->rdbOpt4->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 19, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->rdbOpt4->ForeColor = System::Drawing::Color::White;
-			this->rdbOpt4->Location = System::Drawing::Point(186, 95);
+			this->rdbOpt4->Location = System::Drawing::Point(33, 95);
 			this->rdbOpt4->Name = L"rdbOpt4";
 			this->rdbOpt4->Size = System::Drawing::Size(175, 34);
 			this->rdbOpt4->TabIndex = 3;
@@ -302,13 +315,13 @@ namespace ExtinctionProtocol {
 			// 
 			// rdbOpt3
 			// 
-			this->rdbOpt3->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Left));
+			this->rdbOpt3->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Right));
 			this->rdbOpt3->AutoSize = true;
 			this->rdbOpt3->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->rdbOpt3->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 19, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->rdbOpt3->ForeColor = System::Drawing::Color::White;
-			this->rdbOpt3->Location = System::Drawing::Point(33, 95);
+			this->rdbOpt3->Location = System::Drawing::Point(186, 95);
 			this->rdbOpt3->Name = L"rdbOpt3";
 			this->rdbOpt3->Size = System::Drawing::Size(175, 34);
 			this->rdbOpt3->TabIndex = 2;
@@ -404,7 +417,7 @@ namespace ExtinctionProtocol {
 				static_cast<System::Byte>(0)));
 			this->lbltime->ForeColor = System::Drawing::Color::White;
 			this->lbltime->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"lbltime.Image")));
-			this->lbltime->Location = System::Drawing::Point(409, 71);
+			this->lbltime->Location = System::Drawing::Point(409, 77);
 			this->lbltime->Name = L"lbltime";
 			this->lbltime->Size = System::Drawing::Size(76, 29);
 			this->lbltime->TabIndex = 9;
@@ -441,7 +454,7 @@ namespace ExtinctionProtocol {
 			this->Controls->Add(this->gbxOptions);
 			this->Controls->Add(this->lblQuestion);
 			this->Controls->Add(this->panel2);
-			this->Controls->Add(this->panel1);
+			this->Controls->Add(this->pnlOxyback);
 			this->Controls->Add(this->pbxQuestion);
 			this->Controls->Add(this->pictureBox1);
 			this->Controls->Add(this->pbxQuestions);
@@ -450,9 +463,11 @@ namespace ExtinctionProtocol {
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"Questions";
 			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
+			this->Load += gcnew System::EventHandler(this, &QuestionForm::QuestionForm_Load);
 			this->Click += gcnew System::EventHandler(this, &QuestionForm::pbxQuestion_Click);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->EndInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxQuestion))->EndInit();
+			this->pnlOxyback->ResumeLayout(false);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxQuestions))->EndInit();
 			this->gbxOptions->ResumeLayout(false);
 			this->gbxOptions->PerformLayout();
@@ -505,12 +520,26 @@ private: System::Void pbxQuestion_Click(System::Object^ sender, System::EventArg
 				if (currLevel == 0) {
 					++(*this->fuelBar); 
 				}
+
+				if (currLevel + 1 != 3) {
+					oxyLevel.increaseOxygenLevel(3);
+					pnlOxygen->Width = oxyLevel.getOxygenLevel();
+				}
 			}
 			else {
 				// Level 1 & 2: Decrease fuel for wrong answers
 				if (currLevel == 0 || currLevel == 1) {
 					--(*this->fuelBar); 
 				}
+
+				if (currLevel + 1 != 3) {
+					oxyLevel.decreaseOxygenLevel(12.5);
+					pnlOxygen->Width = oxyLevel.getOxygenLevel();
+				}
+			}
+
+			if (oxyLevel.getOxygenLevel() == 0) {
+				// View restart menu
 			}
 
 			// If fuel reaches 0, show "Out of Fuel" and Restart Button
@@ -518,11 +547,7 @@ private: System::Void pbxQuestion_Click(System::Object^ sender, System::EventArg
 				outOfFuelLabel->Visible = true;
 				restartButton->Visible = true;
 				this->Invalidate();
-			}
-
-			// Level 3: Hide the fuel bar
-			if (currLevel == 2) {
-				this->fuelBar->Visible = false;
+				this->Refresh();
 			}
 
 			rb->Checked = false;
@@ -535,6 +560,7 @@ private: System::Void pbxQuestion_Click(System::Object^ sender, System::EventArg
 			else {
 				loadQuestion(); // Load the next question
 			}
+
 			break;
 		}
 	}
@@ -562,8 +588,16 @@ private: System::Void tmrDecreTime_Tick(System::Object^ sender, System::EventArg
 			pbxQuestion_Click(sender, e);
 		}
 		else {
+			// Replace code to display restart menu
+
 			MessageBox::Show("You lose!!");
 		}
+	}
+}
+private: System::Void QuestionForm_Load(System::Object^ sender, System::EventArgs^ e) {
+	// Level 3: Hide the fuel bar
+	if (currLevel == 2) {
+		this->fuelBar->Visible = false;
 	}
 }
 };
