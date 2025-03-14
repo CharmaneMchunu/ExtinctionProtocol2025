@@ -96,6 +96,12 @@ namespace ExtinctionProtocol {
 			tmrDecreTime->Enabled = false;
 			queTime = 15;
 			tmrDecreTime->Enabled = true;
+			//**increment questionCount before updating progress
+			questionCount++;
+
+			//update progress label
+			int progress = static_cast<int>(( static_cast<double>(questionCount)/totalQuestions) * 100);
+			lblProgress->Text = "Progress: " + progress.ToString() + "%";
 		}
 
 	protected:
@@ -135,7 +141,10 @@ namespace ExtinctionProtocol {
 	private: System::Windows::Forms::Panel^ pnlTextDialog;
 	private: System::Windows::Forms::PictureBox^ pbxDialogImage;
 	private: System::Windows::Forms::Label^ lbltime;
+	private: System::Windows::Forms::Label^ lblProgress;
 	public: System::Windows::Forms::Timer^ tmrDecreTime;
+	private:int questionCount = 0; 
+	private:int totalQuestions = 8;
 	public: int queTime;
 
 
@@ -407,6 +416,18 @@ namespace ExtinctionProtocol {
 			this->tmrDecreTime->Interval = 1000;
 			this->tmrDecreTime->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrDecreTime_Tick);
 			// 
+			// lblProgress
+			this->lblProgress = (gcnew System::Windows::Forms::Label());
+			this->lblProgress->AutoSize = true;
+			this->lblProgress->BackColor = System::Drawing::Color::Transparent;
+			this->lblProgress->Font = (gcnew System::Drawing::Font(L"Segoe UI", 20, System::Drawing::FontStyle::Bold));
+			this->lblProgress->ForeColor = System::Drawing::Color::Cyan;
+			this->lblProgress->Location = System::Drawing::Point(20, 20);
+			this->lblProgress->Name = L"lblProgress";
+			this->lblProgress->Size = System::Drawing::Size(100, 50);
+			this->lblProgress->Text = L"Progress: 0%";
+			this->Controls->Add(this->lblProgress);
+				
 			// QuestionForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
