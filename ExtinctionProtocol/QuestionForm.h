@@ -61,6 +61,21 @@ namespace ExtinctionProtocol {
 			restartButton->Visible = false;
 			restartButton->Click += gcnew EventHandler(this, &QuestionForm::OnRestartButtonClick);
 			this->Controls->Add(restartButton);
+			
+
+			// Create fuel percentage label
+			lblFuelPercentage = gcnew Label();
+			lblFuelPercentage->Font = gcnew Drawing::Font("Segoe UI", 12, FontStyle::Bold);
+			lblFuelPercentage->ForeColor = Color::White;
+			lblFuelPercentage->BackColor = Color::Transparent;
+			lblFuelPercentage->Size = Drawing::Size(50, 20);
+			lblFuelPercentage->Text = "0%";
+			lblFuelPercentage->Location = Point(panel2->Left + 420, panel2->Top);
+			this->Controls->Add(lblFuelPercentage);
+			lblFuelPercentage->BringToFront();
+
+			UpdateFuelPercentage();
+	
 		}
 
 		void loadQuestion() {
@@ -118,6 +133,7 @@ namespace ExtinctionProtocol {
 	public: FuelBar^ fuelBar;
 	private:Button^ restartButton;
 	private:Label^ outOfFuelLabel;
+    private:Label^ lblFuelPercentage;
 	private:static int previousFuel;
 	private: System::Windows::Forms::PictureBox^ pictureBox1;
 	public: System::Windows::Forms::PictureBox^ pbxQuestion;
@@ -476,13 +492,25 @@ namespace ExtinctionProtocol {
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxDialogImage))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
+		}
 
+		// Method to update fuel percentage label
+		void UpdateFuelPercentage() {
+			if (fuelBar->MaxFuel > 0) {
+				double fuelPercentage = (static_cast<double>(fuelBar->CurrentFuel) / fuelBar->MaxFuel) * 100.0;
+				lblFuelPercentage->Text = fuelPercentage.ToString("F1") + "%";    // Show 1 decimal place
+				lblFuelPercentage->ForeColor = fuelBar->BackColor; // Match fuel bar color
+				lblFuelPercentage->BringToFront();
+			}
 		}
 		// Method to handle fuel depletion
 		void HandleFuelDepletion() {
 			if (fuelBar->CurrentFuel == 0) {
 				outOfFuelLabel->Visible = true;
 				restartButton->Visible = true;
+				UpdateFuelPercentage();
+				lblFuelPercentage->BringToFront();
+				
 			}
 		}
 
@@ -494,6 +522,9 @@ namespace ExtinctionProtocol {
 			fuelBar->UpdateAppearance();
 			previousFuel = 0;
 			loadQuestion();
+			UpdateFuelPercentage();
+			lblFuelPercentage->BringToFront();
+		
 		}
 
 #pragma endregion
@@ -519,9 +550,10 @@ private: System::Void pbxQuestion_Click(System::Object^ sender, System::EventArg
 				// Level 1: Increase fuel for correct answers
 				if (currLevel == 0) {
 					++(*this->fuelBar); 
+					UpdateFuelPercentage();
 				}
 
-				if (currLevel + 1 != 3) {
+				if (currLevel  != 0) {
 					oxyLevel.increaseOxygenLevel(3);
 					pnlOxygen->Width = oxyLevel.getOxygenLevel();
 				}
@@ -530,11 +562,13 @@ private: System::Void pbxQuestion_Click(System::Object^ sender, System::EventArg
 				// Level 1 & 2: Decrease fuel for wrong answers
 				if (currLevel == 0 || currLevel == 1) {
 					--(*this->fuelBar); 
+					UpdateFuelPercentage();
 				}
 
-				if (currLevel + 1 != 3) {
-					oxyLevel.decreaseOxygenLevel(12.5);
+				if (currLevel  != 0) {
+					oxyLevel.decreaseOxygenLevel(25);
 					pnlOxygen->Width = oxyLevel.getOxygenLevel();
+
 				}
 			}
 
@@ -598,6 +632,9 @@ private: System::Void QuestionForm_Load(System::Object^ sender, System::EventArg
 	// Level 3: Hide the fuel bar
 	if (currLevel == 2) {
 		this->fuelBar->Visible = false;
+		this->panel2->Visible = false;
+		this->pnlOxygen->Visible = false;
+		this->pnlOxyback->Visible = false;
 	}
 }
 };

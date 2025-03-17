@@ -15,24 +15,23 @@ namespace ExtinctionProtocol {
         // Updates color & width of fuel bar
     public:
         void UpdateAppearance() {
-            float percentage = (maxFuel > 0) ? static_cast<float>(currentFuel) / maxFuel : 0.0f;
+            double percentage = (maxFuel > 0) ? (static_cast<double>(currentFuel) / maxFuel) * 100.0 : 0.0;
 
-            // Set color based on percentage
-            if (percentage == 0.0f) {
-                this->BackColor = Color::Black; // Empty fuel
+            if (percentage == 0.0) {
+                this->BackColor = Color::Black;  // Empty fuel
             }
-            else if (percentage >= 0.8f) {
-                this->BackColor = Color::Green;
+            else if (percentage >= 80.0) {
+                this->BackColor = Color::Green;  // High fuel
             }
-            else if (percentage >= 0.5f) {
-                this->BackColor = Color::Orange;
+            else if (percentage >= 50.0) {
+                this->BackColor = Color::Orange;  // Medium fuel
             }
             else {
-                this->BackColor = Color::Red;
+                this->BackColor = Color::Red;  // Low fuel
             }
 
             // Adjust width dynamically
-            this->Width = static_cast<int>(208 * percentage);
+            this->Width = static_cast<int>(208 * (percentage / 100.0));
             this->Invalidate();
             this->Update();
         }
@@ -41,11 +40,8 @@ namespace ExtinctionProtocol {
             Panel::OnPaint(e);
             Graphics^ g = e->Graphics;
 
-            // Draw fuel bar border
-           // g->DrawRectangle(Pens::Black, 0, 0, this->Width - 1, this->Height - 1);
-
             // Draw filled fuel portion
-            int filledWidth = static_cast<int>(this->Width * (static_cast<float>(currentFuel) / maxFuel));
+            int filledWidth = static_cast<int>(this->Width * (static_cast<double>(currentFuel) / maxFuel));
             g->FillRectangle(gcnew SolidBrush(this->BackColor), 0, 0, filledWidth, this->Height);
         }
 
