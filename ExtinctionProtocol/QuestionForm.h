@@ -461,16 +461,18 @@ private: System::Windows::Forms::Label^ lblLastScore;
 			this->tmrDecreTime->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrDecreTime_Tick);
 			// 
 			// lblProgress
-			// 
+      //
+      this->lblProgress = (gcnew System::Windows::Forms::Label());
 			this->lblProgress->AutoSize = true;
 			this->lblProgress->BackColor = System::Drawing::Color::Transparent;
 			this->lblProgress->Font = (gcnew System::Drawing::Font(L"Segoe UI", 20, System::Drawing::FontStyle::Bold));
 			this->lblProgress->ForeColor = System::Drawing::Color::Cyan;
 			this->lblProgress->Location = System::Drawing::Point(20, 20);
 			this->lblProgress->Name = L"lblProgress";
-			this->lblProgress->Size = System::Drawing::Size(182, 37);
+      this->lblProgress->Size = System::Drawing::Size(182, 37);
 			this->lblProgress->TabIndex = 0;
 			this->lblProgress->Text = L"Progress: 0%";
+			this->Controls->Add(this->lblProgress);
 			// 
 			// pnlRestart
 			// 
@@ -584,7 +586,16 @@ private: System::Windows::Forms::Label^ lblLastScore;
 			this->btnRestart->PerformLayout();
 			this->ResumeLayout(false);
 			this->PerformLayout();
+		}
 
+		// Method to update fuel percentage label
+		void UpdateFuelPercentage() {
+			if (fuelBar->MaxFuel > 0) {
+				double fuelPercentage = (static_cast<double>(fuelBar->CurrentFuel) / fuelBar->MaxFuel) * 100.0;
+				lblFuelPercentage->Text = fuelPercentage.ToString("F1") + "%";    // Show 1 decimal place
+				lblFuelPercentage->ForeColor = fuelBar->BackColor; // Match fuel bar color
+				lblFuelPercentage->BringToFront();
+			}
 		}
 
 		// Method to update fuel percentage label
