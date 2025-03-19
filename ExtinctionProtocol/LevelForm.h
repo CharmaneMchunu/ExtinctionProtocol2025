@@ -45,6 +45,8 @@ namespace ExtinctionProtocol {
 	public: System::Windows::Forms::Label^ lblStoryline;
 	public: System::Windows::Forms::PictureBox^ pbxLevel;
 	private: System::Windows::Forms::Timer^ tmrStory;
+	private: System::Windows::Forms::Panel^ pnlLevelsback;
+
 	public:
 
 	public:
@@ -72,23 +74,24 @@ namespace ExtinctionProtocol {
 			this->lblStoryline = (gcnew System::Windows::Forms::Label());
 			this->pbxLevel = (gcnew System::Windows::Forms::PictureBox());
 			this->tmrStory = (gcnew System::Windows::Forms::Timer(this->components));
+			this->pnlLevelsback = (gcnew System::Windows::Forms::Panel());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxLevel))->BeginInit();
+			this->pnlLevelsback->SuspendLayout();
 			this->SuspendLayout();
 			// 
 			// lblLevel
 			// 
-			this->lblLevel->Anchor = System::Windows::Forms::AnchorStyles::Top;
-			this->lblLevel->AutoSize = true;
 			this->lblLevel->BackColor = System::Drawing::Color::Transparent;
+			this->lblLevel->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->lblLevel->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 28, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->lblLevel->ForeColor = System::Drawing::Color::White;
-			this->lblLevel->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"lblLevel.Image")));
-			this->lblLevel->Location = System::Drawing::Point(382, 18);
+			this->lblLevel->Location = System::Drawing::Point(0, 0);
 			this->lblLevel->Name = L"lblLevel";
-			this->lblLevel->Size = System::Drawing::Size(105, 44);
+			this->lblLevel->Size = System::Drawing::Size(149, 61);
 			this->lblLevel->TabIndex = 0;
 			this->lblLevel->Text = L"Lvl 1";
+			this->lblLevel->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
 			// 
 			// button1
 			// 
@@ -141,6 +144,18 @@ namespace ExtinctionProtocol {
 			this->tmrStory->Interval = 1000;
 			this->tmrStory->Tick += gcnew System::EventHandler(this, &LevelForm::tmrStory_Tick);
 			// 
+			// pnlLevelsback
+			// 
+			this->pnlLevelsback->Anchor = System::Windows::Forms::AnchorStyles::Top;
+			this->pnlLevelsback->BackColor = System::Drawing::Color::Transparent;
+			this->pnlLevelsback->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pnlLevelsback.BackgroundImage")));
+			this->pnlLevelsback->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+			this->pnlLevelsback->Controls->Add(this->lblLevel);
+			this->pnlLevelsback->Location = System::Drawing::Point(358, 54);
+			this->pnlLevelsback->Name = L"pnlLevelsback";
+			this->pnlLevelsback->Size = System::Drawing::Size(149, 61);
+			this->pnlLevelsback->TabIndex = 6;
+			// 
 			// LevelForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
@@ -148,8 +163,8 @@ namespace ExtinctionProtocol {
 			this->BackColor = System::Drawing::Color::White;
 			this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->ClientSize = System::Drawing::Size(887, 597);
+			this->Controls->Add(this->pnlLevelsback);
 			this->Controls->Add(this->button1);
-			this->Controls->Add(this->lblLevel);
 			this->Controls->Add(this->lblStoryline);
 			this->Controls->Add(this->pbxLevel);
 			this->DoubleBuffered = true;
@@ -160,8 +175,8 @@ namespace ExtinctionProtocol {
 			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
 			this->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &LevelForm::LevelForm_Paint);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxLevel))->EndInit();
+			this->pnlLevelsback->ResumeLayout(false);
 			this->ResumeLayout(false);
-			this->PerformLayout();
 
 		}
 #pragma endregion

@@ -2,6 +2,7 @@
 #include "Question.h"
 #include "global.h"
 #include "FuelBar.h"
+#include <string>
 
 namespace ExtinctionProtocol {
 
@@ -48,7 +49,7 @@ namespace ExtinctionProtocol {
 			outOfFuelLabel->Font = gcnew Drawing::Font("Segoe UI",40, FontStyle::Bold);
 			outOfFuelLabel->ForeColor = Color::Red;
 			outOfFuelLabel->BackColor = Color::Black;
-			outOfFuelLabel->Size = Drawing::Size(300, 50);
+			outOfFuelLabel->Size = Drawing::Size(300, 60);
 			outOfFuelLabel->Location = Point(270, 280);
 			outOfFuelLabel->Visible = false;
 			this->Controls->Add(outOfFuelLabel);
@@ -61,6 +62,21 @@ namespace ExtinctionProtocol {
 			restartButton->Visible = false;
 			restartButton->Click += gcnew EventHandler(this, &QuestionForm::OnRestartButtonClick);
 			this->Controls->Add(restartButton);
+			
+
+			// Create fuel percentage label
+			lblFuelPercentage = gcnew Label();
+			lblFuelPercentage->Font = gcnew Drawing::Font("Segoe UI", 12, FontStyle::Bold);
+			lblFuelPercentage->ForeColor = Color::White;
+			lblFuelPercentage->BackColor = Color::Transparent;
+			lblFuelPercentage->Size = Drawing::Size(50, 20);
+			lblFuelPercentage->Text = "0%";
+			lblFuelPercentage->Location = Point(panel2->Left + 420, panel2->Top);
+			this->Controls->Add(lblFuelPercentage);
+			lblFuelPercentage->BringToFront();
+
+			UpdateFuelPercentage();
+	
 		}
 
 		void loadQuestion() {
@@ -96,6 +112,12 @@ namespace ExtinctionProtocol {
 			tmrDecreTime->Enabled = false;
 			queTime = 15;
 			tmrDecreTime->Enabled = true;
+			//**increment questionCount before updating progress
+			questionCount++;
+
+			//update progress label
+			int progress = static_cast<int>(( static_cast<double>(questionCount)/totalQuestions) * 100);
+			lblProgress->Text = "Progress: " + progress.ToString() + "%";
 		}
 
 	protected:
@@ -112,6 +134,7 @@ namespace ExtinctionProtocol {
 	public: FuelBar^ fuelBar;
 	private:Button^ restartButton;
 	private:Label^ outOfFuelLabel;
+    private:Label^ lblFuelPercentage;
 	private:static int previousFuel;
 	private: System::Windows::Forms::PictureBox^ pictureBox1;
 	public: System::Windows::Forms::PictureBox^ pbxQuestion;
@@ -136,8 +159,17 @@ namespace ExtinctionProtocol {
 	private: System::Windows::Forms::Panel^ pnlTextDialog;
 	private: System::Windows::Forms::PictureBox^ pbxDialogImage;
 	private: System::Windows::Forms::Label^ lbltime;
+	private: System::Windows::Forms::Label^ lblProgress;
 	public: System::Windows::Forms::Timer^ tmrDecreTime;
+	private:int questionCount = 0; 
+	private:int totalQuestions = 8;
 	public: int queTime;
+private: System::Windows::Forms::Panel^ pnlRestart;
+public:
+private: System::Windows::Forms::Label^ lblGameState;
+private: System::Windows::Forms::Panel^ btnRestart;
+private: System::Windows::Forms::Label^ label1;
+private: System::Windows::Forms::Label^ lblLastScore;
 
 
 	public:	 
@@ -179,6 +211,12 @@ namespace ExtinctionProtocol {
 			this->pbxDialogImage = (gcnew System::Windows::Forms::PictureBox());
 			this->lbltime = (gcnew System::Windows::Forms::Label());
 			this->tmrDecreTime = (gcnew System::Windows::Forms::Timer(this->components));
+			this->lblProgress = (gcnew System::Windows::Forms::Label());
+			this->pnlRestart = (gcnew System::Windows::Forms::Panel());
+			this->btnRestart = (gcnew System::Windows::Forms::Panel());
+			this->label1 = (gcnew System::Windows::Forms::Label());
+			this->lblLastScore = (gcnew System::Windows::Forms::Label());
+			this->lblGameState = (gcnew System::Windows::Forms::Label());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxQuestion))->BeginInit();
 			this->pnlOxyback->SuspendLayout();
@@ -187,6 +225,8 @@ namespace ExtinctionProtocol {
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxTimer))->BeginInit();
 			this->pnlTextDialog->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxDialogImage))->BeginInit();
+			this->pnlRestart->SuspendLayout();
+			this->btnRestart->SuspendLayout();
 			this->SuspendLayout();
 			// 
 			// pictureBox1
@@ -420,6 +460,89 @@ namespace ExtinctionProtocol {
 			this->tmrDecreTime->Interval = 1000;
 			this->tmrDecreTime->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrDecreTime_Tick);
 			// 
+			// lblProgress
+			// 
+			this->lblProgress->AutoSize = true;
+			this->lblProgress->BackColor = System::Drawing::Color::Transparent;
+			this->lblProgress->Font = (gcnew System::Drawing::Font(L"Segoe UI", 20, System::Drawing::FontStyle::Bold));
+			this->lblProgress->ForeColor = System::Drawing::Color::Cyan;
+			this->lblProgress->Location = System::Drawing::Point(20, 20);
+			this->lblProgress->Name = L"lblProgress";
+			this->lblProgress->Size = System::Drawing::Size(182, 37);
+			this->lblProgress->TabIndex = 0;
+			this->lblProgress->Text = L"Progress: 0%";
+			// 
+			// pnlRestart
+			// 
+			this->pnlRestart->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
+				| System::Windows::Forms::AnchorStyles::Left)
+				| System::Windows::Forms::AnchorStyles::Right));
+			this->pnlRestart->BackColor = System::Drawing::Color::Transparent;
+			this->pnlRestart->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pnlRestart.BackgroundImage")));
+			this->pnlRestart->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+			this->pnlRestart->Controls->Add(this->btnRestart);
+			this->pnlRestart->Controls->Add(this->lblLastScore);
+			this->pnlRestart->Controls->Add(this->lblGameState);
+			this->pnlRestart->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->pnlRestart->Location = System::Drawing::Point(132, 67);
+			this->pnlRestart->Margin = System::Windows::Forms::Padding(10);
+			this->pnlRestart->Name = L"pnlRestart";
+			this->pnlRestart->Size = System::Drawing::Size(638, 476);
+			this->pnlRestart->TabIndex = 10;
+			this->pnlRestart->Visible = false;
+			// 
+			// btnRestart
+			// 
+			this->btnRestart->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
+			this->btnRestart->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnRestart.BackgroundImage")));
+			this->btnRestart->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+			this->btnRestart->Controls->Add(this->label1);
+			this->btnRestart->Location = System::Drawing::Point(211, 335);
+			this->btnRestart->Name = L"btnRestart";
+			this->btnRestart->Size = System::Drawing::Size(196, 98);
+			this->btnRestart->TabIndex = 2;
+			this->btnRestart->Click += gcnew System::EventHandler(this, &QuestionForm::btnRestart_Click);
+			// 
+			// label1
+			// 
+			this->label1->AutoSize = true;
+			this->label1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 17, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->label1->ForeColor = System::Drawing::Color::White;
+			this->label1->Location = System::Drawing::Point(59, 42);
+			this->label1->Name = L"label1";
+			this->label1->Size = System::Drawing::Size(96, 29);
+			this->label1->TabIndex = 0;
+			this->label1->Text = L"Restart";
+			this->label1->Click += gcnew System::EventHandler(this, &QuestionForm::btnRestart_Click);
+			// 
+			// lblLastScore
+			// 
+			this->lblLastScore->Anchor = System::Windows::Forms::AnchorStyles::Top;
+			this->lblLastScore->AutoSize = true;
+			this->lblLastScore->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 30, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->lblLastScore->ForeColor = System::Drawing::Color::Red;
+			this->lblLastScore->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"lblLastScore.Image")));
+			this->lblLastScore->Location = System::Drawing::Point(230, 235);
+			this->lblLastScore->Name = L"lblLastScore";
+			this->lblLastScore->Size = System::Drawing::Size(192, 46);
+			this->lblLastScore->TabIndex = 1;
+			this->lblLastScore->Text = L"Score: 13";
+			// 
+			// lblGameState
+			// 
+			this->lblGameState->Anchor = System::Windows::Forms::AnchorStyles::Top;
+			this->lblGameState->AutoSize = true;
+			this->lblGameState->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 34, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->lblGameState->ForeColor = System::Drawing::Color::White;
+			this->lblGameState->Location = System::Drawing::Point(167, 118);
+			this->lblGameState->Name = L"lblGameState";
+			this->lblGameState->Size = System::Drawing::Size(311, 53);
+			this->lblGameState->TabIndex = 0;
+			this->lblGameState->Text = L"GAME OVER";
+			// 
 			// QuestionForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
@@ -427,6 +550,8 @@ namespace ExtinctionProtocol {
 			this->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"$this.BackgroundImage")));
 			this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->ClientSize = System::Drawing::Size(887, 597);
+			this->Controls->Add(this->pnlRestart);
+			this->Controls->Add(this->lblProgress);
 			this->Controls->Add(this->lbltime);
 			this->Controls->Add(this->pnlTextDialog);
 			this->Controls->Add(this->pbxTimer);
@@ -453,15 +578,33 @@ namespace ExtinctionProtocol {
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxTimer))->EndInit();
 			this->pnlTextDialog->ResumeLayout(false);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxDialogImage))->EndInit();
+			this->pnlRestart->ResumeLayout(false);
+			this->pnlRestart->PerformLayout();
+			this->btnRestart->ResumeLayout(false);
+			this->btnRestart->PerformLayout();
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
+		}
+
+		// Method to update fuel percentage label
+		void UpdateFuelPercentage() {
+			if (fuelBar->MaxFuel > 0) {
+				double fuelPercentage = static_cast<int>((static_cast<double>(fuelBar->CurrentFuel) / fuelBar->MaxFuel) * 100.0);
+				String^ fper = fuelPercentage.ToString() + "%";
+				lblFuelPercentage->Text = fper;    // Show 1 decimal place
+				lblFuelPercentage->ForeColor = fuelBar->BackColor; // Match fuel bar color
+				lblFuelPercentage->BringToFront();
+			}
 		}
 		// Method to handle fuel depletion
 		void HandleFuelDepletion() {
 			if (fuelBar->CurrentFuel == 0) {
 				outOfFuelLabel->Visible = true;
 				restartButton->Visible = true;
+				UpdateFuelPercentage();
+				lblFuelPercentage->BringToFront();
+				
 			}
 		}
 
@@ -473,6 +616,9 @@ namespace ExtinctionProtocol {
 			fuelBar->UpdateAppearance();
 			previousFuel = 0;
 			loadQuestion();
+			UpdateFuelPercentage();
+			lblFuelPercentage->BringToFront();
+		
 		}
 
 #pragma endregion
@@ -488,59 +634,67 @@ private: System::Void tmrOptions_Tick(System::Object^ sender, System::EventArgs^
 }
 
 private: System::Void pbxQuestion_Click(System::Object^ sender, System::EventArgs^ e) {
-	int selIndex = 4;
-	RadioButton^ rb;
-	for each (Control ^ ctrl in gbxOptions->Controls) {
-		selIndex--;
-		rb = dynamic_cast<RadioButton^>(ctrl);
-		if (rb->Checked) {
-			if (chapters[currLevel].getQuestionAt(currQuestion).getOptionAt(selIndex).isCorrectAns()) {
-				// Level 1: Increase fuel for correct answers
-				if (currLevel == 0) {
-					++(*this->fuelBar); 
+	if (pnlRestart->Visible == false) {
+		int selIndex = 4;
+		RadioButton^ rb;
+		for each (Control ^ ctrl in gbxOptions->Controls) {
+			selIndex--;
+			rb = dynamic_cast<RadioButton^>(ctrl);
+			if (rb->Checked) {
+				if (chapters[currLevel].getQuestionAt(currQuestion).getOptionAt(selIndex).isCorrectAns()) {
+					// Level 1: Increase fuel for correct answers
+					if (currLevel == 0) {
+						++(*this->fuelBar);
+						UpdateFuelPercentage();
+					}
+
+					if (currLevel == 1) {	
+						oxyLevel.increaseOxygenLevel(3);
+						pnlOxygen->Width = oxyLevel.getOxygenLevel();
+					}
+				}
+				else {
+					// Level 1 & 2: Decrease fuel for wrong answers
+					if (currLevel == 0 || currLevel == 1) {
+						--(*this->fuelBar);
+						UpdateFuelPercentage();
+					}
+
+					if (currLevel == 1) {
+						oxyLevel.decreaseOxygenLevel(25);
+						pnlOxygen->Width = oxyLevel.getOxygenLevel();
+
+					}
 				}
 
-				if (currLevel + 1 != 3) {
-					oxyLevel.increaseOxygenLevel(3);
-					pnlOxygen->Width = oxyLevel.getOxygenLevel();
-				}
-			}
-			else {
-				// Level 1 & 2: Decrease fuel for wrong answers
-				if (currLevel == 0 || currLevel == 1) {
-					--(*this->fuelBar); 
+				if (oxyLevel.getOxygenLevel() < 2) {
+					// View restart menu
+					pnlRestart->Visible = true;
+					break;
 				}
 
-				if (currLevel + 1 != 3) {
-					oxyLevel.decreaseOxygenLevel(12.5);
-					pnlOxygen->Width = oxyLevel.getOxygenLevel();
+				// If fuel reaches 0, show "Out of Fuel" and Restart Button
+				if (fuelBar->CurrentFuel == 0 && currLevel == 1) {
+					outOfFuelLabel->Visible = true;
+					pnlRestart->Visible = true;
+					break;
 				}
-			}
 
-			if (oxyLevel.getOxygenLevel() == 0) {
-				// View restart menu
-			}
+				rb->Checked = false;
+				// If this is the last question in the level, save fuel and load the next level
+				if (!chapters[currLevel].hasNextQuestion()) {
+					previousFuel = fuelBar->CurrentFuel; // Save current fuel for next level
+					delete selectedOpt;
+					this->Close(); // Close current form
+					loadNextLevel(); // Start next level
+				}
+				else {
+					loadQuestion(); // Load the next question
+					selectedOpt = nullptr;
+				}
 
-			// If fuel reaches 0, show "Out of Fuel" and Restart Button
-			if (fuelBar->CurrentFuel == 0) {
-				outOfFuelLabel->Visible = true;
-				restartButton->Visible = true;
-				this->Invalidate();
-				this->Refresh();
+				break;
 			}
-
-			rb->Checked = false;
-			// If this is the last question in the level, save fuel and load the next level
-			if (!chapters[currLevel].hasNextQuestion()) {
-				previousFuel = fuelBar->CurrentFuel; // Save current fuel for next level
-				this->Close(); // Close current form
-				loadNextLevel(); // Start next level
-			}
-			else {
-				loadQuestion(); // Load the next question
-			}
-
-			break;
 		}
 	}
 }
@@ -550,34 +704,47 @@ private: System::Void rdbOpt1_CheckedChanged(System::Object^ sender, System::Eve
 }
 
 private: System::Void tmrDecreTime_Tick(System::Object^ sender, System::EventArgs^ e) {
-	queTime--;
+	if (pnlRestart->Visible == false) {
+		queTime--;
 
-	if (queTime < 10) {
-		lbltime->ForeColor = Color::Red;
-		lbltime->Text = gcnew String("00:0" + queTime);
-	}
-	else {
-		lbltime->ForeColor = Color::White;
-		lbltime->Text = gcnew String("00:" + queTime);
-	}
-
-	if (queTime == 0) {
-		tmrDecreTime->Enabled = false;
-		if (selectedOpt) {
-			pbxQuestion_Click(sender, e);
+		if (queTime < 10) {
+			lbltime->ForeColor = Color::Red;
+			lbltime->Text = gcnew String("00:0" + queTime);
 		}
 		else {
-			// Replace code to display restart menu
+			lbltime->ForeColor = Color::White;
+			lbltime->Text = gcnew String("00:" + queTime);
+		}
 
-			MessageBox::Show("You lose!!");
+		if (queTime == 0) {
+			tmrDecreTime->Enabled = false;
+			if (selectedOpt != nullptr) {
+				pbxQuestion_Click(sender, e);
+			}
+			else {
+				// Replace code to display restart menu
+				pnlRestart->Visible = true;
+			}
 		}
 	}
 }
+
 private: System::Void QuestionForm_Load(System::Object^ sender, System::EventArgs^ e) {
 	// Level 3: Hide the fuel bar
 	if (currLevel == 2) {
 		this->fuelBar->Visible = false;
+		this->panel2->Visible = false;
+		this->pnlOxygen->Visible = false;
+		this->pnlOxyback->Visible = false;
+		this->lblFuelPercentage->Visible = false;
 	}
+}
+private: System::Void btnRestart_Click(System::Object^ sender, System::EventArgs^ e) {
+	oxyLevel.setOxygenLevel(208);
+	previousFuel = 0;
+	currLevel = -1;
+	this->Close();
+	loadNextLevel();
 }
 };
 }
