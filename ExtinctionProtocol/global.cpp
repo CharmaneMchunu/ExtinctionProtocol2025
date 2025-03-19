@@ -52,7 +52,7 @@ Option opt26 = Option("False", "Images/Lv3 Question 5 B.png", false);
 Question que8 = Question("Taking a scientist who can find resources on other planets will be beneficial.", "Images/Lv3 Question 1.png", { opt25, opt26 }, "TF");
 
 
-Level lev1 = Level("The year is 2098 and earth is dying . The skies are red , the oceans are boiling and the cities are in ruins.", { que1, que2, que3, que4, que5, que6, que7, que8 });
+Level lev1 = Level("The year is 2098 and earth is dying . The skies are red , the oceans are boiling and the cities are in ruins. The last survivors rush towards the EX-7 Arkship, humanity's only chance of survival. Alert, Alert! \"Captain, we have a problem! The spaceships is not ready ! The fuel reserves are unstable, the oxygen supply is low, and we dont have enough space for everyone!\" You Captain Juno Vox, the only person skilled enough to pilot the EX-7 Arkship must make quick life-or-death decisions.", { que1, que2, que3, que4, que5, que6, que7, que8 });
 Level lev2 = Level("Up,up and away.. So long farewell Earth", { que1, que2, que3 });
 Level lev3 = Level("Mayday, mayday!!! We're about to crash", { que1, que2, que3 });
 Level chapters[3] = {lev1, lev2, lev3}; // Initializers levels into an array
