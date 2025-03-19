@@ -462,7 +462,6 @@ private: System::Windows::Forms::Label^ lblLastScore;
 			// 
 			// lblProgress
       //
-      this->lblProgress = (gcnew System::Windows::Forms::Label());
 			this->lblProgress->AutoSize = true;
 			this->lblProgress->BackColor = System::Drawing::Color::Transparent;
 			this->lblProgress->Font = (gcnew System::Drawing::Font(L"Segoe UI", 20, System::Drawing::FontStyle::Bold));
@@ -598,16 +597,6 @@ private: System::Windows::Forms::Label^ lblLastScore;
 			}
 		}
 
-		// Method to update fuel percentage label
-		void UpdateFuelPercentage() {
-			if (fuelBar->MaxFuel > 0) {
-				double fuelPercentage = static_cast<int>((static_cast<double>(fuelBar->CurrentFuel) / fuelBar->MaxFuel) * 100.0);
-				String^ fper = fuelPercentage.ToString() + "%";
-				lblFuelPercentage->Text = fper;    // Show 1 decimal place
-				lblFuelPercentage->ForeColor = fuelBar->BackColor; // Match fuel bar color
-				lblFuelPercentage->BringToFront();
-			}
-		}
 		// Method to handle fuel depletion
 		void HandleFuelDepletion() {
 			if (fuelBar->CurrentFuel == 0) {

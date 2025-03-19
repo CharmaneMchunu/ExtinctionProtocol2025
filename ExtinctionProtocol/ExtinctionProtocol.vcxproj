@@ -96,9 +96,11 @@ xcopy /E /I /Y "$(ProjectDir)Images" "$(TargetDir)Images"
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
-      <AdditionalDependencies />
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
     <PostBuildEvent>
       <Command>if not exist "$(TargetDir)Images" mkdir "$(TargetDir)Images"
@@ -125,7 +127,7 @@ xcopy /E /I /Y "$(ProjectDir)Images" "$(TargetDir)Images"
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
-      <AdditionalDependencies />
+      <AdditionalDependencies>sfml-graphics.lib;sfml-windows.lib;sfml-audio.lib;sfml-network.lib;sfml-system.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
       <Command>if not exist "$(TargetDir)Images" mkdir "$(TargetDir)Images"
@@ -149,7 +151,6 @@ xcopy /E /I /Y "$(ProjectDir)Images" "$(TargetDir)Images"</Command>
     <ClCompile Include="Oxygen.cpp" />
     <ClCompile Include="Question.cpp" />
     <ClCompile Include="QuestionForm.cpp" />
-    <ClCompile Include="TransparentLabel.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="FuelBar.h" />
@@ -170,7 +171,6 @@ xcopy /E /I /Y "$(ProjectDir)Images" "$(TargetDir)Images"</Command>
     <ClInclude Include="QuestionForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
-    <ClInclude Include="TransparentLabel.h" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="GameInfo.resx">

@@ -70,6 +70,7 @@ namespace ExtinctionProtocol {
 			this->pictureBox1->Size = System::Drawing::Size(887, 586);
 			this->pictureBox1->TabIndex = 0;
 			this->pictureBox1->TabStop = false;
+			this->pictureBox1->Click += gcnew System::EventHandler(this, &MainForm::pictureBox1_Click);
 			// 
 			// button1
 			// 
@@ -121,5 +122,7 @@ namespace ExtinctionProtocol {
 		System::Media::SoundPlayer^ backgroundSound = gcnew System::Media::SoundPlayer("mainBackground.wav");
 		backgroundSound->PlayLooping(); // Play the background sound in a loop
 	}
+private: System::Void pictureBox1_Click(System::Object^ sender, System::EventArgs^ e) {
+}
 };
 }
