@@ -22,7 +22,17 @@ namespace ExtinctionProtocol {
 		{
 			InitializeComponent();
 			//
-			//TODO: Add the constructor code here
+			// Get story text from getStoryLine() method
+			fullStoryline = gcnew System::String(chapters[currLevel].getStoryLine().c_str());
+
+			// Initialize variables
+			currentCharIndex = 0;
+			lblStoryline->Text = ""; // Clear label initially
+
+			// Configure Timer
+			tmrStory->Interval = 50; // Speed of typing effect (adjust as needed)
+			tmrStory->Tick += gcnew System::EventHandler(this, &LevelForm::tmrStory_Tick);
+
 			//
 		}
 
@@ -46,6 +56,9 @@ namespace ExtinctionProtocol {
 	public: System::Windows::Forms::PictureBox^ pbxLevel;
 	private: System::Windows::Forms::Timer^ tmrStory;
 	private: System::Windows::Forms::Panel^ pnlLevelsback;
+		   System::String^ fullStoryline; // Holds the complete story text
+		   int currentCharIndex; // Tracks the current position of typing
+
 
 	public:
 
@@ -173,6 +186,7 @@ namespace ExtinctionProtocol {
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"Level";
 			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
+			this->Load += gcnew System::EventHandler(this, &LevelForm::LevelForm_Load);
 			this->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &LevelForm::LevelForm_Paint);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxLevel))->EndInit();
 			this->pnlLevelsback->ResumeLayout(false);
@@ -216,8 +230,27 @@ private: System::Void pbxLevel_Paint(System::Object^ sender, System::Windows::Fo
 
 }
 private: System::Void tmrStory_Tick(System::Object^ sender, System::EventArgs^ e) {
+	
 	lblStoryline->Visible = true;
-	tmrStory->Enabled = false;
+	if (currentCharIndex < fullStoryline->Length) {
+		// Append the next character to the label
+		lblStoryline->Text += fullStoryline[currentCharIndex];
+
+
+
+		// Move to the next character
+		currentCharIndex++;
+	}
+	else {
+		// Stop the timer when the full text is displayed
+		tmrStory->Stop();
+	}
+}
+private: System::Void LevelForm_Load(System::Object^ sender, System::EventArgs^ e) {
+	currentCharIndex = 0;
+	lblStoryline->Text = ""; // Clear previous text
+	tmrStory->Start(); // Start typing effect
+
 }
 };
 }
