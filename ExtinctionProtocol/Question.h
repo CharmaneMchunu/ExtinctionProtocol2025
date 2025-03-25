@@ -13,14 +13,16 @@ namespace ExtinctionProtocol {
 	private:
 		string text;
 		string queImagePath;
+		string description;
 		vector<Option> options;
 
 	public:
-		Question() { text = ""; queImagePath = ""; options = {}; }
-		Question(string newText, string newQueImagePath, vector<Option> newOptions, string newQuesType);
+		Question() { text = ""; queImagePath = ""; description = ""; options = {}; }
+		Question(string newText, string newQueImagePath, string newDescription, vector<Option> newOptions, string newQuesType);
 		string quesType;
 		string getText();
 		string getImagePath(); 
+		string getDescription();
 		Option getOptionAt(int index);
 		vector<Option> getOptions(); // Returns options in a vector
 	};

@@ -80,8 +80,9 @@ namespace ExtinctionProtocol {
 		}
 
 		void loadQuestion() {
-			QuestionForm^ secondForm = this; // Points to the current form
-			
+
+			QuestionForm^ secondForm = this;
+
 			secondForm->lblQuestion->Visible = false;
 			secondForm->gbxOptions->Visible = false;
 			secondForm->tmrQuestion->Enabled = true;
@@ -89,10 +90,15 @@ namespace ExtinctionProtocol {
 
 			Question currQues = chapters[currLevel].getNextQuestion(); // Gets next question from the level class
 
+	    	// Standard question loading
 			secondForm->BackgroundImage = Image::FromFile(gcnew String(currQues.getImagePath().c_str())); // Changes background image to correspond with the question's image
 			secondForm->pbxQuestion->Image = Image::FromFile(gcnew String(currQues.getImagePath().c_str())); // Changes background image to correspond with the question's image
-			secondForm->lblQuestion->Text = gcnew String(currQues.getText().c_str()); // Changes question displayed on the label
-
+			secondForm->lblQuestion->Text = gcnew System::String(currQues.getText().c_str()); // Changes question displayed on the label
+			// Increment question count for progress tracking
+			questionCount++;
+			int progress = static_cast<int>((static_cast<double>(questionCount) / totalQuestions) * 100);
+			lblProgress->Text = "Progress: " + progress.ToString() + "%";
+			
 			RadioButton^ rb;
 			for each (Control ^ ctrl in gbxOptions->Controls) { // Changes visibility of the radio buttons in gbxOptions to false
 				rb = dynamic_cast<RadioButton^>(ctrl);
@@ -106,19 +112,95 @@ namespace ExtinctionProtocol {
 				secondForm->gbxOptions->Controls[index]->Visible = true;
 				index--;
 			}
+			
+			// Load the description image
+			descriptionImage = gcnew Bitmap(gcnew String(currQues.getDescription().c_str()));
+			revealHeight = 0;  // Start with nothing revealed
 
-			lbltime->Text = "00:15";
+			// Set up the animation timer
+			animationTimer = gcnew Timer();
+			animationTimer->Interval = 50;  // Adjust speed (smaller = faster animation)
+			animationTimer->Tick += gcnew EventHandler(this, &QuestionForm::AnimateDescription);
+			
+
+			pnlDescription->Parent = this;
+			pnlDescription->Visible = true;
+
+
+			//Disable Controls & Pause Timer
+			tmrDecreTime->Enabled = false; // Pause question timer
+			for each (Control ^ ctrl in this->Controls) {
+				if (ctrl != pnlDescription) {
+					ctrl->Enabled = false;  // Disable everything except the description panel
+				}
+			}
+			// Second Timer to Hide Description Panel
+			descriptionTmr->Interval = 10000; // 8 seconds
+			descriptionTmr->Tick += gcnew EventHandler(this, &QuestionForm::descriptionTmr_Tick);
+			descriptionTmr->Start();
+
+        	lbltime->Text = "00:15";
 			lbltime->ForeColor = Color::White;
 			tmrDecreTime->Enabled = false;
 			queTime = 15;
-			tmrDecreTime->Enabled = true;
-			//**increment questionCount before updating progress
-			questionCount++;
-
-			//update progress label
-			int progress = static_cast<int>(( static_cast<double>(questionCount)/totalQuestions) * 100);
-			lblProgress->Text = "Progress: " + progress.ToString() + "%";
+			tmrDecreTime->Enabled = false;
 		}
+		
+		
+        private: System::Void descriptionTmr_Tick(System::Object^ sender, System::EventArgs^ e) {
+			
+			descriptionTmr->Stop(); // Stop description timer
+
+			//Hide Description Panel
+			pnlDescription->Visible = false;
+			dialogue->Stop();
+
+			for each (Control ^ ctrl in this->Controls) {
+				if (ctrl != pnlDescription) {
+					ctrl->Enabled = true;  // Disable everything except the description panel
+				}
+			}
+
+			lblQuestion->Visible = true;
+			// Check if we are on Level 2 and need to trigger the Alien Signal
+			
+			
+			//Restart Question Timer
+			lbltime->Text = "00:15";
+			lbltime->ForeColor = Color::White;
+			queTime = 15;
+			tmrDecreTime->Enabled = true;
+}
+	
+
+		
+private: System::Void AnimateDescription(System::Object^ sender, System::EventArgs^ e) {
+	Graphics^ g = pnlDescription->CreateGraphics();  // Get graphics object
+
+	int panelWidth = pnlDescription->Width;
+	int panelHeight = pnlDescription->Height;
+
+	// Create a stretched version of the original image
+	Bitmap^ stretchedImage = gcnew Bitmap(descriptionImage, panelWidth, panelHeight);
+
+	// Draw only the revealed portion of the stretched image
+	g->DrawImage(stretchedImage,
+		Rectangle(0, 0, panelWidth, revealHeight),  // Destination (stretched height)
+		0, 0, panelWidth, revealHeight,  // Source (same aspect ratio)
+		GraphicsUnit::Pixel);
+
+	// Increase reveal height gradually
+	revealHeight += 10; // Adjust speed (higher = faster)
+
+	// Stop when the full panel is filled
+	if (revealHeight >= panelHeight) {
+		animationTimer->Stop();
+		animationTimer = nullptr; // Cleanup
+		pnlDescription->BackgroundImage = stretchedImage; // Set final stretched image
+	}
+}
+
+
 
 	protected:
 		/// <summary>
@@ -156,20 +238,37 @@ namespace ExtinctionProtocol {
 	private: System::Windows::Forms::Timer^ tmrOptions;
 	private: System::ComponentModel::IContainer^ components;
 	private: System::Windows::Forms::PictureBox^ pbxTimer;
-	private: System::Windows::Forms::Panel^ pnlTextDialog;
-	private: System::Windows::Forms::PictureBox^ pbxDialogImage;
+
+
+
 	private: System::Windows::Forms::Label^ lbltime;
 	private: System::Windows::Forms::Label^ lblProgress;
 	public: System::Windows::Forms::Timer^ tmrDecreTime;
 	private:int questionCount = 0; 
 	private:int totalQuestions = 8;
 	public: int queTime;
+		
+		 System::Media::SoundPlayer^ gameOverSound = gcnew System::Media::SoundPlayer("GameOver.wav");
+		 System::Media::SoundPlayer^ dialogue = gcnew System::Media::SoundPlayer("dialogue.wav");
+
 private: System::Windows::Forms::Panel^ pnlRestart;
 public:
 private: System::Windows::Forms::Label^ lblGameState;
 private: System::Windows::Forms::Panel^ btnRestart;
 private: System::Windows::Forms::Label^ label1;
 private: System::Windows::Forms::Label^ lblLastScore;
+private: System::Windows::Forms::Panel^ pnlDescription;
+private: System::Windows::Forms::Timer^ descriptionTmr;
+private:
+	Bitmap^ descriptionImage;  // Holds the image of the description part
+	int revealHeight;          // Tracks the height of the revealed portion
+	Timer^ animationTimer;     // Timer for animation
+private: System::Windows::Forms::PictureBox^ pbxPlayButton;
+private: System::Windows::Forms::Timer^ playButtonTmr;
+
+
+
+
 
 
 	public:	 
@@ -207,8 +306,6 @@ private: System::Windows::Forms::Label^ lblLastScore;
 			this->tmrQuestion = (gcnew System::Windows::Forms::Timer(this->components));
 			this->tmrOptions = (gcnew System::Windows::Forms::Timer(this->components));
 			this->pbxTimer = (gcnew System::Windows::Forms::PictureBox());
-			this->pnlTextDialog = (gcnew System::Windows::Forms::Panel());
-			this->pbxDialogImage = (gcnew System::Windows::Forms::PictureBox());
 			this->lbltime = (gcnew System::Windows::Forms::Label());
 			this->tmrDecreTime = (gcnew System::Windows::Forms::Timer(this->components));
 			this->lblProgress = (gcnew System::Windows::Forms::Label());
@@ -217,16 +314,20 @@ private: System::Windows::Forms::Label^ lblLastScore;
 			this->label1 = (gcnew System::Windows::Forms::Label());
 			this->lblLastScore = (gcnew System::Windows::Forms::Label());
 			this->lblGameState = (gcnew System::Windows::Forms::Label());
+			this->pnlDescription = (gcnew System::Windows::Forms::Panel());
+			this->pbxPlayButton = (gcnew System::Windows::Forms::PictureBox());
+			this->descriptionTmr = (gcnew System::Windows::Forms::Timer(this->components));
+			this->playButtonTmr = (gcnew System::Windows::Forms::Timer(this->components));
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxQuestion))->BeginInit();
 			this->pnlOxyback->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxQuestions))->BeginInit();
 			this->gbxOptions->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxTimer))->BeginInit();
-			this->pnlTextDialog->SuspendLayout();
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxDialogImage))->BeginInit();
 			this->pnlRestart->SuspendLayout();
 			this->btnRestart->SuspendLayout();
+			this->pnlDescription->SuspendLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxPlayButton))->BeginInit();
 			this->SuspendLayout();
 			// 
 			// pictureBox1
@@ -421,24 +522,6 @@ private: System::Windows::Forms::Label^ lblLastScore;
 			this->pbxTimer->TabIndex = 7;
 			this->pbxTimer->TabStop = false;
 			// 
-			// pnlTextDialog
-			// 
-			this->pnlTextDialog->Controls->Add(this->pbxDialogImage);
-			this->pnlTextDialog->Location = System::Drawing::Point(200, 1000);
-			this->pnlTextDialog->Name = L"pnlTextDialog";
-			this->pnlTextDialog->Size = System::Drawing::Size(887, 597);
-			this->pnlTextDialog->TabIndex = 8;
-			this->pnlTextDialog->Visible = false;
-			// 
-			// pbxDialogImage
-			// 
-			this->pbxDialogImage->Dock = System::Windows::Forms::DockStyle::Fill;
-			this->pbxDialogImage->Location = System::Drawing::Point(0, 0);
-			this->pbxDialogImage->Name = L"pbxDialogImage";
-			this->pbxDialogImage->Size = System::Drawing::Size(887, 597);
-			this->pbxDialogImage->TabIndex = 0;
-			this->pbxDialogImage->TabStop = false;
-			// 
 			// lbltime
 			// 
 			this->lbltime->Anchor = System::Windows::Forms::AnchorStyles::Top;
@@ -461,17 +544,16 @@ private: System::Windows::Forms::Label^ lblLastScore;
 			this->tmrDecreTime->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrDecreTime_Tick);
 			// 
 			// lblProgress
-      //
+			// 
 			this->lblProgress->AutoSize = true;
 			this->lblProgress->BackColor = System::Drawing::Color::Transparent;
 			this->lblProgress->Font = (gcnew System::Drawing::Font(L"Segoe UI", 20, System::Drawing::FontStyle::Bold));
 			this->lblProgress->ForeColor = System::Drawing::Color::Cyan;
 			this->lblProgress->Location = System::Drawing::Point(20, 20);
 			this->lblProgress->Name = L"lblProgress";
-      this->lblProgress->Size = System::Drawing::Size(182, 37);
+			this->lblProgress->Size = System::Drawing::Size(182, 37);
 			this->lblProgress->TabIndex = 0;
 			this->lblProgress->Text = L"Progress: 0%";
-			this->Controls->Add(this->lblProgress);
 			// 
 			// pnlRestart
 			// 
@@ -519,17 +601,17 @@ private: System::Windows::Forms::Label^ lblLastScore;
 			// 
 			// lblLastScore
 			// 
-			this->lblLastScore->Anchor = System::Windows::Forms::AnchorStyles::Top;
+			this->lblLastScore->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
+				| System::Windows::Forms::AnchorStyles::Right));
 			this->lblLastScore->AutoSize = true;
 			this->lblLastScore->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 30, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->lblLastScore->ForeColor = System::Drawing::Color::Red;
 			this->lblLastScore->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"lblLastScore.Image")));
-			this->lblLastScore->Location = System::Drawing::Point(230, 235);
+			this->lblLastScore->Location = System::Drawing::Point(171, 215);
 			this->lblLastScore->Name = L"lblLastScore";
-			this->lblLastScore->Size = System::Drawing::Size(192, 46);
+			this->lblLastScore->Size = System::Drawing::Size(0, 46);
 			this->lblLastScore->TabIndex = 1;
-			this->lblLastScore->Text = L"Score: 13";
 			// 
 			// lblGameState
 			// 
@@ -544,6 +626,40 @@ private: System::Windows::Forms::Label^ lblLastScore;
 			this->lblGameState->TabIndex = 0;
 			this->lblGameState->Text = L"GAME OVER";
 			// 
+			// pnlDescription
+			// 
+			this->pnlDescription->Anchor = System::Windows::Forms::AnchorStyles::None;
+			this->pnlDescription->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+			this->pnlDescription->Controls->Add(this->pbxPlayButton);
+			this->pnlDescription->Location = System::Drawing::Point(12, 20);
+			this->pnlDescription->Name = L"pnlDescription";
+			this->pnlDescription->Size = System::Drawing::Size(857, 577);
+			this->pnlDescription->TabIndex = 11;
+			this->pnlDescription->Visible = false;
+			this->pnlDescription->VisibleChanged += gcnew System::EventHandler(this, &QuestionForm::pnlDescription_VisibleChanged);
+			// 
+			// pbxPlayButton
+			// 
+			this->pbxPlayButton->BackColor = System::Drawing::Color::Transparent;
+			this->pbxPlayButton->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+			this->pbxPlayButton->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxPlayButton.Image")));
+			this->pbxPlayButton->Location = System::Drawing::Point(247, 134);
+			this->pbxPlayButton->Name = L"pbxPlayButton";
+			this->pbxPlayButton->Size = System::Drawing::Size(404, 343);
+			this->pbxPlayButton->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
+			this->pbxPlayButton->TabIndex = 0;
+			this->pbxPlayButton->TabStop = false;
+			this->pbxPlayButton->Click += gcnew System::EventHandler(this, &QuestionForm::pbxPlayButton_Click);
+			// 
+			// descriptionTmr
+			// 
+			this->descriptionTmr->Tick += gcnew System::EventHandler(this, &QuestionForm::descriptionTmr_Tick);
+			// 
+			// playButtonTmr
+			// 
+			this->playButtonTmr->Interval = 3000;
+			this->playButtonTmr->Tick += gcnew System::EventHandler(this, &QuestionForm::OnPlayTimer_Tick);
+			// 
 			// QuestionForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
@@ -551,10 +667,10 @@ private: System::Windows::Forms::Label^ lblLastScore;
 			this->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"$this.BackgroundImage")));
 			this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->ClientSize = System::Drawing::Size(887, 597);
+			this->Controls->Add(this->pnlDescription);
 			this->Controls->Add(this->pnlRestart);
 			this->Controls->Add(this->lblProgress);
 			this->Controls->Add(this->lbltime);
-			this->Controls->Add(this->pnlTextDialog);
 			this->Controls->Add(this->pbxTimer);
 			this->Controls->Add(this->gbxOptions);
 			this->Controls->Add(this->lblQuestion);
@@ -577,14 +693,15 @@ private: System::Windows::Forms::Label^ lblLastScore;
 			this->gbxOptions->ResumeLayout(false);
 			this->gbxOptions->PerformLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxTimer))->EndInit();
-			this->pnlTextDialog->ResumeLayout(false);
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxDialogImage))->EndInit();
 			this->pnlRestart->ResumeLayout(false);
 			this->pnlRestart->PerformLayout();
 			this->btnRestart->ResumeLayout(false);
 			this->btnRestart->PerformLayout();
+			this->pnlDescription->ResumeLayout(false);
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxPlayButton))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
+
 		}
 
 		// Method to update fuel percentage label
@@ -642,6 +759,9 @@ private: System::Void pbxQuestion_Click(System::Object^ sender, System::EventArg
 			rb = dynamic_cast<RadioButton^>(ctrl);
 			if (rb->Checked) {
 				if (chapters[currLevel].getQuestionAt(currQuestion).getOptionAt(selIndex).isCorrectAns()) {
+					
+					System::Media::SoundPlayer^ wrongSound = gcnew System::Media::SoundPlayer("correctAnswer.wav");
+					wrongSound->Play();
 					// Level 1: Increase fuel for correct answers
 					if (currLevel == 0) {
 						++(*this->fuelBar);
@@ -654,6 +774,8 @@ private: System::Void pbxQuestion_Click(System::Object^ sender, System::EventArg
 					}
 				}
 				else {
+					System::Media::SoundPlayer^ correctSound = gcnew System::Media::SoundPlayer("wrongAnswer.wav");
+					correctSound->Play();
 					// Level 1 & 2: Decrease fuel for wrong answers
 					if (currLevel == 0 || currLevel == 1) {
 						--(*this->fuelBar);
@@ -670,6 +792,8 @@ private: System::Void pbxQuestion_Click(System::Object^ sender, System::EventArg
 				if (oxyLevel.getOxygenLevel() < 2) {
 					// View restart menu
 					pnlRestart->Visible = true;
+					
+					gameOverSound->Play();
 					break;
 				}
 
@@ -704,7 +828,8 @@ private: System::Void rdbOpt1_CheckedChanged(System::Object^ sender, System::Eve
 }
 
 private: System::Void tmrDecreTime_Tick(System::Object^ sender, System::EventArgs^ e) {
-	if (pnlRestart->Visible == false) {
+
+	if (pnlRestart->Visible == false ) {
 		queTime--;
 
 		if (queTime < 10) {
@@ -724,6 +849,7 @@ private: System::Void tmrDecreTime_Tick(System::Object^ sender, System::EventArg
 			else {
 				// Replace code to display restart menu
 				pnlRestart->Visible = true;
+				gameOverSound->Play();
 			}
 		}
 	}
@@ -737,6 +863,8 @@ private: System::Void QuestionForm_Load(System::Object^ sender, System::EventArg
 		this->pnlOxygen->Visible = false;
 		this->pnlOxyback->Visible = false;
 		this->lblFuelPercentage->Visible = false;
+
+
 	}
 }
 private: System::Void btnRestart_Click(System::Object^ sender, System::EventArgs^ e) {
@@ -745,6 +873,26 @@ private: System::Void btnRestart_Click(System::Object^ sender, System::EventArgs
 	currLevel = -1;
 	this->Close();
 	loadNextLevel();
+}
+
+
+private: System::Void pbxPlayButton_Click(System::Object^ sender, System::EventArgs^ e) {
+	animationTimer->Start();
+	pbxPlayButton->Visible = false;
+	dialogue->Play();
+	
+}
+private: System::Void pnlDescription_VisibleChanged(System::Object^ sender, System::EventArgs^ e) {
+	if (pnlDescription->Visible) {
+		pbxPlayButton->Visible = true;
+
+		playButtonTmr->Start();
+	}
+}
+	   
+private: System::Void OnPlayTimer_Tick(System::Object^ sender, System::EventArgs^ e) {
+	playButtonTmr->Stop();
+    pbxPlayButton_Click(sender, e);
 }
 };
 }

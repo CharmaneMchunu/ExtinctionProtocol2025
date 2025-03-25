@@ -56,9 +56,9 @@ namespace ExtinctionProtocol {
 	public: System::Windows::Forms::PictureBox^ pbxLevel;
 	private: System::Windows::Forms::Timer^ tmrStory;
 	private: System::Windows::Forms::Panel^ pnlLevelsback;
-		   System::String^ fullStoryline; // Holds the complete story text
+		   	   System::String^ fullStoryline; // Holds the complete story text
 		   int currentCharIndex; // Tracks the current position of typing
-
+		   
 
 	public:
 
@@ -244,13 +244,27 @@ private: System::Void tmrStory_Tick(System::Object^ sender, System::EventArgs^ e
 	else {
 		// Stop the timer when the full text is displayed
 		tmrStory->Stop();
+		// If the current level is 2, play the different sound
+		
 	}
 }
+
 private: System::Void LevelForm_Load(System::Object^ sender, System::EventArgs^ e) {
+	if (currLevel == 0) {
+		System::Media::SoundPlayer^ backgroundSound = gcnew System::Media::SoundPlayer("IntroSound.wav");
+		backgroundSound->PlayLooping();
+	}
+	if (currLevel == 1) {
+		System::Media::SoundPlayer^ level2Sound = gcnew System::Media::SoundPlayer("Level 2.wav");
+		level2Sound->PlayLooping();
+	}
+	if (currLevel == 2) {
+		System::Media::SoundPlayer^ level3Sound = gcnew System::Media::SoundPlayer("Level 3.wav");
+		level3Sound->PlayLooping();
+	}
 	currentCharIndex = 0;
 	lblStoryline->Text = ""; // Clear previous text
 	tmrStory->Start(); // Start typing effect
-
 }
 };
 }
