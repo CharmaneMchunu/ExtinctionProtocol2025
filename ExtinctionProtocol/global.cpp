@@ -53,6 +53,20 @@ Question que8 = Question("Taking a scientist who can find resources on other pla
 
 //level 2 questions
 
+//decryption questions
+Option opt55 = Option("Time", "Images/Lv1 Question 5 A.png", true);
+Option opt56 = Option("Code", "Images/Lv1 Question 5 B.png", false);
+Option opt57 = Option("Star", "Images/Lv1 Question 5 A.png", false);
+Option opt58 = Option("Safe", "Images/Lv1 Question 5 B.png", false);
+Question que17 = Question("Encrypted Code: \"84 73 77 69\" \n Key: +3", "Images/Lv3 Question 3.png", "Images/Lv3 Question 2.png", { opt58, opt57, opt56, opt55 }, "M");
+
+Option opt59 = Option("Reck", "Images/Lv1 Question 5 A.png", true);
+Option opt60 = Option("Pass", "Images/Lv1 Question 5 B.png", false);
+Option opt61 = Option("Open", "Images/Lv1 Question 5 A.png", false);
+Option opt62 = Option("Lock", "Images/Lv1 Question 5 B.png", false);
+Question que18 = Question("Encrypted Code: \"82 69 67 75\" \n Key: +1", "Images/Lv3 Question 3.png", "Images/Lv3 Question 2.png", { opt62, opt61, opt60, opt59 }, "M");
+
+//continue with questions
 Option opt27 = Option("Fly through at full speed", "Images/Lv1 Question 5 A.png", false);
 Option opt28 = Option("Use the ship's shields", "Images/Lv1 Question 5 B.png", false);
 Option opt29 = Option("Manuever at a steady speed", "Images/Lv1 Question 5 A.png", true);
@@ -100,13 +114,57 @@ Question que15 = Question("Who should be the last survivor to reach the planet?"
 
 //level 3
 
+Option opt63 = Option("Dense tech-forest canopy", "Images/Lv1 Question 5 A.png", true);
+Option opt64 = Option("Shallow plasma lake", "Images/Lv1 Question 5 B.png", false);
+Option opt65 = Option("Ancient AI ruins", "Images/Lv1 Question 5 A.png", false);
+Option opt66 = Option("Metallic ravine", "Images/Lv1 Question 5 B.png", false);
+Question que19 = Question("Select emergency landing site", "Images/Lv3 Question 3.png", "Images/Lv3 Question 2.png", { opt63, opt64, opt65, opt66 }, "M");
+
+Option opt67 = Option("Timelock", "Images/Lv1 Question 5 A.png", true);
+Option opt68 = Option("Starlock", "Images/Lv1 Question 5 B.png", false);
+Option opt69 = Option("Codepass", "Images/Lv1 Question 5 A.png", false);
+Option opt70 = Option("	Timereck", "Images/Lv1 Question 5 B.png", false);
+Question que20 = Question("Enter the correct decrypted password", "Images/Lv3 Question 3.png", "Images/Lv3 Question 2.png", { opt67, opt68, opt69, opt70 }, "M");
+
+Option opt71 = Option("ACCESS_MED.TIMELOCK", "Images/Lv1 Question 5 A.png", false);
+Option opt72 = Option("RUN_HEALCODE.TIMELOCK", "Images/Lv1 Question 5 B.png", true);
+Option opt73 = Option("SYSTEM_REBOOT.TIMELOCK", "Images/Lv1 Question 5 A.png", false);
+Option opt74 = Option("UNLOCK_NANITES.TIMELOCK", "Images/Lv1 Question 5 B.png", false);
+Question que21 = Question("Enter the correct command to activate healing nanites", "Images/Lv3 Question 3.png", "Images/Lv3 Question 2.png", { opt71, opt72, opt73, opt74 }, "M");
+
+Option opt75 = Option("True", "Images/Lv3 Question 5 A.png", true);
+Option opt76 = Option("False", "Images/Lv3 Question 5 B.png", false);
+Question que22 = Question("Do you trust the scanner's readings?", "Images/Lv3 Question 1.png", "Images/Lv3 Question 2.png", { opt75, opt76 }, "TF");
 
 
+Option opt77 = Option("AI-powered cave", "Images/Lv1 Question 5 A.png", false);
+Option opt78 = Option("Ship's escape pod", "Images/Lv1 Question 5 B.png", true);
+Option opt79 = Option("Underground data vault", "Images/Lv1 Question 5 A.png", false);
+Option opt80 = Option("Holographic dome", "Images/Lv1 Question 5 B.png", false);
+Question que23 = Question("Choose a shelter", "Images/Lv3 Question 3.png", "Images/Lv3 Question 2.png", { opt77, opt78, opt79, opt80 }, "M");
+
+Option opt81 = Option("Experimental nano-serum", "Images/Lv1 Question 5 A.png", true);
+Option opt82 = Option("Traditional sealant", "Images/Lv1 Question 5 B.png", false);
+Option opt83 = Option("Cryo-stasis", "Images/Lv1 Question 5 A.png", false);
+Option opt84 = Option("Alien bio-gel", "Images/Lv1 Question 5 B.png", false);
+Question que24 = Question("Remaining medical options: Choose wisely", "Images/Lv3 Question 3.png", "Images/Lv3 Question 2.png", { opt81, opt82, opt83, opt84 }, "M");
+
+Option opt85 = Option("Enter Level 2 code", "Images/Lv1 Question 5 A.png", false);
+Option opt86 = Option("Reprogram the AI", "Images/Lv1 Question 5 B.png", true);
+Option opt87 = Option("Override the system", "Images/Lv1 Question 5 A.png", false);
+Option opt88 = Option("Appeal to the AI's logic", "Images/Lv1 Question 5 B.png", false);
+Question que25 = Question("How do respond to the AI's challenge?", "Images/Lv3 Question 3.png", "Images/Lv3 Question 2.png", { opt85, opt86, opt87, opt88 }, "M");
+
+Option opt93 = Option("Merge with AI", "Images/Lv1 Question 5 A.png", true);
+Option opt94 = Option("Reject AI", "Images/Lv1 Question 5 B.png", false);
+Option opt95 = Option("Hack the X01", "Images/Lv1 Question 5 A.png", false);
+Option opt96 = Option("Destroy X01's AI", "Images/Lv1 Question 5 B.png", false);
+Question que27 = Question("You must choose: Will humanity merge with the AI, or will you attempt to maintain your organic existence", "Images/Lv3 Question 3.png", "Images/Lv3 Question 2.png", { opt93, opt94, opt95, opt96 }, "M");
 
 
 Level lev1 = Level("The year is 2098 and earth is dying . The skies are red , the oceans are boiling and the cities are in ruins. The last survivors rush towards the EX-7 Arkship, humanity's only chance of survival. Alert, Alert! \"Captain, we have a problem! The spaceships is not ready ! The fuel reserves are unstable, the oxygen supply is low, and we dont have enough space for everyone!\" You Captain Juno Vox, the only person skilled enough to pilot the EX-7 Arkship must make quick life-or-death decisions.", { que1, que2, que3, que4, que5, que6, que7, que8 });
-Level lev2 = Level("The EX-7 Arkship travels through the void of space, searching for a new home. But the journey is treacherous. Crew members face disasters, critical decisions, and the harsh reality that they may not survive", { que9, que10, que11, que12, que13, que14, que16, que15 });
-Level lev3 = Level("Mayday, mayday!!! We're about to crash", { que1, que2, que3 });
+Level lev2 = Level("The EX-7 Arkship travels through the void of space, searching for a new home. But the journey is treacherous. Crew members face disasters, critical decisions, and the harsh reality that they may not survive. BUT before your crew can continue with the journey, you need to crack the code to gain access to the new planet. The encrypted planetery security systems are armed, and time is not on your side!", {que17, que18, que9, que10, que11, que12, que13, que14, que16, que15 });
+Level lev3 = Level("Mayday, mayday!!! We're about to crash...", { que19, que20, que21, que22, que23, que24, que25, que27 });
 Level chapters[3] = { lev1, lev2, lev3 }; // Initializers levels into an array
 
 void loadNextLevel() {

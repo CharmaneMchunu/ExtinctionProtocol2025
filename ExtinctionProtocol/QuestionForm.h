@@ -125,6 +125,7 @@ namespace ExtinctionProtocol {
 
 			pnlDescription->Parent = this;
 			pnlDescription->Visible = true;
+			
 
 
 			//Disable Controls & Pause Timer
@@ -219,7 +220,11 @@ private: System::Void AnimateDescription(System::Object^ sender, System::EventAr
     private:Label^ lblFuelPercentage;
 	private:static int previousFuel;
 	private: System::Windows::Forms::PictureBox^ pictureBox1;
-	public: System::Windows::Forms::PictureBox^ pbxQuestion;
+public: System::Windows::Forms::PictureBox^ pbxQuestion;
+private:
+
+private:
+
 	public: System::Windows::Forms::Panel^ pnlOxygen;
 	private: System::Windows::Forms::Panel^ pnlOxyback;
 	public:
