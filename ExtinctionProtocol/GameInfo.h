@@ -25,7 +25,9 @@ namespace ExtinctionProtocol {
 				"This game consists of three levels, and each level consists of 8 questions ordered as: TRUE OR FALSE and MULTIPLE CHOICE questions.\n\n"
 				"Each selection will determine your progress in the game. If you select the wrong option, you will delay finishing the game on time, "
 				"lose some resources, and may eventually lose the game!\n"
-				"There will be timers for each question, so you have to be quick when answering.\n\n";
+				"There will be timers for each question, so you have to be quick when answering.\n"
+				"The score will  then be updated for each level";
+
 
 			// Create a graphics object to measure the text
 			Graphics^ g = this->CreateGraphics();
@@ -84,9 +86,9 @@ namespace ExtinctionProtocol {
 				| System::Windows::Forms::AnchorStyles::Right));
 			this->panel1->BackColor = System::Drawing::Color::Transparent;
 			this->panel1->Controls->Add(this->label1);
-			this->panel1->Location = System::Drawing::Point(208, 87);
+			this->panel1->Location = System::Drawing::Point(160, 41);
 			this->panel1->Name = L"panel1";
-			this->panel1->Size = System::Drawing::Size(801, 391);
+			this->panel1->Size = System::Drawing::Size(933, 557);
 			this->panel1->TabIndex = 0;
 			// 
 			// label1
@@ -104,9 +106,9 @@ namespace ExtinctionProtocol {
 			// 
 			this->button1->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
 			this->button1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 16));
-			this->button1->Location = System::Drawing::Point(468, 604);
+			this->button1->Location = System::Drawing::Point(468, 641);
 			this->button1->Name = L"button1";
-			this->button1->Size = System::Drawing::Size(228, 75);
+			this->button1->Size = System::Drawing::Size(228, 59);
 			this->button1->TabIndex = 1;
 			this->button1->Text = L"Continue";
 			this->button1->UseVisualStyleBackColor = true;
