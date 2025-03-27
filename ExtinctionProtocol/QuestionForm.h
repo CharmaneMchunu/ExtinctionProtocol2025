@@ -80,8 +80,7 @@ namespace ExtinctionProtocol {
 		}
 
 		void loadQuestion() {
-
-			QuestionForm^ secondForm = this;
+			QuestionForm^ secondForm = this; // Points to the current form
 
 			secondForm->lblQuestion->Visible = false;
 			secondForm->gbxOptions->Visible = false;
@@ -90,12 +89,10 @@ namespace ExtinctionProtocol {
 
 			Question currQues = chapters[currLevel].getNextQuestion(); // Gets next question from the level class
 
-	    	// Standard question loading
 			secondForm->BackgroundImage = Image::FromFile(gcnew String(currQues.getImagePath().c_str())); // Changes background image to correspond with the question's image
 			secondForm->pbxQuestion->Image = Image::FromFile(gcnew String(currQues.getImagePath().c_str())); // Changes background image to correspond with the question's image
-			secondForm->lblQuestion->Text = gcnew System::String(currQues.getText().c_str()); // Changes question displayed on the label
-			
-			
+			secondForm->lblQuestion->Text = gcnew String(currQues.getText().c_str()); // Changes question displayed on the label
+
 			RadioButton^ rb;
 			for each (Control ^ ctrl in gbxOptions->Controls) { // Changes visibility of the radio buttons in gbxOptions to false
 				rb = dynamic_cast<RadioButton^>(ctrl);
@@ -110,19 +107,18 @@ namespace ExtinctionProtocol {
 				index--;
 			}
 
-        	lbltime->Text = "00:15";
+			lbltime->Text = "00:15";
 			lbltime->ForeColor = Color::White;
 			tmrDecreTime->Enabled = false;
 			queTime = 15;
-			tmrDecreTime->Enabled = false;
-
-			// Increment question count for progress tracking
+			tmrDecreTime->Enabled = true;
+			//**increment questionCount before updating progress
 			questionCount++;
+
+			//update progress label
 			int progress = static_cast<int>((static_cast<double>(questionCount) / totalQuestions) * 100);
 			lblProgress->Text = "Progress: " + progress.ToString() + "%";
 		}
-		
-
 
 	protected:
 		/// <summary>
