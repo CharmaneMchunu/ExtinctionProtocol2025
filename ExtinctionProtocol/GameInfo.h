@@ -22,12 +22,26 @@ namespace ExtinctionProtocol {
 
 			// Set initial text
 			label1->Text =
-				"This game consists of three levels, and each level consists of 8 questions ordered as: TRUE OR FALSE and MULTIPLE CHOICE questions.\n\n"
-				"Each selection will determine your progress in the game. If you select the wrong option, you will delay finishing the game on time, "
-				"lose some resources, and may eventually lose the game!\n"
-				"There will be timers for each question, so you have to be quick when answering.\n"
-				"The score will  then be updated for each level";
-
+				"EXTINCTION PROTOCOL\n\n"
+				"WELCOME, CAPTAIN\n\n"
+				"Lead your crew to safety as Earth faces extinction.Make tough decisions, "
+				"gather resources,and answer questions under pressure to survive.\n\n"
+				"GAMEPLAY HIGHLIGHTS\n\n"
+				"- MAKE LIFE-OR-DEATH DECISIONS: Gather fuel and supplies while navigating "
+				"through oxygen leaks,and alien signals.\n"
+				"- ANSWER QUIZ QUESTIONS UNDER PRESSURE: Correct answers increase fuel and "
+				"oxygen levels, while wrong answers decrease them.\n"
+				"- DECRYPT ENCRYPTED MESSAGES: Unlock the password to the new planet.\n\n"
+				"CHALLENGES & FEATURES\n\n"
+				"- LIMITED RESOURCES: Manage fuel and oxygen to stay alive.\n"
+				"- UNEXPECTED TWISTS: Encounter surprises that will test your skills and strategy.\n\n"
+				"GAME STRUCTURE\n\n"
+				"This game consists of three levels,each with 8 challenging questions. You'll face:\n"
+				"- Timed True or False questions and multiple-choice questions with complex consequences.\n"
+				"Your progress depends on strategic decision-making,fuel and oxygen levels "
+				"Fuel and oxygen will decrease with incorrect answers and increase with correct ones.If you run out of fuel or oxygen, "
+				"you will fail the mission,and you'll have to restart.\n\n"
+				"WILL YOU RISE TO THE CHALLENGE?";
 
 			// Create a graphics object to measure the text
 			Graphics^ g = this->CreateGraphics();
@@ -37,7 +51,7 @@ namespace ExtinctionProtocol {
 			label1->Size = System::Drawing::Size((int)textSize.Width, (int)textSize.Height);
 
 
-			// **Start label position BELOW the panel**
+			// *Start label position BELOW the panel*
 			label1->Location = System::Drawing::Point(10, panel1->Height);
 
 			// Enable Double Buffering to prevent flickering
@@ -86,9 +100,9 @@ namespace ExtinctionProtocol {
 				| System::Windows::Forms::AnchorStyles::Right));
 			this->panel1->BackColor = System::Drawing::Color::Transparent;
 			this->panel1->Controls->Add(this->label1);
-			this->panel1->Location = System::Drawing::Point(160, 41);
+			this->panel1->Location = System::Drawing::Point(12, 33);
 			this->panel1->Name = L"panel1";
-			this->panel1->Size = System::Drawing::Size(933, 557);
+			this->panel1->Size = System::Drawing::Size(1438, 636);
 			this->panel1->TabIndex = 0;
 			// 
 			// label1
@@ -106,9 +120,9 @@ namespace ExtinctionProtocol {
 			// 
 			this->button1->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
 			this->button1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 16));
-			this->button1->Location = System::Drawing::Point(468, 641);
+			this->button1->Location = System::Drawing::Point(613, 803);
 			this->button1->Name = L"button1";
-			this->button1->Size = System::Drawing::Size(228, 59);
+			this->button1->Size = System::Drawing::Size(228, 75);
 			this->button1->TabIndex = 1;
 			this->button1->Text = L"Continue";
 			this->button1->UseVisualStyleBackColor = true;
@@ -118,7 +132,7 @@ namespace ExtinctionProtocol {
 			// 
 			this->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"$this.BackgroundImage")));
 			this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
-			this->ClientSize = System::Drawing::Size(1183, 735);
+			this->ClientSize = System::Drawing::Size(1462, 890);
 			this->Controls->Add(this->panel1);
 			this->Controls->Add(this->button1);
 			this->Name = L"GameInfo";
@@ -142,18 +156,19 @@ namespace ExtinctionProtocol {
 	}
 
 	private: System::Void ScrollText(System::Object^ sender, System::EventArgs^ e) {
-    // Calculate the lowest Y position where the text is fully visible
-    int stopPosition = panel1->Height - label1->Height;
+		// Calculate the lowest Y position where the text is fully visible
+		int stopPosition = panel1->Height - label1->Height;
 
-    // Scroll only if the label has not reached its final position
-    if (label1->Location.Y > stopPosition) {
-        label1->Location = System::Drawing::Point(label1->Location.X, label1->Location.Y - scrollSpeed);
-    } else {
-        // Ensure text is fully visible
-        label1->Location = System::Drawing::Point(label1->Location.X, stopPosition);
-        scrollTimer->Stop(); // Stop scrolling once the text is fully in view
-    }
-}
+		// Scroll only if the label has not reached its final position
+		if (label1->Location.Y > stopPosition) {
+			label1->Location = System::Drawing::Point(label1->Location.X, label1->Location.Y - scrollSpeed);
+		}
+		else {
+			// Ensure text is fully visible
+			label1->Location = System::Drawing::Point(label1->Location.X, stopPosition);
+			scrollTimer->Stop(); // Stop scrolling once the text is fully in view
+		}
+	}
 
 
 	private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
@@ -162,5 +177,3 @@ namespace ExtinctionProtocol {
 	}
 	};
 }
-
-
