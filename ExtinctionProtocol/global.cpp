@@ -162,8 +162,25 @@ Option opt96 = Option("Destroy X01's AI", "Images/Lv1 Question 5 B.png", false);
 Question que27 = Question("You must choose: Will humanity merge with the AI, or will you attempt to maintain your organic existence", "Images/Lv3 Question 3.png", { opt93, opt94, opt95, opt96 }, "M");
 
 
-Level lev1 = Level("The year is 2098 and earth is dying . The skies are red , the oceans are boiling and the cities are in ruins. The last survivors rush towards the EX-7 Arkship, humanity's only chance of survival. Alert, Alert! \"Captain, we have a problem! The spaceships is not ready ! The fuel reserves are unstable, the oxygen supply is low, and we dont have enough space for everyone!\" You Captain Juno Vox, the only person skilled enough to pilot the EX-7 Arkship must make quick life-or-death decisions.", { que1, que2, que3, que4, que5, que6, que7, que8 });
-Level lev2 = Level("The EX-7 Arkship travels through the void of space, searching for a new home. But the journey is treacherous. Crew members face disasters, critical decisions, and the harsh reality that they may not survive. BUT before your crew can continue with the journey, you need to crack the code to gain access to the new planet. The encrypted planetery security systems are armed, and time is not on your side!", {que17, que18, que9, que10, que11, que12, que13, que14, que16, que15 });
+Level lev1 = Level("MISSION 1: OPERATION ESCAPE\n"
+        "It's the year 2098 and Earth is dying. The skies are red, the oceans are boiling, and the cities are in ruins. The last survivors rush towards the EX-7 Arkship, humanity's only chance of survival. Alert, Alert! \"Captain, we have a problem! The spaceship is not ready! The fuel reserves are unstable, the oxygen supply is low, and we don't have enough space for everyone!\" You, Captain Juno Vox, are the only person skilled enough to pilot the EX-7 Arkship and must make quick life-or-death decisions.\n\n"
+        "Your Mission is to Collect essential resources for the journey by answering critical questions.\n\n"
+        "Gameplay:\n"
+        "- Answer questions correctly to gain fuel.\n"
+        "- Incorrect answers will deplete fuel.\n"
+        "- Run out of fuel, and you'll have to restart the Mission.\n"
+	"- Each question is timed,so think quickly!\n"
+	"Time is running out, and every decision counts!", { que1, que2, que3, que4, que5, que6, que7, que8 });
+Level lev2 = Level("MISSION 2: SECURITY BREACH NEW PLANET\n"
+    "The EX-7 Arkship is navigating through the vast expanse of space in search of a new habitable planet. However, the journey is fraught with peril. Crew members must confront catastrophic events, make critical decisions, and confront the harsh reality that survival is not guaranteed.\n\n"
+    "To proceed, you must decipher the encryption code to gain access to the new planet. The planetary security systems are armed, and time is of the essence.\n\n"
+    "Gameplay:\n"
+    "- Answer questions correctly to increase fuel and oxygen.\n"
+    "- Incorrect answers will decrease fuel and oxygen.\n"
+    "- Run out of fuel or oxygen, and you'll have to restart the Mission.\n"
+    "- Each question is timed, so think quickly!\n"
+	"Remember Time is running out, and every decision counts!",
+	{que17, que18, que9, que10, que11, que12, que13, que14, que16, que15 });
 Level lev3 = Level("Mayday, mayday!!! We're about to crash...", { que19, que20, que21, que22, que23, que24, que25, que27 });
 Level chapters[3] = { lev1, lev2, lev3 }; // Initializers levels into an array
 
