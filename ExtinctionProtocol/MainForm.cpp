@@ -1,18 +1,22 @@
 #include "MainForm.h"
 #include "GameInfo.h"
-#include "Level.h"
 
 using namespace System;
 using namespace System::Windows::Forms;
 using namespace ExtinctionProtocol;
+using namespace System::IO; // For File Handling
 
 int main()
 {
+    // Ensure the users.txt file exists
+    if (!File::Exists("users.txt")) {
+        StreamWriter^ writer = gcnew StreamWriter("users.txt", true);
+        writer->Close();
+    }
 
     Application::EnableVisualStyles();
     Application::SetCompatibleTextRenderingDefault(false);
 
-    // Replace "ProjectName" with your actual namespace
     ExtinctionProtocol::MainForm form;
     Application::Run(% form); // Start the application
 
