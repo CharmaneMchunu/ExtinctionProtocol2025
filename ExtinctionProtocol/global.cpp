@@ -64,7 +64,7 @@ Option opt59 = Option("Reck", "Images/Lv1 Question 5 A.png", true);
 Option opt60 = Option("Pass", "Images/Lv1 Question 5 B.png", false);
 Option opt61 = Option("Open", "Images/Lv1 Question 5 A.png", false);
 Option opt62 = Option("Lock", "Images/Lv1 Question 5 B.png", false);
-Question que18 = Question("Encrypted Code: \"82 69 67 75\" \n Key: +1", "Images/Lv3 Question 3.png", { opt62, opt61, opt60, opt59 }, "M");
+Question que18 = Question("Encrypted Code: \"82 69 67 75\" \n Key: +1", "Images/Lv2 Encryption 1A.png", { opt62, opt61, opt60, opt59 }, "M");
 
 //continue with questions
 Option opt27 = Option("Fly through at full speed", "Images/Lv1 Question 5 A.png", false);
