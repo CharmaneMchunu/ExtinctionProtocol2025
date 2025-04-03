@@ -29,7 +29,7 @@ namespace ExtinctionProtocol {
 
 			fuelBar = gcnew FuelBar();
 			fuelBar->MaxFuel = 8;  // Full bar = 8 units 
-		
+
 			if (currLevel == 0) {
 				fuelBar->CurrentFuel = 0;  // Start empty for Level 1
 			}
@@ -37,7 +37,7 @@ namespace ExtinctionProtocol {
 				fuelBar->CurrentFuel = previousFuel;  // Keep fuel for next levels
 			}
 			fuelBar->Location = Point(661, 49);  // Adjust position
-			fuelBar->UpdateAppearance(); 
+			fuelBar->UpdateAppearance();
 			fuelBar->Dock = DockStyle::Left;
 
 			this->panel2->Controls->Clear();  // Remove anything inside panel2
@@ -46,7 +46,7 @@ namespace ExtinctionProtocol {
 			// Create "Out of Fuel" label (hidden initially)
 			outOfFuelLabel = gcnew Label();
 			outOfFuelLabel->Text = "You're out of fuel!!";
-			outOfFuelLabel->Font = gcnew Drawing::Font("Segoe UI",40, FontStyle::Bold);
+			outOfFuelLabel->Font = gcnew Drawing::Font("Segoe UI", 40, FontStyle::Bold);
 			outOfFuelLabel->ForeColor = Color::Red;
 			outOfFuelLabel->BackColor = Color::Black;
 			outOfFuelLabel->Size = Drawing::Size(300, 60);
@@ -62,7 +62,7 @@ namespace ExtinctionProtocol {
 			restartButton->Visible = false;
 			restartButton->Click += gcnew EventHandler(this, &QuestionForm::OnRestartButtonClick);
 			this->Controls->Add(restartButton);
-			
+
 
 			// Create fuel percentage label
 			lblFuelPercentage = gcnew Label();
@@ -76,7 +76,7 @@ namespace ExtinctionProtocol {
 			lblFuelPercentage->BringToFront();
 
 			UpdateFuelPercentage();
-	
+
 		}
 
 		void loadQuestion() {
@@ -131,16 +131,17 @@ namespace ExtinctionProtocol {
 				delete components;
 			}
 		}
+	private:int correctCount;
 	public: FuelBar^ fuelBar;
 	private:Button^ restartButton;
 	private:Label^ outOfFuelLabel;
-    private:Label^ lblFuelPercentage;
+	private:Label^ lblFuelPercentage;
 	private:static int previousFuel;
 	private: System::Windows::Forms::PictureBox^ pictureBox1;
-public: System::Windows::Forms::PictureBox^ pbxQuestion;
-private:
+	public: System::Windows::Forms::PictureBox^ pbxQuestion;
+	private:
 
-private:
+	private:
 
 	public: System::Windows::Forms::Panel^ pnlOxygen;
 	private: System::Windows::Forms::Panel^ pnlOxyback;
@@ -166,27 +167,33 @@ private:
 	private: System::Windows::Forms::Label^ lbltime;
 	private: System::Windows::Forms::Label^ lblProgress;
 	public: System::Windows::Forms::Timer^ tmrDecreTime;
-	private:int questionCount = 0; 
+	private:int questionCount = 0;
 	private:int totalQuestions = 8;
 	public: int queTime;
-		
-		 System::Media::SoundPlayer^ gameOverSound = gcnew System::Media::SoundPlayer("GameOver.wav");
-	
 
-private: System::Windows::Forms::Panel^ pnlRestart;
-public:
-private: System::Windows::Forms::Label^ lblGameState;
-private: System::Windows::Forms::Panel^ btnRestart;
-private: System::Windows::Forms::Label^ label1;
-private: System::Windows::Forms::Label^ lblLastScore;
+		  System::Media::SoundPlayer^ gameOverSound = gcnew System::Media::SoundPlayer("GameOver.wav");
 
 
+	private: System::Windows::Forms::Panel^ pnlRestart;
+	public:
+	private: System::Windows::Forms::Label^ lblGameState;
+	private: System::Windows::Forms::Panel^ btnRestart;
+	private: System::Windows::Forms::Label^ lblRestart;
+
+	private: System::Windows::Forms::Label^ lblLastScore;
+	private: System::Windows::Forms::Panel^ pnlScore;
+	private: System::Windows::Forms::Label^ lblFinalScore;
+	private: System::Windows::Forms::Label^ lblScoreText;
 
 
 
 
 
-	public:	 
+
+
+
+
+	public:
 	private: RadioButton^ selectedOpt;
 
 	protected:
@@ -226,9 +233,12 @@ private: System::Windows::Forms::Label^ lblLastScore;
 			this->lblProgress = (gcnew System::Windows::Forms::Label());
 			this->pnlRestart = (gcnew System::Windows::Forms::Panel());
 			this->btnRestart = (gcnew System::Windows::Forms::Panel());
-			this->label1 = (gcnew System::Windows::Forms::Label());
+			this->lblRestart = (gcnew System::Windows::Forms::Label());
 			this->lblLastScore = (gcnew System::Windows::Forms::Label());
 			this->lblGameState = (gcnew System::Windows::Forms::Label());
+			this->pnlScore = (gcnew System::Windows::Forms::Panel());
+			this->lblScoreText = (gcnew System::Windows::Forms::Label());
+			this->lblFinalScore = (gcnew System::Windows::Forms::Label());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxQuestion))->BeginInit();
 			this->pnlOxyback->SuspendLayout();
@@ -237,6 +247,7 @@ private: System::Windows::Forms::Label^ lblLastScore;
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxTimer))->BeginInit();
 			this->pnlRestart->SuspendLayout();
 			this->btnRestart->SuspendLayout();
+			this->pnlScore->SuspendLayout();
 			this->SuspendLayout();
 			// 
 			// pictureBox1
@@ -476,51 +487,51 @@ private: System::Windows::Forms::Label^ lblLastScore;
 			this->pnlRestart->Controls->Add(this->lblLastScore);
 			this->pnlRestart->Controls->Add(this->lblGameState);
 			this->pnlRestart->Cursor = System::Windows::Forms::Cursors::Hand;
-			this->pnlRestart->Location = System::Drawing::Point(132, 67);
+			this->pnlRestart->Location = System::Drawing::Point(170, 67);
 			this->pnlRestart->Margin = System::Windows::Forms::Padding(10);
 			this->pnlRestart->Name = L"pnlRestart";
-			this->pnlRestart->Size = System::Drawing::Size(638, 476);
+			this->pnlRestart->Size = System::Drawing::Size(562, 476);
 			this->pnlRestart->TabIndex = 10;
 			this->pnlRestart->Visible = false;
+			this->pnlRestart->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &QuestionForm::pnlRestart_Paint);
 			// 
 			// btnRestart
 			// 
 			this->btnRestart->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
 			this->btnRestart->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnRestart.BackgroundImage")));
 			this->btnRestart->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
-			this->btnRestart->Controls->Add(this->label1);
-			this->btnRestart->Location = System::Drawing::Point(211, 335);
+			this->btnRestart->Controls->Add(this->lblRestart);
+			this->btnRestart->Location = System::Drawing::Point(173, 335);
 			this->btnRestart->Name = L"btnRestart";
 			this->btnRestart->Size = System::Drawing::Size(196, 98);
 			this->btnRestart->TabIndex = 2;
 			this->btnRestart->Click += gcnew System::EventHandler(this, &QuestionForm::btnRestart_Click);
 			// 
-			// label1
+			// lblRestart
 			// 
-			this->label1->AutoSize = true;
-			this->label1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 17, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			this->lblRestart->AutoSize = true;
+			this->lblRestart->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 17, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->label1->ForeColor = System::Drawing::Color::White;
-			this->label1->Location = System::Drawing::Point(59, 42);
-			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(96, 29);
-			this->label1->TabIndex = 0;
-			this->label1->Text = L"Restart";
-			this->label1->Click += gcnew System::EventHandler(this, &QuestionForm::btnRestart_Click);
+			this->lblRestart->ForeColor = System::Drawing::Color::White;
+			this->lblRestart->Location = System::Drawing::Point(59, 42);
+			this->lblRestart->Name = L"lblRestart";
+			this->lblRestart->Size = System::Drawing::Size(96, 29);
+			this->lblRestart->TabIndex = 0;
+			this->lblRestart->Text = L"Restart";
+			this->lblRestart->Click += gcnew System::EventHandler(this, &QuestionForm::btnRestart_Click);
 			// 
 			// lblLastScore
 			// 
-			this->lblLastScore->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
-				| System::Windows::Forms::AnchorStyles::Right));
-			this->lblLastScore->AutoSize = true;
+			this->lblLastScore->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Left | System::Windows::Forms::AnchorStyles::Right));
 			this->lblLastScore->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 30, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->lblLastScore->ForeColor = System::Drawing::Color::Red;
 			this->lblLastScore->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"lblLastScore.Image")));
 			this->lblLastScore->Location = System::Drawing::Point(171, 215);
 			this->lblLastScore->Name = L"lblLastScore";
-			this->lblLastScore->Size = System::Drawing::Size(0, 46);
+			this->lblLastScore->Size = System::Drawing::Size(231, 63);
 			this->lblLastScore->TabIndex = 1;
+			this->lblLastScore->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
 			// 
 			// lblGameState
 			// 
@@ -529,11 +540,48 @@ private: System::Windows::Forms::Label^ lblLastScore;
 			this->lblGameState->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 34, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->lblGameState->ForeColor = System::Drawing::Color::White;
-			this->lblGameState->Location = System::Drawing::Point(167, 118);
+			this->lblGameState->Location = System::Drawing::Point(129, 118);
 			this->lblGameState->Name = L"lblGameState";
 			this->lblGameState->Size = System::Drawing::Size(311, 53);
 			this->lblGameState->TabIndex = 0;
 			this->lblGameState->Text = L"GAME OVER";
+			this->lblGameState->Click += gcnew System::EventHandler(this, &QuestionForm::lblGameState_Click);
+			// 
+			// pnlScore
+			// 
+			this->pnlScore->BackColor = System::Drawing::Color::Transparent;
+			this->pnlScore->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pnlScore.BackgroundImage")));
+			this->pnlScore->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+			this->pnlScore->Controls->Add(this->lblScoreText);
+			this->pnlScore->Controls->Add(this->lblFinalScore);
+			this->pnlScore->Location = System::Drawing::Point(266, 200);
+			this->pnlScore->Name = L"pnlScore";
+			this->pnlScore->Size = System::Drawing::Size(355, 200);
+			this->pnlScore->TabIndex = 12;
+			this->pnlScore->Visible = false;
+			this->pnlScore->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &QuestionForm::pnlScore_Paint);
+			// 
+			// lblScoreText
+			// 
+			this->lblScoreText->Font = (gcnew System::Drawing::Font(L"Segoe UI", 20, System::Drawing::FontStyle::Bold));
+			this->lblScoreText->ForeColor = System::Drawing::Color::White;
+			this->lblScoreText->Location = System::Drawing::Point(40, 20);
+			this->lblScoreText->Name = L"lblScoreText";
+			this->lblScoreText->Size = System::Drawing::Size(275, 40);
+			this->lblScoreText->TabIndex = 0;
+			this->lblScoreText->Text = L"Final Score : ";
+			this->lblScoreText->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
+			// 
+			// lblFinalScore
+			// 
+			this->lblFinalScore->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
+				| System::Windows::Forms::AnchorStyles::Right));
+			this->lblFinalScore->Font = (gcnew System::Drawing::Font(L"Segoe UI", 36, System::Drawing::FontStyle::Bold));
+			this->lblFinalScore->Location = System::Drawing::Point(-43, 80);
+			this->lblFinalScore->Name = L"lblFinalScore";
+			this->lblFinalScore->Size = System::Drawing::Size(441, 65);
+			this->lblFinalScore->TabIndex = 1;
+			this->lblFinalScore->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
 			// 
 			// QuestionForm
 			// 
@@ -553,6 +601,7 @@ private: System::Windows::Forms::Label^ lblLastScore;
 			this->Controls->Add(this->pbxQuestion);
 			this->Controls->Add(this->pictureBox1);
 			this->Controls->Add(this->pbxQuestions);
+			this->Controls->Add(this->pnlScore);
 			this->DoubleBuffered = true;
 			this->Name = L"QuestionForm";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
@@ -571,6 +620,7 @@ private: System::Windows::Forms::Label^ lblLastScore;
 			this->pnlRestart->PerformLayout();
 			this->btnRestart->ResumeLayout(false);
 			this->btnRestart->PerformLayout();
+			this->pnlScore->ResumeLayout(false);
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
@@ -593,7 +643,7 @@ private: System::Windows::Forms::Label^ lblLastScore;
 				restartButton->Visible = true;
 				UpdateFuelPercentage();
 				lblFuelPercentage->BringToFront();
-				
+
 			}
 		}
 
@@ -601,151 +651,186 @@ private: System::Windows::Forms::Label^ lblLastScore;
 		void OnRestartButtonClick(Object^ sender, EventArgs^ e) {
 			restartButton->Visible = false;
 			outOfFuelLabel->Visible = false;
+			pnlScore->Visible = false;
 			fuelBar->CurrentFuel = 0; // Reset fuel to 0%
 			fuelBar->UpdateAppearance();
 			previousFuel = 0;
 			loadQuestion();
 			UpdateFuelPercentage();
 			lblFuelPercentage->BringToFront();
-		
+
+
 		}
 
 #pragma endregion
 
-private: System::Void tmrQuestion_Tick(System::Object^ sender, System::EventArgs^ e) {
-	lblQuestion->Visible = true;
-	tmrQuestion->Enabled = false;
-}
+	private: System::Void tmrQuestion_Tick(System::Object^ sender, System::EventArgs^ e) {
+		lblQuestion->Visible = true;
+		tmrQuestion->Enabled = false;
+	}
 
-private: System::Void tmrOptions_Tick(System::Object^ sender, System::EventArgs^ e) {
-	gbxOptions->Visible = true;
-	tmrOptions->Enabled = false;
-}
+	private: System::Void tmrOptions_Tick(System::Object^ sender, System::EventArgs^ e) {
+		gbxOptions->Visible = true;
+		tmrOptions->Enabled = false;
+	}
 
-private: System::Void pbxQuestion_Click(System::Object^ sender, System::EventArgs^ e) {
-	if (pnlRestart->Visible == false) {
-		int selIndex = 4;
-		RadioButton^ rb;
-		for each (Control ^ ctrl in gbxOptions->Controls) {
-			selIndex--;
-			rb = dynamic_cast<RadioButton^>(ctrl);
-			if (rb->Checked) {
-				if (chapters[currLevel].getQuestionAt(currQuestion).getOptionAt(selIndex).isCorrectAns()) {
-					
-					System::Media::SoundPlayer^ wrongSound = gcnew System::Media::SoundPlayer("correctAnswer.wav");
-					wrongSound->Play();
-					// Level 1: Increase fuel for correct answers
-					if (currLevel == 0) {
-						++(*this->fuelBar);
-						UpdateFuelPercentage();
+	private: System::Void pbxQuestion_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (pnlRestart->Visible == false) {
+			int selIndex = 4;
+			RadioButton^ rb;
+			for each (Control ^ ctrl in gbxOptions->Controls) {
+				selIndex--;
+				rb = dynamic_cast<RadioButton^>(ctrl);
+				if (rb->Checked) {
+					if (chapters[currLevel].getQuestionAt(currQuestion).getOptionAt(selIndex).isCorrectAns()) {
+
+						System::Media::SoundPlayer^ wrongSound = gcnew System::Media::SoundPlayer("correctAnswer.wav");
+						wrongSound->Play();
+						// Level 1: Increase fuel for correct answers
+						if (currLevel == 0) {
+							++(*this->fuelBar);
+							UpdateFuelPercentage();
+						}
+
+						if (currLevel == 1) {
+							oxyLevel.increaseOxygenLevel(3);
+							pnlOxygen->Width = oxyLevel.getOxygenLevel();
+						}
+						correctCount++;
+						lblFinalScore->Text = "Score: " + correctCount.ToString() + " /8";
+					}
+					else {
+						System::Media::SoundPlayer^ correctSound = gcnew System::Media::SoundPlayer("wrongAnswer.wav");
+						correctSound->Play();
+						// Level 1 & 2: Decrease fuel for wrong answers
+						if (currLevel == 0 || currLevel == 1) {
+							--(*this->fuelBar);
+							UpdateFuelPercentage();
+						}
+
+						if (currLevel == 1) {
+							oxyLevel.decreaseOxygenLevel(25);
+							pnlOxygen->Width = oxyLevel.getOxygenLevel();
+
+						}
 					}
 
-					if (currLevel == 1) {	
-						oxyLevel.increaseOxygenLevel(3);
-						pnlOxygen->Width = oxyLevel.getOxygenLevel();
-					}
-				}
-				else {
-					System::Media::SoundPlayer^ correctSound = gcnew System::Media::SoundPlayer("wrongAnswer.wav");
-					correctSound->Play();
-					// Level 1 & 2: Decrease fuel for wrong answers
-					if (currLevel == 0 || currLevel == 1) {
-						--(*this->fuelBar);
-						UpdateFuelPercentage();
+					if (oxyLevel.getOxygenLevel() < 2) {
+						// View restart menu
+						lblLastScore->Text = "Final Score: " + correctCount.ToString() + "/" + ((currLevel + 1) * 8).ToString();
+						pnlRestart->Visible = true;
+
+
+						gameOverSound->Play();
+						break;
 					}
 
-					if (currLevel == 1) {
-						oxyLevel.decreaseOxygenLevel(25);
-						pnlOxygen->Width = oxyLevel.getOxygenLevel();
+					// If fuel reaches 0, show "Out of Fuel" and Restart Button
+					if (fuelBar->CurrentFuel == 0 && currLevel == 1) {
+						outOfFuelLabel->Visible = true;
+						lblLastScore->Text = "Final Score: " + correctCount.ToString() + "/" + ((currLevel + 1) * 8).ToString();
+						pnlRestart->Visible = true;
+						break;
+					}
+
+					rb->Checked = false;
+					// If this is the last question in the level, save fuel and load the next level
+					if (!chapters[currLevel].hasNextQuestion()) {
+						previousFuel = fuelBar->CurrentFuel; // Save current fuel for next level
+						delete selectedOpt;
+						pnlScore->Visible = true;
+						lblFinalScore->Text = correctCount.ToString() + "/8";
+						lblScoreText->BringToFront();
+						lblFinalScore->BringToFront();
+
+						gbxOptions->Visible = false;
+						lblQuestion->Visible = false;
+						tmrDecreTime->Enabled = false;
+
+						pnlRestart->Visible = true;
+						lblGameState->Text = "Quiz Complete!";
+						lblLastScore->Text = "Final Score: " + correctCount.ToString() + "/" + ((currLevel + 1) * 8).ToString();
+						lblRestart->Text = "Next Level";
 
 					}
-				}
+					else {
+						loadQuestion(); // Load the next question
+						selectedOpt = nullptr;
+					}
 
-				if (oxyLevel.getOxygenLevel() < 2) {
-					// View restart menu
-					pnlRestart->Visible = true;
-					
-					gameOverSound->Play();
 					break;
 				}
-
-				// If fuel reaches 0, show "Out of Fuel" and Restart Button
-				if (fuelBar->CurrentFuel == 0 && currLevel == 1) {
-					outOfFuelLabel->Visible = true;
-					pnlRestart->Visible = true;
-					break;
-				}
-
-				rb->Checked = false;
-				// If this is the last question in the level, save fuel and load the next level
-				if (!chapters[currLevel].hasNextQuestion()) {
-					previousFuel = fuelBar->CurrentFuel; // Save current fuel for next level
-					delete selectedOpt;
-					this->Close(); // Close current form
-					loadNextLevel(); // Start next level
-				}
-				else {
-					loadQuestion(); // Load the next question
-					selectedOpt = nullptr;
-				}
-
-				break;
 			}
 		}
 	}
-}
 
-private: System::Void rdbOpt1_CheckedChanged(System::Object^ sender, System::EventArgs^ e) {
-	selectedOpt = dynamic_cast<RadioButton^>(sender);
-}
+	private: System::Void rdbOpt1_CheckedChanged(System::Object^ sender, System::EventArgs^ e) {
+		selectedOpt = dynamic_cast<RadioButton^>(sender);
+	}
 
-private: System::Void tmrDecreTime_Tick(System::Object^ sender, System::EventArgs^ e) {
+	private: System::Void tmrDecreTime_Tick(System::Object^ sender, System::EventArgs^ e) {
 
-	if (pnlRestart->Visible == false ) {
-		queTime--;
+		if (pnlRestart->Visible == false) {
+			queTime--;
 
-		if (queTime < 10) {
-			lbltime->ForeColor = Color::Red;
-			lbltime->Text = gcnew String("00:0" + queTime);
-		}
-		else {
-			lbltime->ForeColor = Color::White;
-			lbltime->Text = gcnew String("00:" + queTime);
-		}
-
-		if (queTime == 0) {
-			tmrDecreTime->Enabled = false;
-			if (selectedOpt != nullptr) {
-				pbxQuestion_Click(sender, e);
+			if (queTime < 10) {
+				lbltime->ForeColor = Color::Red;
+				lbltime->Text = gcnew String("00:0" + queTime);
 			}
 			else {
-				// Replace code to display restart menu
-				pnlRestart->Visible = true;
-				gameOverSound->Play();
+				lbltime->ForeColor = Color::White;
+				lbltime->Text = gcnew String("00:" + queTime);
+			}
+
+			if (queTime == 0) {
+				tmrDecreTime->Enabled = false;
+				if (selectedOpt != nullptr) {
+					pbxQuestion_Click(sender, e);
+				}
+				else {
+					// Replace code to display restart menu
+					lblLastScore->Text = "Final Score: " + correctCount.ToString() + "/" + ((currLevel + 1) * 8).ToString();
+					pnlRestart->Visible = true;
+					gameOverSound->Play();
+				}
 			}
 		}
 	}
-}
 
-private: System::Void QuestionForm_Load(System::Object^ sender, System::EventArgs^ e) {
-	// Level 3: Hide the fuel bar
-	if (currLevel == 2) {
-		this->fuelBar->Visible = false;
-		this->panel2->Visible = false;
-		this->pnlOxygen->Visible = false;
-		this->pnlOxyback->Visible = false;
-		this->lblFuelPercentage->Visible = false;
+	private: System::Void QuestionForm_Load(System::Object^ sender, System::EventArgs^ e) {
+		// Level 3: Hide the fuel bar
+		if (currLevel == 2) {
+			this->fuelBar->Visible = false;
+			this->panel2->Visible = false;
+			this->pnlOxygen->Visible = false;
+			this->pnlOxyback->Visible = false;
+			this->lblFuelPercentage->Visible = false;
 
 
+		}
 	}
-}
-private: System::Void btnRestart_Click(System::Object^ sender, System::EventArgs^ e) {
-	oxyLevel.setOxygenLevel(208);
-	previousFuel = 0;
-	currLevel = -1;
-	this->Close();
-	loadNextLevel();
-}
+	private: System::Void btnRestart_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (lblRestart->Text == "Restart") {
 
-};
+
+			correctCount = 0;
+			lblFinalScore->Text = "Score: 0/8";
+			pnlScore->Visible = false;
+
+			oxyLevel.setOxygenLevel(208);
+			previousFuel = 0;
+			currLevel = -1;
+		}
+		this->Close();
+
+		loadNextLevel();
+	}
+
+	private: System::Void pnlScore_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
+	}
+	private: System::Void lblGameState_Click(System::Object^ sender, System::EventArgs^ e) {
+	}
+	private: System::Void pnlRestart_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
+	}
+	};
 }
