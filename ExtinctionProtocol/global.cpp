@@ -52,21 +52,6 @@ Option opt26 = Option("False", "Images/Lv3 Question 5 B.png", false);
 Question que8 = Question("Taking a scientist who can find resources on other planets will be beneficial.", "Images/Lv3 Question 1.png", { opt25, opt26 }, "TF");
 
 //level 2 questions
-
-//decryption questions
-Option opt55 = Option("Time", "Images/Lv1 Question 5 A.png", true);
-Option opt56 = Option("Code", "Images/Lv1 Question 5 B.png", false);
-Option opt57 = Option("Star", "Images/Lv1 Question 5 A.png", false);
-Option opt58 = Option("Safe", "Images/Lv1 Question 5 B.png", false);
-Question que17 = Question("Encrypted Code: \"84 73 77 69\" \n Key: +3", "Images/Lv3 Question 3.png",  { opt58, opt57, opt56, opt55 }, "M");
-
-Option opt59 = Option("Reck", "Images/Lv1 Question 5 A.png", true);
-Option opt60 = Option("Pass", "Images/Lv1 Question 5 B.png", false);
-Option opt61 = Option("Open", "Images/Lv1 Question 5 A.png", false);
-Option opt62 = Option("Lock", "Images/Lv1 Question 5 B.png", false);
-Question que18 = Question("Encrypted Code: \"82 69 67 75\" \n Key: +1", "Images/Lv3 Question 3.png", { opt62, opt61, opt60, opt59 }, "M");
-
-//continue with questions
 Option opt27 = Option("Fly through at full speed", "Images/Lv1 Question 5 A.png", false);
 Option opt28 = Option("Use the ship's shields", "Images/Lv1 Question 5 B.png", false);
 Option opt29 = Option("Manuever at a steady speed", "Images/Lv1 Question 5 A.png", true);
@@ -77,17 +62,23 @@ Option opt31 = Option("True", "Images/Lv3 Question 5 A.png", true);
 Option opt32 = Option("False", "Images/Lv3 Question 5 B.png", false);
 Question que10 = Question("Sealing off affected areas and rerouting oxygen can temporary stabilize the situation", "Images/Lv3 Question 1.png",  { opt31, opt32 }, "TF");
 
-Option opt33 = Option("Outrun it", "Images/Lv1 Question 5 A.png", false);
-Option opt34 = Option("Use gravity slingshot manuevers", "Images/Lv1 Question 5 B.png", true);
-Option opt35 = Option("Drift through silently", "Images/Lv1 Question 5 A.png", false);
-Option opt36 = Option("Fire the ships weapons", "Images/Lv1 Question 5 B.png", false);
-Question que11 = Question("How should the crew handle the gravitational anomaly?", "Images/Lv3 Question 3.png", { opt33, opt34, opt35, opt36 }, "M");
+Option opt97 = Option("Ignore it", "Images/Lv1 Question 5 A.png", false);
+Option opt98 = Option("Approach with caution", "Images/Lv1 Question 5 B.png", true);
+Option opt99 = Option("Land on the nearest moon", "Images/Lv1 Question 5 A.png", false);
+Option opt100 = Option("Power up weapons", "Images/Lv1 Question 5 B.png", false);
+Question que28 = Question("How should the crew respond to an alien signal?", "Images/Lv3 Question 3.png", { opt97, opt98, opt99, opt100 }, "M");
 
 Option opt37 = Option("Prioritise essential crew members", "Images/Lv1 Question 5 A.png", true);
 Option opt38 = Option("Divide food equally", "Images/Lv1 Question 5 B.png", true);
 Option opt39 = Option("Eat only emergency rations", "Images/Lv1 Question 5 A.png", false);
 Option opt40 = Option("Food chosen by luck", "Images/Lv1 Question 5 B.png", false);
 Question que12 = Question("How should the food be distributed?", "Images/Lv3 Question 3.png", { opt37, opt38, opt39, opt40 }, "M");
+
+Option opt33 = Option("Outrun it", "Images/Lv1 Question 5 A.png", false);
+Option opt34 = Option("Use gravity slingshot manuevers", "Images/Lv1 Question 5 B.png", true);
+Option opt35 = Option("Drift through silently", "Images/Lv1 Question 5 A.png", false);
+Option opt36 = Option("Fire the ships weapons", "Images/Lv1 Question 5 B.png", false);
+Question que11 = Question("How should the crew handle the gravitational anomaly?", "Images/Lv3 Question 3.png", { opt33, opt34, opt35, opt36 }, "M");
 
 Option opt41 = Option("Maximizing communication range", "Images/Lv1 Question 5 A.png", false);
 Option opt42 = Option("Maximizing speed", "Images/Lv1 Question 5 B.png", false);
@@ -111,6 +102,18 @@ Option opt49 = Option("Everyone", "Images/Lv1 Question 5 A.png", false);
 Option opt50 = Option("Nobody", "Images/Lv1 Question 5 B.png", false);
 Question que15 = Question("Who should be the last survivor to reach the planet?", "Images/Lv3 Question 3.png", { opt47, opt48, opt49, opt50 }, "M");
 
+//decryption questions
+Option opt55 = Option("Time", "Images/Lv1 Question 5 A.png", true);
+Option opt56 = Option("Code", "Images/Lv1 Question 5 B.png", false);
+Option opt57 = Option("Star", "Images/Lv1 Question 5 A.png", false);
+Option opt58 = Option("Safe", "Images/Lv1 Question 5 B.png", false);
+Question que17 = Question("Encrypted Code: \"87 76 80 72\" \n Key: 3", "Images/Lv3 Question 3.png", { opt58, opt57, opt56, opt55 }, "M");
+
+Option opt59 = Option("Reck", "Images/Lv1 Question 5 A.png", true);
+Option opt60 = Option("Pass", "Images/Lv1 Question 5 B.png", false);
+Option opt61 = Option("Open", "Images/Lv1 Question 5 A.png", false);
+Option opt62 = Option("Lock", "Images/Lv1 Question 5 B.png", false);
+Question que18 = Question("Encrypted Code: \"83 70 68 76\" \n Key: 1", "Images/Lv3 Question 3.png", { opt62, opt61, opt60, opt59 }, "M");
 
 //level 3
 
@@ -180,7 +183,7 @@ Level lev2 = Level("MISSION 2: SECURITY BREACH NEW PLANET\n"
     "- Run out of fuel or oxygen, and you'll have to restart the Mission.\n"
     "- Each question is timed, so think quickly!\n"
 	"Remember Time is running out, and every decision counts!",
-	{que17, que18, que9, que10, que11, que12, que13, que14, que16, que15 });
+	{que9, que10, que28, que11, que12, que13, que14, que16, que15, que17, que18 });
 Level lev3 = Level("Mayday, mayday!!! We're about to crash...", { que19, que20, que21, que22, que23, que24, que25, que27 });
 Level chapters[3] = { lev1, lev2, lev3 }; // Initializers levels into an array
 

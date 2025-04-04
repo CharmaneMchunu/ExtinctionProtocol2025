@@ -2,6 +2,7 @@
 #include "Question.h"
 #include "global.h"
 #include "QuestionForm.h"
+#include "Login.h"
 
 namespace ExtinctionProtocol {
 
@@ -216,6 +217,15 @@ namespace ExtinctionProtocol {
 				secondForm->gbxOptions->Controls[index]->Visible = true;
 				index--;
 			}
+			
+			//show login form after level 3 storyline
+			if (currLevel == 2) {
+				Login^ loginForm = gcnew Login();
+				this->Hide();
+				loginForm->Show();
+				return; // prevent continuing to the question form
+			}
+
 			
 			this->Hide();
 			secondForm->pnlOxygen->Width = oxyLevel.getOxygenLevel();

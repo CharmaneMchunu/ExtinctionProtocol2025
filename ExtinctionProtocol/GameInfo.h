@@ -102,7 +102,7 @@ namespace ExtinctionProtocol {
 			this->panel1->Controls->Add(this->label1);
 			this->panel1->Location = System::Drawing::Point(12, 33);
 			this->panel1->Name = L"panel1";
-			this->panel1->Size = System::Drawing::Size(1438, 636);
+			this->panel1->Size = System::Drawing::Size(1346, 495);
 			this->panel1->TabIndex = 0;
 			// 
 			// label1
@@ -120,7 +120,7 @@ namespace ExtinctionProtocol {
 			// 
 			this->button1->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
 			this->button1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 16));
-			this->button1->Location = System::Drawing::Point(613, 803);
+			this->button1->Location = System::Drawing::Point(567, 662);
 			this->button1->Name = L"button1";
 			this->button1->Size = System::Drawing::Size(228, 75);
 			this->button1->TabIndex = 1;
@@ -132,7 +132,7 @@ namespace ExtinctionProtocol {
 			// 
 			this->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"$this.BackgroundImage")));
 			this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
-			this->ClientSize = System::Drawing::Size(1462, 890);
+			this->ClientSize = System::Drawing::Size(1370, 749);
 			this->Controls->Add(this->panel1);
 			this->Controls->Add(this->button1);
 			this->Name = L"GameInfo";
