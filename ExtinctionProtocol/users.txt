@@ -1,3 +1,7 @@
+<<<<<<< HEAD
 andiswa,12345
 andiswa,1234
 andiswa,1234
+=======
+gug1,1
+>>>>>>> acc430a04f58f23cadb790d52f3650570d6f38d4
