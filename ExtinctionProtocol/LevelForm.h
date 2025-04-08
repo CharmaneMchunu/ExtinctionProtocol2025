@@ -2,7 +2,7 @@
 #include "Question.h"
 #include "global.h"
 #include "QuestionForm.h"
-#include "Login.h"
+#include "AccessCode.h"
 
 namespace ExtinctionProtocol {
 
@@ -101,9 +101,8 @@ namespace ExtinctionProtocol {
 				static_cast<System::Byte>(0)));
 			this->lblLevel->ForeColor = System::Drawing::Color::White;
 			this->lblLevel->Location = System::Drawing::Point(0, 0);
-			this->lblLevel->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->lblLevel->Name = L"lblLevel";
-			this->lblLevel->Size = System::Drawing::Size(199, 75);
+			this->lblLevel->Size = System::Drawing::Size(149, 61);
 			this->lblLevel->TabIndex = 0;
 			this->lblLevel->Text = L"Lvl 1";
 			this->lblLevel->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
@@ -113,10 +112,9 @@ namespace ExtinctionProtocol {
 			this->button1->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
 			this->button1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 17, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->button1->Location = System::Drawing::Point(463, 597);
-			this->button1->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->button1->Location = System::Drawing::Point(347, 485);
 			this->button1->Name = L"button1";
-			this->button1->Size = System::Drawing::Size(251, 69);
+			this->button1->Size = System::Drawing::Size(188, 56);
 			this->button1->TabIndex = 3;
 			this->button1->Text = L"Begin";
 			this->button1->UseVisualStyleBackColor = true;
@@ -133,23 +131,22 @@ namespace ExtinctionProtocol {
 				static_cast<System::Byte>(0)));
 			this->lblStoryline->ForeColor = System::Drawing::Color::White;
 			this->lblStoryline->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"lblStoryline.Image")));
-			this->lblStoryline->Location = System::Drawing::Point(32, 31);
-			this->lblStoryline->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+			this->lblStoryline->Location = System::Drawing::Point(24, 25);
 			this->lblStoryline->Name = L"lblStoryline";
-			this->lblStoryline->Size = System::Drawing::Size(1122, 669);
+			this->lblStoryline->Size = System::Drawing::Size(842, 544);
 			this->lblStoryline->TabIndex = 4;
 			this->lblStoryline->Text = L"(Story line)";
 			this->lblStoryline->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
 			this->lblStoryline->Visible = false;
+			this->lblStoryline->Click += gcnew System::EventHandler(this, &LevelForm::lblStoryline_Click);
 			// 
 			// pbxLevel
 			// 
 			this->pbxLevel->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->pbxLevel->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxLevel.Image")));
 			this->pbxLevel->Location = System::Drawing::Point(0, 0);
-			this->pbxLevel->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->pbxLevel->Name = L"pbxLevel";
-			this->pbxLevel->Size = System::Drawing::Size(1183, 735);
+			this->pbxLevel->Size = System::Drawing::Size(887, 597);
 			this->pbxLevel->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
 			this->pbxLevel->TabIndex = 5;
 			this->pbxLevel->TabStop = false;
@@ -169,26 +166,24 @@ namespace ExtinctionProtocol {
 			this->pnlLevelsback->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pnlLevelsback.BackgroundImage")));
 			this->pnlLevelsback->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->pnlLevelsback->Controls->Add(this->lblLevel);
-			this->pnlLevelsback->Location = System::Drawing::Point(477, 66);
-			this->pnlLevelsback->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->pnlLevelsback->Location = System::Drawing::Point(358, 54);
 			this->pnlLevelsback->Name = L"pnlLevelsback";
-			this->pnlLevelsback->Size = System::Drawing::Size(199, 75);
+			this->pnlLevelsback->Size = System::Drawing::Size(149, 61);
 			this->pnlLevelsback->TabIndex = 6;
 			// 
 			// LevelForm
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
+			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::White;
 			this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
-			this->ClientSize = System::Drawing::Size(1183, 735);
+			this->ClientSize = System::Drawing::Size(887, 597);
 			this->Controls->Add(this->pnlLevelsback);
 			this->Controls->Add(this->button1);
 			this->Controls->Add(this->lblStoryline);
 			this->Controls->Add(this->pbxLevel);
 			this->DoubleBuffered = true;
 			this->ForeColor = System::Drawing::SystemColors::ControlText;
-			this->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->Name = L"LevelForm";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"Level";
@@ -218,11 +213,28 @@ namespace ExtinctionProtocol {
 				index--;
 			}
 			
-			//show login form after level 3 storyline
+			// Check if the current level is Chapter 3
 			if (currLevel == 2) {
-				Login^ loginForm = gcnew Login();
+				QuestionForm^ chapter3Form = gcnew QuestionForm();
+				chapter3Form->BackgroundImage = Image::FromFile(gcnew String(currQues.getImagePath().c_str()));
+				chapter3Form->pbxQuestion->Image = Image::FromFile(gcnew String(currQues.getImagePath().c_str()));
+				chapter3Form->lblQuestion->Text = gcnew String(currQues.getText().c_str());
+
+				// Populate the options for Chapter 3
+				index = 3;
+				for (Option queOpts : currQues.getOptions()) {
+					chapter3Form->gbxOptions->Controls[index]->Visible = true;
+					chapter3Form->gbxOptions->Controls[index]->Text = gcnew String(queOpts.getText().c_str());
+					index--;
+				}
+
+				// Pass the QuestionForm to the AccessCode form
+				AccessCode^ loginForm = gcnew AccessCode(chapter3Form, "timereck");
+				
+				// Hide the current form and show the AccessCode form
 				this->Hide();
 				loginForm->Show();
+				
 				return; // prevent continuing to the question form
 			}
 
@@ -281,6 +293,8 @@ private: System::Void LevelForm_Load(System::Object^ sender, System::EventArgs^ 
 	currentCharIndex = 0;
 	lblStoryline->Text = ""; // Clear previous text
 	tmrStory->Start(); // Start typing effect
+}
+private: System::Void lblStoryline_Click(System::Object^ sender, System::EventArgs^ e) {
 }
 };
 }

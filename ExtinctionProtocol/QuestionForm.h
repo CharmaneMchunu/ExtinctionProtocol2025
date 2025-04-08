@@ -25,6 +25,8 @@ namespace ExtinctionProtocol {
 			//
 			//TODO: Add the constructor code here
 			//
+			
+
 			this->panel2->Visible = true;
 
 			fuelBar = gcnew FuelBar();
@@ -43,17 +45,6 @@ namespace ExtinctionProtocol {
 			this->panel2->Controls->Clear();  // Remove anything inside panel2
 			this->panel2->Controls->Add(fuelBar);
 
-			// Create "Out of Fuel" label (hidden initially)
-			outOfFuelLabel = gcnew Label();
-			outOfFuelLabel->Text = "You're out of fuel!!";
-			outOfFuelLabel->Font = gcnew Drawing::Font("Segoe UI", 40, FontStyle::Bold);
-			outOfFuelLabel->ForeColor = Color::Red;
-			outOfFuelLabel->BackColor = Color::Black;
-			outOfFuelLabel->Size = Drawing::Size(300, 60);
-			outOfFuelLabel->Location = Point(270, 280);
-			outOfFuelLabel->Visible = false;
-			this->Controls->Add(outOfFuelLabel);
-
 			// Create restart button (hidden initially)
 			restartButton = gcnew Button();
 			restartButton->Text = "Restart";
@@ -70,14 +61,11 @@ namespace ExtinctionProtocol {
 			lblFuelPercentage->ForeColor = Color::White;
 			lblFuelPercentage->BackColor = Color::Transparent;
 			lblFuelPercentage->Size = Drawing::Size(50, 20);
-			lblFuelPercentage->Text = "0%";
-			lblFuelPercentage->Location = Point(panel2->Left + 420, panel2->Top);
-			this->Controls->Add(lblFuelPercentage);
-			lblFuelPercentage->BringToFront();
-
+		
 			UpdateFuelPercentage();
 
 		}
+		
 
 		void loadQuestion() {
 			QuestionForm^ secondForm = this; // Points to the current form
@@ -134,7 +122,6 @@ namespace ExtinctionProtocol {
 	private:int correctCount;
 	public: FuelBar^ fuelBar;
 	private:Button^ restartButton;
-	private:Label^ outOfFuelLabel;
 	private:Label^ lblFuelPercentage;
 	private:static int previousFuel;
 	private: System::Windows::Forms::PictureBox^ pictureBox1;
@@ -172,24 +159,21 @@ namespace ExtinctionProtocol {
 	public: int queTime;
 
 		  System::Media::SoundPlayer^ gameOverSound = gcnew System::Media::SoundPlayer("GameOver.wav");
+public: System::Windows::Forms::Panel^ pnlRestart;
+public: System::Windows::Forms::Label^ lblGameState;
+public: System::Windows::Forms::Panel^ btnRestart;
 
 
-	private: System::Windows::Forms::Panel^ pnlRestart;
+
 	public:
-	private: System::Windows::Forms::Label^ lblGameState;
-	private: System::Windows::Forms::Panel^ btnRestart;
+
+
 	private: System::Windows::Forms::Label^ lblRestart;
 
 	private: System::Windows::Forms::Label^ lblLastScore;
 	private: System::Windows::Forms::Panel^ pnlScore;
 	private: System::Windows::Forms::Label^ lblFinalScore;
 	private: System::Windows::Forms::Label^ lblScoreText;
-
-
-
-
-
-
 
 
 
@@ -550,7 +534,6 @@ namespace ExtinctionProtocol {
 			// pnlScore
 			// 
 			this->pnlScore->BackColor = System::Drawing::Color::Transparent;
-			this->pnlScore->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pnlScore.BackgroundImage")));
 			this->pnlScore->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->pnlScore->Controls->Add(this->lblScoreText);
 			this->pnlScore->Controls->Add(this->lblFinalScore);
@@ -636,21 +619,10 @@ namespace ExtinctionProtocol {
 			}
 		}
 
-		// Method to handle fuel depletion
-		void HandleFuelDepletion() {
-			if (fuelBar->CurrentFuel == 0) {
-				outOfFuelLabel->Visible = true;
-				restartButton->Visible = true;
-				UpdateFuelPercentage();
-				lblFuelPercentage->BringToFront();
-
-			}
-		}
 
 		// Event handler for restart button click
 		void OnRestartButtonClick(Object^ sender, EventArgs^ e) {
 			restartButton->Visible = false;
-			outOfFuelLabel->Visible = false;
 			pnlScore->Visible = false;
 			fuelBar->CurrentFuel = 0; // Reset fuel to 0%
 			fuelBar->UpdateAppearance();
@@ -725,17 +697,28 @@ namespace ExtinctionProtocol {
 						break;
 					}
 
-					// If fuel reaches 0, show "Out of Fuel" and Restart Button
+					// If fuel reaches 0, show Restart Button
 					if (fuelBar->CurrentFuel == 0 && currLevel == 1) {
-						outOfFuelLabel->Visible = true;
 						lblLastScore->Text = "Final Score: " + correctCount.ToString() + "/" + ((currLevel + 1) * 8).ToString();
 						pnlRestart->Visible = true;
+						this->lblGameState->Text = L"GAME OVER\n FUEL DEPLETED";
+
+
+						gameOverSound->Play();
 						break;
 					}
 
 					rb->Checked = false;
 					// If this is the last question in the level, save fuel and load the next level
 					if (!chapters[currLevel].hasNextQuestion()) {
+						if (currLevel == 0 && fuelBar->CurrentFuel == 0) {
+							lblLastScore->Text = "Final Score: " + correctCount.ToString() + "/" + ((currLevel + 1) * 8).ToString();
+							pnlRestart->Visible = true;
+							lblGameState->Text = "GAME OVER!\n FUEL DEPLETED!!";
+							gameOverSound->Play();
+							return;  // Stop further processing.
+						}
+
 						previousFuel = fuelBar->CurrentFuel; // Save current fuel for next level
 						delete selectedOpt;
 						pnlScore->Visible = true;

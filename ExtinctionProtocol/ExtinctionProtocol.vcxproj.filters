@@ -42,7 +42,7 @@
     <ClCompile Include="Oxygen.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Login.cpp">
+    <ClCompile Include="AccessCode.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -77,7 +77,7 @@
     <ClInclude Include="Oxygen.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Login.h">
+    <ClInclude Include="AccessCode.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
