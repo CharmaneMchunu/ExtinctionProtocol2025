@@ -19,6 +19,7 @@ namespace ExtinctionProtocol {
 		bool hasNextQuestion(); // Checks if more questions exists
 		Question getQuestionAt(int index);
 		Question getNextQuestion(); // Gets the next question
+		int getNumOfQuestions(); // Get the total number of questions
 	};
 }
 
