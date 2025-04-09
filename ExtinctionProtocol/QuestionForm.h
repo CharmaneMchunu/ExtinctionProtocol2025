@@ -701,7 +701,7 @@ public: System::Windows::Forms::Panel^ btnRestart;
 					if (fuelBar->CurrentFuel == 0 && currLevel == 1) {
 						lblLastScore->Text = "Final Score: " + correctCount.ToString() + "/" + ((currLevel + 1) * 8).ToString();
 						pnlRestart->Visible = true;
-						this->lblGameState->Text = L"GAME OVER\n FUEL DEPLETED";
+						this->lblGameState->Text = L"GAME OVER\nFUEL DEPLETED";
 
 
 						gameOverSound->Play();
@@ -714,7 +714,7 @@ public: System::Windows::Forms::Panel^ btnRestart;
 						if (currLevel == 0 && fuelBar->CurrentFuel == 0) {
 							lblLastScore->Text = "Final Score: " + correctCount.ToString() + "/" + ((currLevel + 1) * 8).ToString();
 							pnlRestart->Visible = true;
-							lblGameState->Text = "GAME OVER!\n FUEL DEPLETED!!";
+							lblGameState->Text = "GAME OVER!\nFUEL DEPLETED!!";
 							gameOverSound->Play();
 							return;  // Stop further processing.
 						}

@@ -161,19 +161,18 @@ namespace ExtinctionProtocol {
 			if (attempts < 3) {
 				int remaining = 3 - attempts;
 				lblFeedback->ForeColor = Color::Cyan;
-				lblFeedback->Text = "INVALID PASSWORD!\n Attempts remaining: " + remaining.ToString();
+				lblFeedback->Text = "INVALID PASSWORD!\nAttempts remaining: " + remaining.ToString();
 				txtPassword->Clear();
 			}
 			else {
-				
-				this->Hide();
+			
 				if (questionForm != nullptr) {
 					questionForm->pnlRestart->Visible = true;
-					questionForm->lblGameState->Text = "GAME OVER!\n ACCESS CODE INCORRECT!";
+					questionForm->lblGameState->Text = "GAME OVER!\nACCESS CODE INCORRECT!";
 					questionForm->gameOverSound->Play();
 					questionForm->Show();
 				}
-				this->Hide();
+			this->Hide();
 				
 			}
 		}
