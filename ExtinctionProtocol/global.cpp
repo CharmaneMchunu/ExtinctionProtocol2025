@@ -53,20 +53,6 @@ Question que8 = Question("Taking a scientist who can find resources on other pla
 
 //level 2 questions
 
-//decryption questions
-Option opt55 = Option("Time", "Images/Lv1 Question 5 A.png", true);
-Option opt56 = Option("Code", "Images/Lv1 Question 5 B.png", false);
-Option opt57 = Option("Star", "Images/Lv1 Question 5 A.png", false);
-Option opt58 = Option("Safe", "Images/Lv1 Question 5 B.png", false);
-Question que17 = Question("Encrypted Code: \"84 73 77 69\" \n Key: +3", "Images/Lv2 Encryption 1A.png", { opt58, opt57, opt56, opt55 }, "M");
-
-Option opt59 = Option("Reck", "Images/Lv1 Question 5 A.png", true);
-Option opt60 = Option("Pass", "Images/Lv1 Question 5 B.png", false);
-Option opt61 = Option("Open", "Images/Lv1 Question 5 A.png", false);
-Option opt62 = Option("Lock", "Images/Lv1 Question 5 B.png", false);
-Question que18 = Question("Encrypted Code: \"82 69 67 75\" \n Key: +1", "Images/Lv2 Encryption 1A.png", { opt62, opt61, opt60, opt59 }, "M");
-
-//continue with questions
 Option opt27 = Option("Fly through at full speed", "Images/Lv1 Question 5 A.png", false);
 Option opt28 = Option("Use the ship's shields", "Images/Lv1 Question 5 B.png", false);
 Option opt29 = Option("Manuever at a steady speed", "Images/Lv1 Question 5 A.png", true);
@@ -110,6 +96,21 @@ Option opt48 = Option("The last remaining crew member", "Images/Lv1 Question 5 B
 Option opt49 = Option("Everyone", "Images/Lv1 Question 5 A.png", false);
 Option opt50 = Option("Nobody", "Images/Lv1 Question 5 B.png", false);
 Question que15 = Question("Who should be the last survivor to reach the planet?", "Images/Lv3 Question 3.png", { opt47, opt48, opt49, opt50 }, "M");
+
+
+//decryption questions
+Option opt55 = Option("Time", "Images/Lv1 Question 5 A.png", true);
+Option opt56 = Option("Code", "Images/Lv1 Question 5 B.png", false);
+Option opt57 = Option("Star", "Images/Lv1 Question 5 A.png", false);
+Option opt58 = Option("Safe", "Images/Lv1 Question 5 B.png", false);
+Question que17 = Question("Encrypted Code: \"87 76 80 72\" \n Key: 3", "Images/Lv2 Encryption 1A.png", { opt58, opt57, opt56, opt55 }, "M");
+
+Option opt59 = Option("Reck", "Images/Lv1 Question 5 A.png", true);
+Option opt60 = Option("Pass", "Images/Lv1 Question 5 B.png", false);
+Option opt61 = Option("Open", "Images/Lv1 Question 5 A.png", false);
+Option opt62 = Option("Lock", "Images/Lv1 Question 5 B.png", false);
+Question que18 = Question("Encrypted Code: \"83 70 68 76\" \n Key: 1", "Images/Lv2 Encryption 1A.png", { opt62, opt61, opt60, opt59 }, "M");
+
 
 
 //level 3
@@ -163,43 +164,43 @@ Question que27 = Question("You must choose: Will humanity merge with the AI, or 
 
 
 Level lev1 = Level("MISSION 1: OPERATION ESCAPE\n"
-	"It's the year 2098 and Earth is dying. The skies are red, the oceans are boiling, and the cities are in ruins. The last survivors rush towards the EX-7 Arkship, humanity's only chance of survival. Alert, Alert! \"Captain, we have a problem! The spaceship is not ready! The fuel reserves are unstable, the oxygen supply is low, and we don't have enough space for everyone!\" You, Captain Juno Vox, are the only person skilled enough to pilot the EX-7 Arkship and must make quick life-or-death decisions.\n\n"
-	"Your Mission is to Collect essential resources for the journey by answering critical questions.\n\n"
-	"Gameplay:\n"
-	"- Answer questions correctly to gain fuel.\n"
-	"- Incorrect answers will deplete fuel.\n"
-	"- Run out of fuel, and you'll have to restart the Mission.\n"
-	"- Each question is timed,so think quickly!\n"
-	"Time is running out, and every decision counts!", { que1, que2, que3, que4, que5, que6, que7, que8 });
+    "It's the year 2098 and Earth is dying. The skies are red, the oceans are boiling, and the cities are in ruins. The last survivors rush towards the EX-7 Arkship, humanity's only chance of survival. Alert, Alert! \"Captain, we have a problem! The spaceship is not ready! The fuel reserves are unstable, the oxygen supply is low, and we don't have enough space for everyone!\" You, Captain Juno Vox, are the only person skilled enough to pilot the EX-7 Arkship and must make quick life-or-death decisions.\n\n"
+    "Your Mission is to Collect essential resources for the journey by answering critical questions.\n\n"
+    "Gameplay:\n"
+    "- Answer questions correctly to gain fuel.\n"
+    "- Incorrect answers will deplete fuel.\n"
+    "- Run out of fuel, and you'll have to restart the Mission.\n"
+    "- Each question is timed,so think quickly!\n"
+    "Time is running out, and every decision counts!", { que1, que2, que3, que4, que5, que6, que7, que8 });
 Level lev2 = Level("MISSION 2: SECURITY BREACH NEW PLANET\n"
-	"The EX-7 Arkship is navigating through the vast expanse of space in search of a new habitable planet. However, the journey is fraught with peril. Crew members must confront catastrophic events, make critical decisions, and confront the harsh reality that survival is not guaranteed.\n\n"
-	"To proceed, you must decipher the encryption code to gain access to the new planet. The planetary security systems are armed, and time is of the essence.\n\n"
-	"Gameplay:\n"
-	"- Answer questions correctly to increase fuel and oxygen.\n"
-	"- Incorrect answers will decrease fuel and oxygen.\n"
-	"- Run out of fuel or oxygen, and you'll have to restart the Mission.\n"
-	"- Each question is timed, so think quickly!\n"
-	"Remember Time is running out, and every decision counts!",
-	{ que17, que18, que9, que10, que11, que12, que13, que14, que16, que15 });
+    "The EX-7 Arkship is navigating through the vast expanse of space in search of a new habitable planet. However, the journey is fraught with peril. Crew members must confront catastrophic events, make critical decisions, and confront the harsh reality that survival is not guaranteed.\n\n"
+    "To proceed, you must decipher the encryption code to gain access to the new planet. The planetary security systems are armed, and time is of the essence.\n\n"
+    "Gameplay:\n"
+    "- Answer questions correctly to increase fuel and oxygen.\n"
+    "- Incorrect answers will decrease fuel and oxygen.\n"
+    "- Run out of fuel or oxygen, and you'll have to restart the Mission.\n"
+    "- Each question is timed, so think quickly!\n"
+    "Remember Time is running out, and every decision counts!",
+    { que9, que10, que11, que12, que13, que14, que16, que15, que17, que18 });
 Level lev3 = Level("Mayday, mayday!!! We're about to crash...", { que19, que20, que21, que22, que23, que24, que25, que27 });
 Level chapters[3] = { lev1, lev2, lev3 }; // Initializers levels into an array
 
 void loadNextLevel() {
-	if (currLevel < 2) {
-		currLevel++;
-		currQuestion = -1;
+    if (currLevel < 2) {
+        currLevel++;
+        currQuestion = -1;
 
-		LevelForm^ secondForm = gcnew LevelForm();
-		string scurlevel = "Lvl " + std::to_string(currLevel + 1);
+        LevelForm^ secondForm = gcnew LevelForm();
+        string scurlevel = "Lvl " + std::to_string(currLevel + 1);
 
-		secondForm->BackgroundImage = Image::FromFile("Images/Level " + (currLevel + 1) + ".png");
-		secondForm->pbxLevel->Image = Image::FromFile("Images/Level " + (currLevel + 1) + ".png"); // Changes levelform background image to correspond to levels theme image
-		secondForm->lblLevel->Text = gcnew System::String(scurlevel.c_str());
-		secondForm->lblStoryline->Text = gcnew System::String(chapters[currLevel].getStoryLine().c_str()); // Changes text to correspond with level's story line
+        secondForm->BackgroundImage = Image::FromFile("Images/Level " + (currLevel + 1) + ".png");
+        secondForm->pbxLevel->Image = Image::FromFile("Images/Level " + (currLevel + 1) + ".png"); // Changes levelform background image to correspond to levels theme image
+        secondForm->lblLevel->Text = gcnew System::String(scurlevel.c_str());
+        secondForm->lblStoryline->Text = gcnew System::String(chapters[currLevel].getStoryLine().c_str()); // Changes text to correspond with level's story line
 
-		secondForm->Show();
-	}
-	else {
-		// Add Code to display players final score/results
-	}
+        secondForm->Show();
+    }
+    else {
+        // Add Code to display players final score/results
+    }
 }
