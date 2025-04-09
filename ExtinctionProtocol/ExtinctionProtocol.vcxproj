@@ -44,14 +44,14 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <CLRSupport>true</CLRSupport>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <CLRSupport>true</CLRSupport>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
@@ -142,12 +142,12 @@ xcopy /E /I /Y "$(ProjectDir)Images" "$(TargetDir)Images"</Command>
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="GameInfo.cpp" />
     <ClCompile Include="global.cpp" />
     <ClCompile Include="Level.cpp" />
     <ClCompile Include="AccessCode.cpp" />
     <ClCompile Include="MainForm.cpp" />
     <ClCompile Include="LevelForm.cpp" />
+    <ClCompile Include="GameInfoForm.cpp" />
     <ClCompile Include="Option.cpp" />
     <ClCompile Include="Oxygen.cpp" />
     <ClCompile Include="Question.cpp" />
@@ -155,9 +155,6 @@ xcopy /E /I /Y "$(ProjectDir)Images" "$(TargetDir)Images"</Command>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="FuelBar.h" />
-    <ClInclude Include="GameInfo.h">
-      <FileType>CppForm</FileType>
-    </ClInclude>
     <ClInclude Include="global.h" />
     <ClInclude Include="Level.h" />
     <ClInclude Include="AccessCode.h">
@@ -169,6 +166,10 @@ xcopy /E /I /Y "$(ProjectDir)Images" "$(TargetDir)Images"</Command>
     <ClInclude Include="LevelForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="GameInfoForm.h">
+      <FileType>CppForm</FileType>
+      <DeploymentContent>true</DeploymentContent>
+    </ClInclude>
     <ClInclude Include="Option.h" />
     <ClInclude Include="Oxygen.h" />
     <ClInclude Include="Question.h" />
@@ -177,8 +178,8 @@ xcopy /E /I /Y "$(ProjectDir)Images" "$(TargetDir)Images"</Command>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="GameInfo.resx">
-      <DependentUpon>GameInfo.h</DependentUpon>
+    <EmbeddedResource Include="GameInfoForm.resx">
+      <DependentUpon>GameInfoForm.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LevelForm.resx">
       <DependentUpon>LevelForm.h</DependentUpon>

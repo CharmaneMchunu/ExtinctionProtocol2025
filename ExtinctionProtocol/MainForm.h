@@ -1,5 +1,5 @@
 #pragma once
-#include "GameInfo.h"
+#include "GameInfoForm.h"
 #include <fstream>  // File handling
 
 namespace ExtinctionProtocol {
@@ -165,7 +165,7 @@ namespace ExtinctionProtocol {
 			if (IsUserRegistered(username, password)) {
 				MessageBox::Show("Welcome, " + username + "! Starting the quiz...");
 				this->Hide();
-				GameInfo^ secondForm = gcnew GameInfo();
+				GameInfoForm^ secondForm = gcnew GameInfoForm();
 				secondForm->Show();
 			}
 			else {

@@ -140,7 +140,7 @@ namespace ExtinctionProtocol {
 			this->Controls->Add(this->button1);
 			this->DoubleBuffered = true;
 			this->Name = L"GameInfo";
-			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
+			this->StartPosition = System::Windows::Forms::FormStartPosition::Manual;
 			this->Text = L"GameInfo";
 			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
 			this->Load += gcnew System::EventHandler(this, &GameInfo::GameInfo_Load);
