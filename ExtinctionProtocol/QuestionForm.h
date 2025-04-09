@@ -495,15 +495,18 @@ private:
 			// 
 			// lblRestart
 			// 
-			this->lblRestart->AutoSize = true;
+			this->lblRestart->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
+				| System::Windows::Forms::AnchorStyles::Left)
+				| System::Windows::Forms::AnchorStyles::Right));
 			this->lblRestart->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 17, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->lblRestart->ForeColor = System::Drawing::Color::White;
-			this->lblRestart->Location = System::Drawing::Point(59, 42);
+			this->lblRestart->Location = System::Drawing::Point(25, 23);
 			this->lblRestart->Name = L"lblRestart";
-			this->lblRestart->Size = System::Drawing::Size(96, 29);
+			this->lblRestart->Size = System::Drawing::Size(168, 66);
 			this->lblRestart->TabIndex = 0;
 			this->lblRestart->Text = L"Restart";
+			this->lblRestart->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
 			this->lblRestart->Click += gcnew System::EventHandler(this, &QuestionForm::btnRestart_Click);
 			// 
 			// lblLastScore
@@ -589,12 +592,15 @@ private:
 			this->Controls->Add(this->pbxQuestions);
 			this->Controls->Add(this->pnlScore);
 			this->DoubleBuffered = true;
+			this->KeyPreview = true;
 			this->Name = L"QuestionForm";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"Questions";
 			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
 			this->Load += gcnew System::EventHandler(this, &QuestionForm::QuestionForm_Load);
 			this->Click += gcnew System::EventHandler(this, &QuestionForm::pbxQuestion_Click);
+			this->KeyDown += gcnew System::Windows::Forms::KeyEventHandler(this, &QuestionForm::QuestionForm_KeyDown);
+			this->KeyPress += gcnew System::Windows::Forms::KeyPressEventHandler(this, &QuestionForm::QuestionForm_KeyPress);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->EndInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxQuestion))->EndInit();
 			this->pnlOxyback->ResumeLayout(false);
@@ -604,7 +610,6 @@ private:
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxTimer))->EndInit();
 			this->pnlRestart->ResumeLayout(false);
 			this->btnRestart->ResumeLayout(false);
-			this->btnRestart->PerformLayout();
 			this->pnlScore->ResumeLayout(false);
 			this->ResumeLayout(false);
 			this->PerformLayout();
@@ -667,7 +672,7 @@ private:
 						}
 
 						PlayerScore++;
-						lblFinalScore->Text = "Score: " + PlayerScore.ToString() + " /8";
+						lblLastScore->Text = "Final Score: " + PlayerScore.ToString() + "/" + TotalScore.ToString();
 					}
 					else {
 						System::Media::SoundPlayer^ correctSound = gcnew System::Media::SoundPlayer("wrongAnswer.wav");
@@ -723,11 +728,21 @@ private:
 						gbxOptions->Visible = false;
 						lblQuestion->Visible = false;
 						tmrDecreTime->Enabled = false;
+						
+						questionCount++;
+						int progress = static_cast<int>((static_cast<double>(questionCount) / totalQuestions) * 100);
+						lblProgress->Text = "Progress: " + progress.ToString() + "%";
 
 						pnlRestart->Visible = true;
-						lblGameState->Text = "Level Complete!";
+						if (currLevel < 2) {
+							lblGameState->Text = "Level Complete!";
+							lblRestart->Text = "Next Level";
+						}
+						else {
+							lblGameState->Text = "Game Complete!";
+							lblRestart->Text = "Finish";
+						}
 						lblLastScore->Text = "Final Score: " + PlayerScore.ToString() + "/" + TotalScore.ToString();
-						lblRestart->Text = "Next Level";
 
 					}
 					else {
@@ -806,5 +821,16 @@ private:
 	}
 	private: System::Void pnlRestart_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
 	}
-	};
+	private: System::Void QuestionForm_KeyPress(System::Object^ sender, System::Windows::Forms::KeyPressEventArgs^ e) {
+
+	}
+private: System::Void QuestionForm_KeyDown(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) {
+	if (e->KeyCode == Keys::Enter)
+	{
+		pbxQuestion_Click(sender, e);
+		e->SuppressKeyPress = true; // Optional: stops the 'ding' sound
+	}
+}
+
+};
 }

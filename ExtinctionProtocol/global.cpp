@@ -193,7 +193,8 @@ void loadNextLevel() {
         currLevel++;
         currQuestion = -1;
 
-        for (int i = 0; i < currLevel; i++) {
+        TotalScore = 0;
+        for (int i = 0; i <= currLevel; i++) {
             TotalScore += chapters[i].getNumOfQuestions();
         }
 
