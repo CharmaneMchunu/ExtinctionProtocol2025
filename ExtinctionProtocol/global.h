@@ -12,7 +12,9 @@ extern Level chapters[3]; // Global variable declared to store levels in sequent
 extern Oxygen oxyLevel; // Global variable declared to manage oxygen levels
 extern int currLevel; // Global variable declared to manage level iteration
 extern int currQuestion; // Global variable declared to manage question iteration
+extern int PlayerScore; // Global variable declared to manage player's score
+extern int TotalScore;
 
-void loadNextLevel(); // Global method to 
+void loadNextLevel(); // Global method to load next level
 
 #endif // !GLOBAL_H

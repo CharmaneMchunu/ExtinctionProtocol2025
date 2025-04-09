@@ -38,4 +38,9 @@ namespace ExtinctionProtocol {
 			loadNextLevel();
 		}
 	}
+	int Level::getNumOfQuestions()
+	{
+		questions.shrink_to_fit();
+		return questions.size();
+	}
 }

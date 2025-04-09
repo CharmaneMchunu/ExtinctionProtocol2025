@@ -7,6 +7,9 @@ using namespace System::Drawing;
 
 int currLevel = -1; // variable to index current level
 int currQuestion = -1; // variable to index current question of a level
+int PlayerScore = 0;
+int TotalScore = 8;
+
 Oxygen oxyLevel = Oxygen();
 
 Option opt1 = Option("True", "Images/Lv3 Question 5 A.png", true);
@@ -83,7 +86,7 @@ Question que13 = Question("What should be the primary consideration when selecti
 
 Option opt45 = Option("True", "Images/Lv3 Question 5 A.png", true);
 Option opt46 = Option("False", "Images/Lv3 Question 5 B.png", false);
-Question que14 = Question("Qurantining crew member and administrating broad-spectrum antibiotics is teh safest approach", "Images/Lv3 Question 1.png", { opt45, opt46 }, "TF");
+Question que14 = Question("Quarantining crew member and administrating broad-spectrum antibiotics is teh safest approach", "Images/Lv3 Question 1.png", { opt45, opt46 }, "TF");
 
 Option opt51 = Option("Shut down non-essential systems", "Images/Lv1 Question 6 A.png", true);
 Option opt52 = Option("Keep all systems running", "Images/Lv1 Question 6 B.png", false);
@@ -119,13 +122,13 @@ Option opt63 = Option("Dense tech-forest canopy", "Images/Lv1 Question 5 A.png",
 Option opt64 = Option("Shallow plasma lake", "Images/Lv1 Question 5 B.png", false);
 Option opt65 = Option("Ancient AI ruins", "Images/Lv1 Question 5 A.png", false);
 Option opt66 = Option("Metallic ravine", "Images/Lv1 Question 5 B.png", false);
-Question que19 = Question("Select emergency landing site", "Images/Lv3 Question 3.png", { opt63, opt64, opt65, opt66 }, "M");
+Question que19 = Question("Select emergency landing site", "Images/Lv3 Question 1.png", { opt63, opt64, opt65, opt66 }, "M");
 
 Option opt67 = Option("Timelock", "Images/Lv1 Question 5 A.png", true);
 Option opt68 = Option("Starlock", "Images/Lv1 Question 5 B.png", false);
 Option opt69 = Option("Codepass", "Images/Lv1 Question 5 A.png", false);
 Option opt70 = Option("	Timereck", "Images/Lv1 Question 5 B.png", false);
-Question que20 = Question("Enter the correct decrypted password", "Images/Lv3 Question 3.png", { opt67, opt68, opt69, opt70 }, "M");
+Question que20 = Question("Enter the correct decrypted password", "Images/Lv3 Question 2.png", { opt67, opt68, opt69, opt70 }, "M");
 
 Option opt71 = Option("ACCESS_MED.TIMELOCK", "Images/Lv1 Question 5 A.png", false);
 Option opt72 = Option("RUN_HEALCODE.TIMELOCK", "Images/Lv1 Question 5 B.png", true);
@@ -135,32 +138,32 @@ Question que21 = Question("Enter the correct command to activate healing nanites
 
 Option opt75 = Option("True", "Images/Lv3 Question 5 A.png", true);
 Option opt76 = Option("False", "Images/Lv3 Question 5 B.png", false);
-Question que22 = Question("Do you trust the scanner's readings?", "Images/Lv3 Question 1.png", { opt75, opt76 }, "TF");
+Question que22 = Question("Do you trust the scanner's readings?", "Images/Lv3 Question 4.png", { opt75, opt76 }, "TF");
 
 
 Option opt77 = Option("AI-powered cave", "Images/Lv1 Question 5 A.png", false);
 Option opt78 = Option("Ship's escape pod", "Images/Lv1 Question 5 B.png", true);
 Option opt79 = Option("Underground data vault", "Images/Lv1 Question 5 A.png", false);
 Option opt80 = Option("Holographic dome", "Images/Lv1 Question 5 B.png", false);
-Question que23 = Question("Choose a shelter", "Images/Lv3 Question 3.png", { opt77, opt78, opt79, opt80 }, "M");
+Question que23 = Question("Choose a shelter", "Images/Lv3 Question 5.png", { opt77, opt78, opt79, opt80 }, "M");
 
 Option opt81 = Option("Experimental nano-serum", "Images/Lv1 Question 5 A.png", true);
 Option opt82 = Option("Traditional sealant", "Images/Lv1 Question 5 B.png", false);
 Option opt83 = Option("Cryo-stasis", "Images/Lv1 Question 5 A.png", false);
 Option opt84 = Option("Alien bio-gel", "Images/Lv1 Question 5 B.png", false);
-Question que24 = Question("Remaining medical options: Choose wisely", "Images/Lv3 Question 3.png", { opt81, opt82, opt83, opt84 }, "M");
+Question que24 = Question("Remaining medical options: Choose wisely", "Images/Lv3 Question 6.png", { opt81, opt82, opt83, opt84 }, "M");
 
 Option opt85 = Option("Enter Level 2 code", "Images/Lv1 Question 5 A.png", false);
 Option opt86 = Option("Reprogram the AI", "Images/Lv1 Question 5 B.png", true);
 Option opt87 = Option("Override the system", "Images/Lv1 Question 5 A.png", false);
 Option opt88 = Option("Appeal to the AI's logic", "Images/Lv1 Question 5 B.png", false);
-Question que25 = Question("How do respond to the AI's challenge?", "Images/Lv3 Question 3.png", { opt85, opt86, opt87, opt88 }, "M");
+Question que25 = Question("How do respond to the AI's challenge?", "Images/Lv3 Question 7.png", { opt85, opt86, opt87, opt88 }, "M");
 
 Option opt93 = Option("Merge with AI", "Images/Lv1 Question 5 A.png", true);
 Option opt94 = Option("Reject AI", "Images/Lv1 Question 5 B.png", false);
 Option opt95 = Option("Hack the X01", "Images/Lv1 Question 5 A.png", false);
 Option opt96 = Option("Destroy X01's AI", "Images/Lv1 Question 5 B.png", false);
-Question que27 = Question("You must choose: Will humanity merge with the AI, or will you attempt to maintain your organic existence", "Images/Lv3 Question 3.png", { opt93, opt94, opt95, opt96 }, "M");
+Question que27 = Question("You must choose: Will humanity merge with the AI, or will you attempt to maintain your organic existence", "Images/Lv3 Question 8.png", { opt93, opt94, opt95, opt96 }, "M");
 
 
 Level lev1 = Level("MISSION 1: OPERATION ESCAPE\n"
@@ -189,6 +192,10 @@ void loadNextLevel() {
     if (currLevel < 2) {
         currLevel++;
         currQuestion = -1;
+
+        for (int i = 0; i < currLevel; i++) {
+            TotalScore += chapters[i].getNumOfQuestions();
+        }
 
         LevelForm^ secondForm = gcnew LevelForm();
         string scurlevel = "Lvl " + std::to_string(currLevel + 1);

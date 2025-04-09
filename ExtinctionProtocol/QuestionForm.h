@@ -155,13 +155,13 @@ namespace ExtinctionProtocol {
 	private: System::Windows::Forms::Label^ lblProgress;
 	public: System::Windows::Forms::Timer^ tmrDecreTime;
 	private:int questionCount = 0;
-	private:int totalQuestions = 8;
+	private:int totalQuestions = chapters[currLevel].getNumOfQuestions();
 	public: int queTime;
 
-		  System::Media::SoundPlayer^ gameOverSound = gcnew System::Media::SoundPlayer("GameOver.wav");
-public: System::Windows::Forms::Panel^ pnlRestart;
-public: System::Windows::Forms::Label^ lblGameState;
-public: System::Windows::Forms::Panel^ btnRestart;
+	System::Media::SoundPlayer^ gameOverSound = gcnew System::Media::SoundPlayer("GameOver.wav");
+	public: System::Windows::Forms::Panel^ pnlRestart;
+	public: System::Windows::Forms::Label^ lblGameState;
+	public: System::Windows::Forms::Panel^ btnRestart;
 
 
 
@@ -169,8 +169,10 @@ public: System::Windows::Forms::Panel^ btnRestart;
 
 
 	private: System::Windows::Forms::Label^ lblRestart;
+	public: System::Windows::Forms::Label^ lblLastScore;
+private:
 
-	private: System::Windows::Forms::Label^ lblLastScore;
+
 	private: System::Windows::Forms::Panel^ pnlScore;
 	private: System::Windows::Forms::Label^ lblFinalScore;
 	private: System::Windows::Forms::Label^ lblScoreText;
@@ -519,16 +521,17 @@ public: System::Windows::Forms::Panel^ btnRestart;
 			// 
 			// lblGameState
 			// 
-			this->lblGameState->Anchor = System::Windows::Forms::AnchorStyles::Top;
-			this->lblGameState->AutoSize = true;
+			this->lblGameState->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
+				| System::Windows::Forms::AnchorStyles::Right));
 			this->lblGameState->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 34, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->lblGameState->ForeColor = System::Drawing::Color::White;
-			this->lblGameState->Location = System::Drawing::Point(129, 118);
+			this->lblGameState->Location = System::Drawing::Point(17, 71);
 			this->lblGameState->Name = L"lblGameState";
-			this->lblGameState->Size = System::Drawing::Size(311, 53);
+			this->lblGameState->Size = System::Drawing::Size(524, 110);
 			this->lblGameState->TabIndex = 0;
 			this->lblGameState->Text = L"GAME OVER";
+			this->lblGameState->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
 			this->lblGameState->Click += gcnew System::EventHandler(this, &QuestionForm::lblGameState_Click);
 			// 
 			// pnlScore
@@ -600,7 +603,6 @@ public: System::Windows::Forms::Panel^ btnRestart;
 			this->gbxOptions->PerformLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxTimer))->EndInit();
 			this->pnlRestart->ResumeLayout(false);
-			this->pnlRestart->PerformLayout();
 			this->btnRestart->ResumeLayout(false);
 			this->btnRestart->PerformLayout();
 			this->pnlScore->ResumeLayout(false);
@@ -664,12 +666,8 @@ public: System::Windows::Forms::Panel^ btnRestart;
 							UpdateFuelPercentage();
 						}
 
-						if (currLevel == 1) {
-							oxyLevel.increaseOxygenLevel(3);
-							pnlOxygen->Width = oxyLevel.getOxygenLevel();
-						}
-						correctCount++;
-						lblFinalScore->Text = "Score: " + correctCount.ToString() + " /8";
+						PlayerScore++;
+						lblFinalScore->Text = "Score: " + PlayerScore.ToString() + " /8";
 					}
 					else {
 						System::Media::SoundPlayer^ correctSound = gcnew System::Media::SoundPlayer("wrongAnswer.wav");
@@ -683,13 +681,13 @@ public: System::Windows::Forms::Panel^ btnRestart;
 						if (currLevel == 1) {
 							oxyLevel.decreaseOxygenLevel(25);
 							pnlOxygen->Width = oxyLevel.getOxygenLevel();
-
 						}
 					}
 
-					if (oxyLevel.getOxygenLevel() < 2) {
+					if (oxyLevel.getOxygenLevel() <= 0) {
 						// View restart menu
-						lblLastScore->Text = "Final Score: " + correctCount.ToString() + "/" + ((currLevel + 1) * 8).ToString();
+						lblGameState->Text = "GAME OVER\nOXYGEN DEPLETED!!";
+						lblLastScore->Text = "Final Score: " + PlayerScore.ToString() + "/" + TotalScore.ToString();
 						pnlRestart->Visible = true;
 
 
@@ -699,7 +697,7 @@ public: System::Windows::Forms::Panel^ btnRestart;
 
 					// If fuel reaches 0, show Restart Button
 					if (fuelBar->CurrentFuel == 0 && currLevel == 1) {
-						lblLastScore->Text = "Final Score: " + correctCount.ToString() + "/" + ((currLevel + 1) * 8).ToString();
+						lblLastScore->Text = "Final Score: " + PlayerScore.ToString() + "/" + TotalScore.ToString();
 						pnlRestart->Visible = true;
 						this->lblGameState->Text = L"GAME OVER\nFUEL DEPLETED";
 
@@ -712,27 +710,23 @@ public: System::Windows::Forms::Panel^ btnRestart;
 					// If this is the last question in the level, save fuel and load the next level
 					if (!chapters[currLevel].hasNextQuestion()) {
 						if (currLevel == 0 && fuelBar->CurrentFuel == 0) {
-							lblLastScore->Text = "Final Score: " + correctCount.ToString() + "/" + ((currLevel + 1) * 8).ToString();
-							pnlRestart->Visible = true;
 							lblGameState->Text = "GAME OVER!\nFUEL DEPLETED!!";
+							lblLastScore->Text = "Final Score: " + correctCount.ToString() + "/" + TotalScore.ToString();
+							pnlRestart->Visible = true;
 							gameOverSound->Play();
 							return;  // Stop further processing.
 						}
 
 						previousFuel = fuelBar->CurrentFuel; // Save current fuel for next level
 						delete selectedOpt;
-						pnlScore->Visible = true;
-						lblFinalScore->Text = correctCount.ToString() + "/8";
-						lblScoreText->BringToFront();
-						lblFinalScore->BringToFront();
 
 						gbxOptions->Visible = false;
 						lblQuestion->Visible = false;
 						tmrDecreTime->Enabled = false;
 
 						pnlRestart->Visible = true;
-						lblGameState->Text = "Quiz Complete!";
-						lblLastScore->Text = "Final Score: " + correctCount.ToString() + "/" + ((currLevel + 1) * 8).ToString();
+						lblGameState->Text = "Level Complete!";
+						lblLastScore->Text = "Final Score: " + PlayerScore.ToString() + "/" + TotalScore.ToString();
 						lblRestart->Text = "Next Level";
 
 					}
@@ -772,7 +766,8 @@ public: System::Windows::Forms::Panel^ btnRestart;
 				}
 				else {
 					// Replace code to display restart menu
-					lblLastScore->Text = "Final Score: " + correctCount.ToString() + "/" + ((currLevel + 1) * 8).ToString();
+					lblGameState->Text = "GAME OVER\nTIME DEPLETED!!";
+					lblLastScore->Text = "Final Score: " + PlayerScore.ToString() + "/" + TotalScore.ToString();
 					pnlRestart->Visible = true;
 					gameOverSound->Play();
 				}
@@ -788,24 +783,20 @@ public: System::Windows::Forms::Panel^ btnRestart;
 			this->pnlOxygen->Visible = false;
 			this->pnlOxyback->Visible = false;
 			this->lblFuelPercentage->Visible = false;
-
-
 		}
 	}
 	private: System::Void btnRestart_Click(System::Object^ sender, System::EventArgs^ e) {
 		if (lblRestart->Text == "Restart") {
-
-
-			correctCount = 0;
-			lblFinalScore->Text = "Score: 0/8";
+			PlayerScore = 0;
+			lblFinalScore->Text = "Score: 0/"+TotalScore.ToString();
 			pnlScore->Visible = false;
 
 			oxyLevel.setOxygenLevel(208);
 			previousFuel = 0;
 			currLevel = -1;
 		}
-		this->Close();
 
+		this->Close();
 		loadNextLevel();
 	}
 

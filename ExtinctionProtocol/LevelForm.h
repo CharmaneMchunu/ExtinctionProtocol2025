@@ -215,21 +215,12 @@ namespace ExtinctionProtocol {
 			
 			// Check if the current level is Chapter 3
 			if (currLevel == 2) {
-				QuestionForm^ chapter3Form = gcnew QuestionForm();
-				chapter3Form->BackgroundImage = Image::FromFile(gcnew String(currQues.getImagePath().c_str()));
-				chapter3Form->pbxQuestion->Image = Image::FromFile(gcnew String(currQues.getImagePath().c_str()));
-				chapter3Form->lblQuestion->Text = gcnew String(currQues.getText().c_str());
-
-				// Populate the options for Chapter 3
-				index = 3;
-				for (Option queOpts : currQues.getOptions()) {
-					chapter3Form->gbxOptions->Controls[index]->Visible = true;
-					chapter3Form->gbxOptions->Controls[index]->Text = gcnew String(queOpts.getText().c_str());
-					index--;
-				}
+				secondForm->pnlOxygen->Width = oxyLevel.getOxygenLevel();
+				secondForm->queTime = 15;
+				secondForm->tmrDecreTime->Enabled = false;
 
 				// Pass the QuestionForm to the AccessCode form
-				AccessCode^ loginForm = gcnew AccessCode(chapter3Form, "timereck");
+				AccessCode^ loginForm = gcnew AccessCode(secondForm,"timereck");
 				
 				// Hide the current form and show the AccessCode form
 				this->Hide();
@@ -237,13 +228,13 @@ namespace ExtinctionProtocol {
 				
 				return; // prevent continuing to the question form
 			}
-
-			
-			this->Hide();
-			secondForm->pnlOxygen->Width = oxyLevel.getOxygenLevel();
-			secondForm->queTime = 15;
-			secondForm->tmrDecreTime->Enabled = true;
-			secondForm->Show();
+			else {
+				this->Hide();
+				secondForm->pnlOxygen->Width = oxyLevel.getOxygenLevel();
+				secondForm->queTime = 15;
+				secondForm->tmrDecreTime->Enabled = true;
+				secondForm->Show();
+			}
 		}
 		else {
 			this->Close();
