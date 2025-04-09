@@ -24,7 +24,7 @@ namespace ExtinctionProtocol {
 			questionForm->pnlRestart->Visible = true;
 			lblFeedback->Text = "YOU HAVE 3 ATTEMPTS!";
 		}
-		AccessCode(QuestionForm^ qForm, String^ expectedPassword) {
+		AccessCode(QuestionForm^& qForm, String^ expectedPassword) {
 			InitializeComponent();
 			this->questionForm = qForm;
 			this->correctPassword = expectedPassword;
@@ -43,7 +43,7 @@ namespace ExtinctionProtocol {
 				delete components;
 			}
 		}
-	private: System::Windows::Forms::Button^ btnLogin;
+
 	private: System::Windows::Forms::TextBox^ txtPassword;
 	private: System::Windows::Forms::Label^ lblFeedback;
 	private: Panel^ pnlRestart;
@@ -51,6 +51,7 @@ namespace ExtinctionProtocol {
 	private: QuestionForm^ questionForm;
 
 	private:String^ correctPassword;
+	private: System::Windows::Forms::Panel^ panel1;
 	protected:
 
 	protected:
@@ -68,25 +69,10 @@ namespace ExtinctionProtocol {
 		void InitializeComponent(void)
 		{
 			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(AccessCode::typeid));
-			this->btnLogin = (gcnew System::Windows::Forms::Button());
 			this->txtPassword = (gcnew System::Windows::Forms::TextBox());
 			this->lblFeedback = (gcnew System::Windows::Forms::Label());
+			this->panel1 = (gcnew System::Windows::Forms::Panel());
 			this->SuspendLayout();
-			// 
-			// btnLogin
-			// 
-			this->btnLogin->BackColor = System::Drawing::Color::Black;
-			this->btnLogin->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 20.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->btnLogin->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(128)), static_cast<System::Int32>(static_cast<System::Byte>(255)),
-				static_cast<System::Int32>(static_cast<System::Byte>(255)));
-			this->btnLogin->Location = System::Drawing::Point(773, 397);
-			this->btnLogin->Name = L"btnLogin";
-			this->btnLogin->Size = System::Drawing::Size(145, 43);
-			this->btnLogin->TabIndex = 0;
-			this->btnLogin->Text = L"LOGIN";
-			this->btnLogin->UseVisualStyleBackColor = false;
-			this->btnLogin->Click += gcnew System::EventHandler(this, &AccessCode::btnLogin_Click);
 			// 
 			// txtPassword
 			// 
@@ -114,6 +100,16 @@ namespace ExtinctionProtocol {
 			this->lblFeedback->TabIndex = 2;
 			this->lblFeedback->Text = L"YOU HAVE 3 ATTEMPTS!";
 			// 
+			// panel1
+			// 
+			this->panel1->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Right));
+			this->panel1->BackColor = System::Drawing::Color::Transparent;
+			this->panel1->Location = System::Drawing::Point(766, 385);
+			this->panel1->Name = L"panel1";
+			this->panel1->Size = System::Drawing::Size(158, 56);
+			this->panel1->TabIndex = 3;
+			this->panel1->Click += gcnew System::EventHandler(this, &AccessCode::btnLogin_Click);
+			// 
 			// AccessCode
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
@@ -122,9 +118,9 @@ namespace ExtinctionProtocol {
 			this->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"$this.BackgroundImage")));
 			this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->ClientSize = System::Drawing::Size(1370, 648);
+			this->Controls->Add(this->panel1);
 			this->Controls->Add(this->lblFeedback);
 			this->Controls->Add(this->txtPassword);
-			this->Controls->Add(this->btnLogin);
 			this->DoubleBuffered = true;
 			this->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(128)), static_cast<System::Int32>(static_cast<System::Byte>(255)),
 				static_cast<System::Int32>(static_cast<System::Byte>(255)));
@@ -152,8 +148,9 @@ namespace ExtinctionProtocol {
 			// Hide this form; then show the QuestionForm (for Chapter 3)
 			this->Hide();
 			if (questionForm != nullptr) {
-				questionForm->pnlRestart->Visible = false;
+				questionForm->pnlRestart->Visible = false;			
 				questionForm->Show();
+				questionForm->tmrDecreTime->Enabled = true;
 			}
 		}
 		else {
@@ -161,23 +158,21 @@ namespace ExtinctionProtocol {
 			if (attempts < 3) {
 				int remaining = 3 - attempts;
 				lblFeedback->ForeColor = Color::Cyan;
-				lblFeedback->Text = "INVALID PASSWORD!\n Attempts remaining: " + remaining.ToString();
+				lblFeedback->Text = "INVALID PASSWORD!\nAttempts remaining: " + remaining.ToString();
 				txtPassword->Clear();
 			}
 			else {
-				
-				this->Hide();
 				if (questionForm != nullptr) {
 					questionForm->pnlRestart->Visible = true;
-					questionForm->lblGameState->Text = "GAME OVER!\n ACCESS CODE INCORRECT!";
+					questionForm->lblGameState->Text = "GAME OVER!\nACCESS CODE INCORRECT!";
+					questionForm->lblLastScore->Text = "Final Score: " + PlayerScore.ToString() + "/" + ((currLevel + 1) * 8).ToString();
 					questionForm->gameOverSound->Play();
 					questionForm->Show();
 				}
+
 				this->Hide();
-				
 			}
 		}
-	
 	}
 };
 //The generic case-insensitive comparer .

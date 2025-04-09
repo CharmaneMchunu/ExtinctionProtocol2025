@@ -51,41 +51,81 @@ namespace ExtinctionProtocol {
 			this->textBoxUsername = (gcnew System::Windows::Forms::TextBox());
 			this->labelPassword = (gcnew System::Windows::Forms::Label());
 			this->textBoxPassword = (gcnew System::Windows::Forms::TextBox());
-
-			// Username Label
-			this->labelUsername->Text = "Username:";
-			this->labelUsername->Location = System::Drawing::Point(300, 300);
-			this->Controls->Add(labelUsername);
-
-			// Username TextBox
-			this->textBoxUsername->Location = System::Drawing::Point(400, 300);
-			this->textBoxUsername->Width = 200;
-			this->Controls->Add(textBoxUsername);
-
-			// Password Label
-			this->labelPassword->Text = "Password:";
-			this->labelPassword->Location = System::Drawing::Point(300, 340);
-			this->Controls->Add(labelPassword);
-
-			// Password TextBox
-			this->textBoxPassword->Location = System::Drawing::Point(400, 340);
-			this->textBoxPassword->Width = 200;
-			this->textBoxPassword->PasswordChar = '*';
-			this->Controls->Add(textBoxPassword);
-
-			// Login Button
-			this->button1->Text = "Login";
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
+			this->SuspendLayout();
+			// 
+			// pictureBox1
+			// 
+			this->pictureBox1->Location = System::Drawing::Point(0, 0);
+			this->pictureBox1->Name = L"pictureBox1";
+			this->pictureBox1->Size = System::Drawing::Size(100, 50);
+			this->pictureBox1->TabIndex = 0;
+			this->pictureBox1->TabStop = false;
+			// 
+			// button1
+			// 
 			this->button1->Location = System::Drawing::Point(350, 400);
+			this->button1->Name = L"button1";
 			this->button1->Size = System::Drawing::Size(200, 50);
+			this->button1->TabIndex = 4;
+			this->button1->Text = L"Login";
 			this->button1->Click += gcnew System::EventHandler(this, &MainForm::button1_Click);
-			this->Controls->Add(button1);
-
-			// Sign-Up Button
-			this->buttonSignUp->Text = "Sign Up";
+			// 
+			// buttonSignUp
+			// 
 			this->buttonSignUp->Location = System::Drawing::Point(350, 460);
+			this->buttonSignUp->Name = L"buttonSignUp";
 			this->buttonSignUp->Size = System::Drawing::Size(200, 50);
+			this->buttonSignUp->TabIndex = 5;
+			this->buttonSignUp->Text = L"Sign Up";
 			this->buttonSignUp->Click += gcnew System::EventHandler(this, &MainForm::buttonSignUp_Click);
-			this->Controls->Add(buttonSignUp);
+			// 
+			// labelUsername
+			// 
+			this->labelUsername->Location = System::Drawing::Point(300, 300);
+			this->labelUsername->Name = L"labelUsername";
+			this->labelUsername->Size = System::Drawing::Size(100, 23);
+			this->labelUsername->TabIndex = 0;
+			this->labelUsername->Text = L"Username:";
+			// 
+			// textBoxUsername
+			// 
+			this->textBoxUsername->Location = System::Drawing::Point(400, 300);
+			this->textBoxUsername->Name = L"textBoxUsername";
+			this->textBoxUsername->Size = System::Drawing::Size(200, 20);
+			this->textBoxUsername->TabIndex = 1;
+			// 
+			// labelPassword
+			// 
+			this->labelPassword->Location = System::Drawing::Point(300, 340);
+			this->labelPassword->Name = L"labelPassword";
+			this->labelPassword->Size = System::Drawing::Size(100, 23);
+			this->labelPassword->TabIndex = 2;
+			this->labelPassword->Text = L"Password:";
+			// 
+			// textBoxPassword
+			// 
+			this->textBoxPassword->Location = System::Drawing::Point(400, 340);
+			this->textBoxPassword->Name = L"textBoxPassword";
+			this->textBoxPassword->PasswordChar = '*';
+			this->textBoxPassword->Size = System::Drawing::Size(200, 20);
+			this->textBoxPassword->TabIndex = 3;
+			// 
+			// MainForm
+			// 
+			this->ClientSize = System::Drawing::Size(284, 261);
+			this->Controls->Add(this->labelUsername);
+			this->Controls->Add(this->textBoxUsername);
+			this->Controls->Add(this->labelPassword);
+			this->Controls->Add(this->textBoxPassword);
+			this->Controls->Add(this->button1);
+			this->Controls->Add(this->buttonSignUp);
+			this->Name = L"MainForm";
+			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->EndInit();
+			this->ResumeLayout(false);
+			this->PerformLayout();
+
 		}
 #pragma endregion
 
