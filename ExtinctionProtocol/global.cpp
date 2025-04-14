@@ -52,7 +52,7 @@ Question que7 = Question("Which crew member is MOST important for survival in de
 
 Option opt25 = Option("True", "Images/Lv3 Question 5 A.png", true);
 Option opt26 = Option("False", "Images/Lv3 Question 5 B.png", false);
-Question que8 = Question("Taking a scientist who can find resources on other planets will be beneficial.", "Images/Lv3 Question 1.png", { opt25, opt26 }, "TF");
+Question que8 = Question("Taking a scientist who can find resources on other planets will be beneficial.", "Images/scientist1.jpg", { opt25, opt26 }, "TF");
 
 //level 2 questions
 
