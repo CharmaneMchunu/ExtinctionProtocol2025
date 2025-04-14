@@ -32,7 +32,7 @@ Option opt11 = Option("Oxygen generation system", "Images/Lv1 Question 5 A.png",
 Option opt12 = Option("Fuel cells", "Images/Lv1 Question 5 B.png", false);
 Option opt13 = Option("Communication system", "Images/Lv1 Question 5 A.png", false);
 Option opt14 = Option("Advanced life support equipment", "Images/Lv1 Question 5 B.png", false);
-Question que4 = Question("Which ciritical component should you prioritize for the ship's launch?", "Images/Lv3 Question 1.png", { opt11, opt12, opt13, opt14 }, "M");
+Question que4 = Question("Which ciritical component should you prioritize for the ship's launch?", "Images/Lvl1Sup.png", { opt11, opt12, opt13, opt14 }, "M");
 
 Option opt15 = Option("Freeze-dried meals", "Images/Lv1 Question 5 A.png", true);
 Option opt16 = Option("Fresh fruits and vegetables", "Images/Lv1 Question 5 B.png", false);
