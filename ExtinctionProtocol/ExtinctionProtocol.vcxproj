@@ -213,6 +213,9 @@ xcopy /E /I /Y "$(ProjectDir)Images" "$(TargetDir)Images"</Command>
       <Isolated>false</Isolated>
     </COMReference>
   </ItemGroup>
+  <ItemGroup>
+    <Image Include="..\..\..\..\..\OneDrive\Pictures\captainP.jpg" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
