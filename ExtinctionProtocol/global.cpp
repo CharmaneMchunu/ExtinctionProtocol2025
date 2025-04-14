@@ -38,7 +38,7 @@ Option opt15 = Option("Freeze-dried meals", "Images/Lv1 Question 5 A.png", true)
 Option opt16 = Option("Fresh fruits and vegetables", "Images/Lv1 Question 5 B.png", false);
 Option opt17 = Option("Protein-rich food packs", "Images/Lv1 Question 5 A.png", false);
 Option opt18 = Option("Instant energy bars", "Images/Lv1 Question 5 B.png", false);
-Question que5 = Question("What type of food supply is most important for a long-duration space journey?", "Images/Lv3 Question 1.png", { opt15, opt16, opt17, opt18 }, "M");
+Question que5 = Question("What type of food supply is most important for a long-duration space journey?", "Images/foodSup1.jpg", { opt15, opt16, opt17, opt18 }, "M");
 
 Option opt19 = Option("True", "Images/Lv3 Question 5 A.png", true);
 Option opt20 = Option("False", "Images/Lv3 Question 5 B.png", false);
