@@ -12,15 +12,15 @@ int TotalScore = 8;
 
 Oxygen oxyLevel = Oxygen();
 
-Option opt1 = Option("True", "Images/Lv3 Question 5 A.png", true);
-Option opt2 = Option("False", "Images/Lv3 Question 5 B.png", false);
-Question que1 = Question("Liquid hydrogen is the most commonly used fuel for space travel?", "Images/Lv3 Question 1.png", { opt1, opt2 }, "TF");
+Option opt1 = Option("True", "Images/Lvl1Eng.jpg", true);
+Option opt2 = Option("False", "Images/Lvl1Eng.jpg", false);
+Question que1 = Question("Liquid hydrogen is the most commonly used fuel for space travel?", "Images/Lvl1Eng.jpg", { opt1, opt2 }, "TF");
 
-Option opt3 = Option("Bandages", "Images/Lv1 Question 5 A.png", false);
-Option opt4 = Option("Antibiotics", "Images/Lv1 Question 5 B.png", false);
-Option opt5 = Option("Painkillers", "Images/Lv1 Question 5 A.png", false);
-Option opt6 = Option("All of the above", "Images/Lv1 Question 5 B.png", true);
-Question que2 = Question("Which is the most essential in a spaceship's medical kit?", "Images/Lv3 Question 1.png", { opt3, opt4, opt5, opt6 }, "M");
+Option opt3 = Option("Bandages", "Images/Lvl1Med.jpg", false);
+Option opt4 = Option("Antibiotics", "Images/Lvl1.Med.jpg", false);
+Option opt5 = Option("Painkillers", "Images/Lvl1Med.jpg", false);
+Option opt6 = Option("All of the above", "Images/Lvl1Med.jpg", true);
+Question que2 = Question("Which is the most essential in a spaceship's medical kit?", "Images/Lvl1Med.jpg", { opt3, opt4, opt5, opt6 }, "M");
 
 Option opt7 = Option("Solar power", "Images/Lv1 Question 5 A.png", false);
 Option opt8 = Option("Extra fuel tanks", "Images/Lv1 Question 5 B.png", false);
@@ -42,7 +42,7 @@ Question que5 = Question("What type of food supply is most important for a long-
 
 Option opt19 = Option("True", "Images/Lv3 Question 5 A.png", true);
 Option opt20 = Option("False", "Images/Lv3 Question 5 B.png", false);
-Question que6 = Question("Chemical oxygen generators is the best method for providing oxygen to the crew during the journey?", "Images/Lv3 Question 1.png", { opt19, opt20 }, "TF");
+Question que6 = Question("Chemical oxygen generators is the best method for providing oxygen to the crew during the journey?", "Images/Lvl1OxyT.jpg", { opt19, opt20 }, "TF");
 
 Option opt21 = Option("A highly skilled engineer", "Images/Lv1 Question 5 A.png", true);
 Option opt22 = Option("A medical doctor", "Images/Lv1 Question 5 B.png", false);
