@@ -14,13 +14,13 @@ Oxygen oxyLevel = Oxygen();
 
 Option opt1 = Option("True", "Images/Lvl1Eng.jpg", true);
 Option opt2 = Option("False", "Images/Lvl1Eng.jpg", false);
-Question que1 = Question("Liquid hydrogen is the most commonly used fuel for space travel?", "Images/Lvl1Eng.jpg", { opt1, opt2 }, "TF");
+Question que1 = Question("Liquid hydrogen is the most commonly used fuel for space travel?", "Images/Lvl1.ship.png", { opt1, opt2 }, "TF");
 
 Option opt3 = Option("Bandages", "Images/Lvl1Med.jpg", false);
 Option opt4 = Option("Antibiotics", "Images/Lvl1.Med.jpg", false);
 Option opt5 = Option("Painkillers", "Images/Lvl1Med.jpg", false);
 Option opt6 = Option("All of the above", "Images/Lvl1Med.jpg", true);
-Question que2 = Question("Which is the most essential in a spaceship's medical kit?", "Images/Lvl1Med.jpg", { opt3, opt4, opt5, opt6 }, "M");
+Question que2 = Question("Which is the most essential in a spaceship's medical kit?", "Images/Lvl1Med1.png", { opt3, opt4, opt5, opt6 }, "M");
 
 Option opt7 = Option("Solar power", "Images/Lv1 Question 5 A.png", false);
 Option opt8 = Option("Extra fuel tanks", "Images/Lv1 Question 5 B.png", false);
