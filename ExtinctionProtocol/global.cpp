@@ -12,6 +12,7 @@ int TotalScore = 8;
 
 Oxygen oxyLevel = Oxygen();
 
+<<<<<<< HEAD
 Option opt1 = Option("True", "Images/Lv3 Question 5 A.png", true);
 Option opt2 = Option("False", "Images/Lv3 Question 5 B.png", false);
 Question que1 = Question("Liquid hydrogen is the most commonly used fuel for space travel?", "Images/LVL1 Q1.jpg", { opt1, opt2 }, "TF");
@@ -21,38 +22,73 @@ Option opt4 = Option("Antibiotics", "Images/Lv1 Question 5 B.png", false);
 Option opt5 = Option("Painkillers", "Images/Lv1 Question 5 A.png", false);
 Option opt6 = Option("All of the above", "Images/Lv1 Question 5 B.png", true);
 Question que2 = Question("Which is the most essential in a spaceship's medical kit?", "Images/medical supplies.jpg", { opt3, opt4, opt5, opt6 }, "M");
+=======
+Option opt1 = Option("True", "Images/Lvl1Eng.jpg", true);
+Option opt2 = Option("False", "Images/Lvl1Eng.jpg", false);
+Question que1 = Question("Liquid hydrogen is the most commonly used fuel for space travel?", "Images/leaving.jpg", { opt1, opt2 }, "TF");
+
+Option opt3 = Option("Bandages", "Images/Lvl1Med.jpg", false);
+Option opt4 = Option("Antibiotics", "Images/Lvl1.Med.jpg", false);
+Option opt5 = Option("Painkillers", "Images/Lvl1Med.jpg", false);
+Option opt6 = Option("All of the above", "Images/Lvl1Med.jpg", true);
+Question que2 = Question("Which is the most essential in a spaceship's medical kit?", "Images/Lvl1Med1.png", { opt3, opt4, opt5, opt6 }, "M");
+>>>>>>> f169e5f0f96867ff88257538d5bb9628ccb2dbe7
 
 Option opt7 = Option("Solar power", "Images/Lv1 Question 5 A.png", false);
 Option opt8 = Option("Extra fuel tanks", "Images/Lv1 Question 5 B.png", false);
 Option opt9 = Option("Manual thrusters", "Images/Lv1 Question 5 A.png", true);
 Option opt10 = Option("Wind turbines", "Images/Lv1 Question 5 B.png", false);
+<<<<<<< HEAD
 Question que3 = Question("What is the best backup system for a spaceship's main engine?", "Images/manual thrusters.jpg", { opt7, opt8, opt9, opt10 }, "M");
+=======
+Question que3 = Question("What is the best backup system for a spaceship's main engine?", "Images/Lvl1SE.png", { opt7, opt8, opt9, opt10 }, "M");
+>>>>>>> f169e5f0f96867ff88257538d5bb9628ccb2dbe7
 
 Option opt11 = Option("Oxygen generation system", "Images/Lv1 Question 5 A.png", true);
 Option opt12 = Option("Fuel cells", "Images/Lv1 Question 5 B.png", false);
 Option opt13 = Option("Communication system", "Images/Lv1 Question 5 A.png", false);
 Option opt14 = Option("Advanced life support equipment", "Images/Lv1 Question 5 B.png", false);
+<<<<<<< HEAD
 Question que4 = Question("Which ciritical component should you prioritize for the ship's launch?", "Images/oxygen supplies.jpg", { opt11, opt12, opt13, opt14 }, "M");
+=======
+Question que4 = Question("Which critical component should you prioritize for the ship's launch?", "Images/Lvl1Sup.png", { opt11, opt12, opt13, opt14 }, "M");
+>>>>>>> f169e5f0f96867ff88257538d5bb9628ccb2dbe7
 
 Option opt15 = Option("Freeze-dried meals", "Images/Lv1 Question 5 A.png", true);
 Option opt16 = Option("Fresh fruits and vegetables", "Images/Lv1 Question 5 B.png", false);
 Option opt17 = Option("Protein-rich food packs", "Images/Lv1 Question 5 A.png", false);
 Option opt18 = Option("Instant energy bars", "Images/Lv1 Question 5 B.png", false);
+<<<<<<< HEAD
 Question que5 = Question("What type of food supply is most important for a long-duration space journey?", "Images/LV1 Q5.jpg", { opt15, opt16, opt17, opt18 }, "M");
 
 Option opt19 = Option("True", "Images/Lv3 Question 5 A.png", true);
 Option opt20 = Option("False", "Images/Lv3 Question 5 B.png", false);
 Question que6 = Question("Chemical oxygen generators is the best method for providing oxygen to the crew during the journey?", "Images/chemical oxygen.jpg", { opt19, opt20 }, "TF");
+=======
+Question que5 = Question("What type of food supply is most important for a long-duration space journey?", "Images/foodSup1.jpg", { opt15, opt16, opt17, opt18 }, "M");
+
+Option opt19 = Option("True", "Images/Lv3 Question 5 A.png", true);
+Option opt20 = Option("False", "Images/Lv3 Question 5 B.png", false);
+Question que6 = Question("Chemical oxygen generators is the best method for providing oxygen to the crew during the journey?", "Images/Lvl1OxyT.jpg", { opt19, opt20 }, "TF");
+>>>>>>> f169e5f0f96867ff88257538d5bb9628ccb2dbe7
 
 Option opt21 = Option("A highly skilled engineer", "Images/Lv1 Question 5 A.png", true);
 Option opt22 = Option("A medical doctor", "Images/Lv1 Question 5 B.png", false);
 Option opt23 = Option("A biologist", "Images/Lv1 Question 5 A.png", true);
 Option opt24 = Option("A security", "Images/Lv1 Question 5 B.png", false);
+<<<<<<< HEAD
 Question que7 = Question("Which crew member is MOST important for survival in deep space?", "Images/people selection.jpg", { opt21, opt22, opt23, opt24 }, "M");
 
 Option opt25 = Option("True", "Images/Lv3 Question 5 A.png", true);
 Option opt26 = Option("False", "Images/Lv3 Question 5 B.png", false);
 Question que8 = Question("Taking a scientist who can find resources on other planets will be beneficial.", "Images/scientist.jpg", { opt25, opt26 }, "TF");
+=======
+Question que7 = Question("Which crew member is MOST important for survival in deep space?", "Images/crew.jpg", { opt21, opt22, opt23, opt24 }, "M");
+
+Option opt25 = Option("True", "Images/Lv3 Question 5 A.png", true);
+Option opt26 = Option("False", "Images/Lv3 Question 5 B.png", false);
+Question que8 = Question("Taking a scientist who can find resources on other planets will be beneficial.", "Images/scientist1.jpg", { opt25, opt26 }, "TF");
+>>>>>>> f169e5f0f96867ff88257538d5bb9628ccb2dbe7
 
 //level 2 questions
 
@@ -94,9 +130,9 @@ Option opt53 = Option("Use emergency power", "Images/Lv1 Question 6 A.png", fals
 Option opt54 = Option("Broadcast distress signals", "Images/Lv1 Question 6 B.png", false);
 Question que16 = Question("What is the best way to conserve power when stranded in deep space?", "Images/Lv3 Question 3.png", { opt51, opt52, opt53, opt54 }, "M");
 
-Option opt47 = Option("The pilot(you, Captain Juno Vox)", "Images/Lv1 Question 5 A.png", true);
+Option opt47 = Option("The pilot(you, Captain Juno Vox)", "Images/Lv1 Question 5 A.png", false);
 Option opt48 = Option("The last remaining crew member", "Images/Lv1 Question 5 B.png", false);
-Option opt49 = Option("Everyone", "Images/Lv1 Question 5 A.png", false);
+Option opt49 = Option("Everyone", "Images/Lv1 Question 5 A.png", true);
 Option opt50 = Option("Nobody", "Images/Lv1 Question 5 B.png", false);
 Question que15 = Question("Who should be the last survivor to reach the planet?", "Images/Lv3 Question 3.png", { opt47, opt48, opt49, opt50 }, "M");
 
