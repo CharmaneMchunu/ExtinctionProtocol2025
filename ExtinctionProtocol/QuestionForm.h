@@ -114,7 +114,7 @@ namespace ExtinctionProtocol {
 			if (currLevel == 0 && questionCount == 1) { // before third and question
 				pauseBackground();
 				
-				fullText = "Captain " + username + "\n" + "the main engine needs a \n backup system and the ship\n is missing components\n needed for launch \nGather everything \n before the planet's \n condition worsen";
+				fullText = "Captain " + username + "\n" + "the main engine needs a \n backup system and the ship\n is missing components\n needed for launch \nGather everything \n before the planet's \n condition worsens";
 				lblDescription->Text = ""; // Clear text
 				charIndex = 0;             // Reset index
 				tmrLabel->Start();
