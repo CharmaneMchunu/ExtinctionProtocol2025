@@ -1,12 +1,9 @@
 #include "Oxygen.h"
 
 namespace ExtinctionProtocol {
-	Oxygen::~Oxygen()
-	{
-		delete this;
-	}
-
-	int Oxygen::getOxygenLevel()
+	Oxygen::~Oxygen() {}
+	
+	int Oxygen::getOxygenLevel() const
 	{
 		return oxyLevel;
 	}

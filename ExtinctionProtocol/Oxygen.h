@@ -1,7 +1,7 @@
 #pragma once
 
 namespace ExtinctionProtocol {
-	public class Oxygen
+	struct Oxygen
 	{
 		private: 
 			int oxyLevel;
@@ -9,7 +9,7 @@ namespace ExtinctionProtocol {
 		public:
 			Oxygen() { oxyLevel = 208; }
 			~Oxygen();
-			int getOxygenLevel();
+			int getOxygenLevel() const;
 			void setOxygenLevel(int aOxyLevel);
 			void decreaseOxygenLevel(double aPercentage);
 			void increaseOxygenLevel(double aPercentage);
