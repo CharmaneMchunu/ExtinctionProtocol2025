@@ -2,6 +2,7 @@
 #include "GameInfoForm.h"
 #include <fstream>  // File handling
 
+
 namespace ExtinctionProtocol {
 
 	using namespace System;
@@ -31,12 +32,21 @@ namespace ExtinctionProtocol {
 
 	private:
 		System::Windows::Forms::PictureBox^ pictureBox1;
-		System::Windows::Forms::Button^ button1;
-		System::Windows::Forms::Button^ buttonSignUp;
-		System::Windows::Forms::Label^ labelUsername;
-		System::Windows::Forms::TextBox^ textBoxUsername;
-		System::Windows::Forms::Label^ labelPassword;
-		System::Windows::Forms::TextBox^ textBoxPassword;
+	private: System::Windows::Forms::Button^ button1;
+	private: System::Windows::Forms::Panel^ panel1;
+	private: System::Windows::Forms::Label^ label1;
+	private: System::Windows::Forms::TextBox^ textBox1;
+	private: System::Windows::Forms::PictureBox^ pbxBoy;
+	private: System::Windows::Forms::PictureBox^ pbxGirl;
+	private: System::Windows::Forms::Label^ label2;
+	private: System::Windows::Forms::Button^ button2;
+		   String^ selectedPbx = nullptr;
+
+
+
+
+
+
 
 	private:
 		System::ComponentModel::Container^ components;
@@ -44,14 +54,20 @@ namespace ExtinctionProtocol {
 #pragma region Windows Form Designer generated code
 		void InitializeComponent(void)
 		{
+			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(MainForm::typeid));
 			this->pictureBox1 = (gcnew System::Windows::Forms::PictureBox());
 			this->button1 = (gcnew System::Windows::Forms::Button());
-			this->buttonSignUp = (gcnew System::Windows::Forms::Button());
-			this->labelUsername = (gcnew System::Windows::Forms::Label());
-			this->textBoxUsername = (gcnew System::Windows::Forms::TextBox());
-			this->labelPassword = (gcnew System::Windows::Forms::Label());
-			this->textBoxPassword = (gcnew System::Windows::Forms::TextBox());
+			this->panel1 = (gcnew System::Windows::Forms::Panel());
+			this->button2 = (gcnew System::Windows::Forms::Button());
+			this->label2 = (gcnew System::Windows::Forms::Label());
+			this->label1 = (gcnew System::Windows::Forms::Label());
+			this->textBox1 = (gcnew System::Windows::Forms::TextBox());
+			this->pbxBoy = (gcnew System::Windows::Forms::PictureBox());
+			this->pbxGirl = (gcnew System::Windows::Forms::PictureBox());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
+			this->panel1->SuspendLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxBoy))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxGirl))->BeginInit();
 			this->SuspendLayout();
 			// 
 			// pictureBox1
@@ -64,129 +80,227 @@ namespace ExtinctionProtocol {
 			// 
 			// button1
 			// 
-			this->button1->Location = System::Drawing::Point(350, 400);
+			this->button1->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
+			this->button1->BackColor = System::Drawing::SystemColors::ActiveCaptionText;
+			this->button1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 17, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->button1->ForeColor = System::Drawing::Color::Red;
+			this->button1->Location = System::Drawing::Point(441, 503);
 			this->button1->Name = L"button1";
-			this->button1->Size = System::Drawing::Size(200, 50);
+			this->button1->Size = System::Drawing::Size(188, 56);
 			this->button1->TabIndex = 4;
-			this->button1->Text = L"Login";
-			this->button1->Click += gcnew System::EventHandler(this, &MainForm::button1_Click);
+			this->button1->Text = L"Start";
+			this->button1->UseVisualStyleBackColor = false;
+			this->button1->Click += gcnew System::EventHandler(this, &MainForm::button1_Click_1);
 			// 
-			// buttonSignUp
+			// panel1
 			// 
-			this->buttonSignUp->Location = System::Drawing::Point(350, 460);
-			this->buttonSignUp->Name = L"buttonSignUp";
-			this->buttonSignUp->Size = System::Drawing::Size(200, 50);
-			this->buttonSignUp->TabIndex = 5;
-			this->buttonSignUp->Text = L"Sign Up";
-			this->buttonSignUp->Click += gcnew System::EventHandler(this, &MainForm::buttonSignUp_Click);
+			this->panel1->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
+				| System::Windows::Forms::AnchorStyles::Left)
+				| System::Windows::Forms::AnchorStyles::Right));
+			this->panel1->BackColor = System::Drawing::Color::Transparent;
+			this->panel1->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"panel1.BackgroundImage")));
+			this->panel1->Controls->Add(this->button2);
+			this->panel1->Controls->Add(this->label2);
+			this->panel1->Controls->Add(this->label1);
+			this->panel1->Controls->Add(this->textBox1);
+			this->panel1->Controls->Add(this->pbxBoy);
+			this->panel1->Controls->Add(this->pbxGirl);
+			this->panel1->Location = System::Drawing::Point(147, 1);
+			this->panel1->Name = L"panel1";
+			this->panel1->Size = System::Drawing::Size(771, 535);
+			this->panel1->TabIndex = 5;
+			this->panel1->Visible = false;
 			// 
-			// labelUsername
+			// button2
 			// 
-			this->labelUsername->Location = System::Drawing::Point(300, 300);
-			this->labelUsername->Name = L"labelUsername";
-			this->labelUsername->Size = System::Drawing::Size(100, 23);
-			this->labelUsername->TabIndex = 0;
-			this->labelUsername->Text = L"Username:";
+			this->button2->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
+			this->button2->BackColor = System::Drawing::Color::LightSteelBlue;
+			this->button2->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->button2->Location = System::Drawing::Point(334, 485);
+			this->button2->Name = L"button2";
+			this->button2->Size = System::Drawing::Size(148, 47);
+			this->button2->TabIndex = 5;
+			this->button2->Text = L"Continue";
+			this->button2->UseVisualStyleBackColor = false;
+			this->button2->Click += gcnew System::EventHandler(this, &MainForm::button2_Click);
 			// 
-			// textBoxUsername
+			// label2
 			// 
-			this->textBoxUsername->Location = System::Drawing::Point(400, 300);
-			this->textBoxUsername->Name = L"textBoxUsername";
-			this->textBoxUsername->Size = System::Drawing::Size(200, 20);
-			this->textBoxUsername->TabIndex = 1;
+			this->label2->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
+			this->label2->AutoSize = true;
+			this->label2->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->label2->ForeColor = System::Drawing::SystemColors::ControlLightLight;
+			this->label2->Location = System::Drawing::Point(96, 383);
+			this->label2->Name = L"label2";
+			this->label2->Size = System::Drawing::Size(648, 48);
+			this->label2->TabIndex = 4;
+			this->label2->Text = L"Once you\'ve made your choice, enter what you\'d like me to call you \r\nduring our j"
+				L"ourney";
+			this->label2->TextAlign = System::Drawing::ContentAlignment::TopCenter;
 			// 
-			// labelPassword
+			// label1
 			// 
-			this->labelPassword->Location = System::Drawing::Point(300, 340);
-			this->labelPassword->Name = L"labelPassword";
-			this->labelPassword->Size = System::Drawing::Size(100, 23);
-			this->labelPassword->TabIndex = 2;
-			this->labelPassword->Text = L"Password:";
+			this->label1->AutoSize = true;
+			this->label1->Dock = System::Windows::Forms::DockStyle::Top;
+			this->label1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 15.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->label1->ForeColor = System::Drawing::SystemColors::ControlLightLight;
+			this->label1->Location = System::Drawing::Point(0, 0);
+			this->label1->Name = L"label1";
+			this->label1->Size = System::Drawing::Size(1036, 50);
+			this->label1->TabIndex = 3;
+			this->label1->Text = L"Hey Captain, I\'ll be your assistant throughout this mission but before we begin c"
+				L"hoose one of the \r\navailable assistants/narrators to accompany you";
+			this->label1->TextAlign = System::Drawing::ContentAlignment::TopCenter;
 			// 
-			// textBoxPassword
+			// textBox1
 			// 
-			this->textBoxPassword->Location = System::Drawing::Point(400, 340);
-			this->textBoxPassword->Name = L"textBoxPassword";
-			this->textBoxPassword->PasswordChar = '*';
-			this->textBoxPassword->Size = System::Drawing::Size(200, 20);
-			this->textBoxPassword->TabIndex = 3;
+			this->textBox1->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
+			this->textBox1->BackColor = System::Drawing::SystemColors::InactiveCaption;
+			this->textBox1->BorderStyle = System::Windows::Forms::BorderStyle::None;
+			this->textBox1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->textBox1->ForeColor = System::Drawing::SystemColors::InfoText;
+			this->textBox1->Location = System::Drawing::Point(282, 434);
+			this->textBox1->Name = L"textBox1";
+			this->textBox1->Size = System::Drawing::Size(253, 22);
+			this->textBox1->TabIndex = 2;
+			this->textBox1->TextAlign = System::Windows::Forms::HorizontalAlignment::Center;
+			// 
+			// pbxBoy
+			// 
+			this->pbxBoy->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
+			this->pbxBoy->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxBoy.Image")));
+			this->pbxBoy->Location = System::Drawing::Point(294, 65);
+			this->pbxBoy->Name = L"pbxBoy";
+			this->pbxBoy->Size = System::Drawing::Size(500, 448);
+			this->pbxBoy->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
+			this->pbxBoy->TabIndex = 1;
+			this->pbxBoy->TabStop = false;
+			this->pbxBoy->Click += gcnew System::EventHandler(this, &MainForm::pbxBoy_Click);
+			// 
+			// pbxGirl
+			// 
+			this->pbxGirl->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxGirl.Image")));
+			this->pbxGirl->Location = System::Drawing::Point(35, 65);
+			this->pbxGirl->Name = L"pbxGirl";
+			this->pbxGirl->Size = System::Drawing::Size(500, 448);
+			this->pbxGirl->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
+			this->pbxGirl->TabIndex = 0;
+			this->pbxGirl->TabStop = false;
+			this->pbxGirl->Click += gcnew System::EventHandler(this, &MainForm::pbxGirl_Click);
 			// 
 			// MainForm
 			// 
-			this->ClientSize = System::Drawing::Size(284, 261);
-			this->Controls->Add(this->labelUsername);
-			this->Controls->Add(this->textBoxUsername);
-			this->Controls->Add(this->labelPassword);
-			this->Controls->Add(this->textBoxPassword);
+			this->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"$this.BackgroundImage")));
+			this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+			this->ClientSize = System::Drawing::Size(1020, 598);
 			this->Controls->Add(this->button1);
-			this->Controls->Add(this->buttonSignUp);
+			this->Controls->Add(this->panel1);
 			this->Name = L"MainForm";
+			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
+			this->Load += gcnew System::EventHandler(this, &MainForm::MainForm_Load);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->EndInit();
+			this->panel1->ResumeLayout(false);
+			this->panel1->PerformLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxBoy))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxGirl))->EndInit();
 			this->ResumeLayout(false);
-			this->PerformLayout();
 
 		}
 #pragma endregion
 
 	private:
-		// Function to check if user exists in file
-		bool IsUserRegistered(String^ username, String^ password) {
-			if (File::Exists("users.txt")) {
-				StreamReader^ reader = gcnew StreamReader("users.txt");
+		bool IsUserRegistered(String^ username) {
+			if (System::IO::File::Exists("users.txt")) {
+				System::IO::StreamReader^ reader = gcnew System::IO::StreamReader("users.txt");
 				while (!reader->EndOfStream) {
 					String^ line = reader->ReadLine();
 					cli::array<String^>^ parts = line->Split(',');
 
-					if (parts->Length == 2) { // Ensure the array has two elements
-						if (parts[0]->Trim() == username && parts[1]->Trim() == password) {
-							reader->Close();
-							return true; // User found
-						}
+					if (parts->Length > 0 && parts[0]->Trim()->Equals(username, StringComparison::OrdinalIgnoreCase)) {
+						reader->Close();
+						return true;
 					}
 				}
 				reader->Close();
 			}
-			return false; // User not found
+			return false;
 		}
 
-		// Function to sign up a new user
-		void SignUpUser(String^ username, String^ password) {
-			StreamWriter^ writer = gcnew StreamWriter("users.txt", true); // Append mode
-			writer->WriteLine(username + "," + password);
+
+	private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
+	}
+	private: System::Void pbxGirl_Click(System::Object^ sender, System::EventArgs^ e) {
+		selectedPbx = "Girl";
+		// Slightly increase the size of pbxGirl to highlight it
+		this->pbxGirl->Width = this->pbxGirl->Width + 20;  // Increase width
+		this->pbxGirl->Height = this->pbxGirl->Height + 20;  // Increase height
+		this->pbxBoy->Width = this->pbxBoy->Width - 20;  // Reset width
+		this->pbxBoy->Height = this->pbxBoy->Height - 20;  // Reset height
+	}
+	private: System::Void pbxBoy_Click(System::Object^ sender, System::EventArgs^ e) {
+		selectedPbx = "Boy";
+		this->pbxBoy->Width = this->pbxBoy->Width + 20;  // Increase width
+		this->pbxBoy->Height = this->pbxBoy->Height + 20;  // Increase height
+		this->pbxGirl->Width = this->pbxGirl->Width - 20;  // Reset width
+		this->pbxGirl->Height = this->pbxGirl->Height - 20;  // Reset height
+	}
+
+	private: System::Void button2_Click(System::Object^ sender, System::EventArgs^ e) {
+		String^ username = textBox1->Text->Trim();
+
+		// Check if username is empty
+		if (String::IsNullOrEmpty(username)) {
+			MessageBox::Show("Please enter your username.");
+			return;
+		}
+
+		// Check if a picture was selected
+		if (selectedPbx == nullptr) {
+			MessageBox::Show("Please select your narrator/assistant");
+			return;
+		}
+
+		// Check if the username already exists
+		if (IsUserRegistered(username)) {
+			MessageBox::Show("Username already exists. Please choose a different one.");
+			return;
+		}
+
+		// Save to users.txt
+		try {
+			System::IO::StreamWriter^ writer = gcnew System::IO::StreamWriter("users.txt", true); // 'true' to append
+			writer->WriteLine(username + "," + selectedPbx);
 			writer->Close();
+
+			GameInfoForm^ secondForm = gcnew GameInfoForm();
+			this->Hide();
+			secondForm->Show();
 		}
-
-		// Handle Login Button Click
-		System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
-			String^ username = textBoxUsername->Text;
-			String^ password = textBoxPassword->Text;
-
-			if (IsUserRegistered(username, password)) {
-				MessageBox::Show("Welcome, " + username + "! Starting the quiz...");
-				this->Hide();
-				GameInfoForm^ secondForm = gcnew GameInfoForm();
-				secondForm->Show();
-			}
-			else {
-				MessageBox::Show("Invalid username or password. Please try again.");
-			}
+		catch (Exception^ ex) {
+			MessageBox::Show("Error saving user info: " + ex->Message);
 		}
+	}
+	private: System::Void button1_Click_1(System::Object^ sender, System::EventArgs^ e) {
+		System::Media::SoundPlayer^ buttonSound = gcnew System::Media::SoundPlayer("buttonClickSound.wav");
+		buttonSound->Play();
 
-		// Handle Sign-Up Button Click
-		System::Void buttonSignUp_Click(System::Object^ sender, System::EventArgs^ e) {
-			String^ username = textBoxUsername->Text;
-			String^ password = textBoxPassword->Text;
+		this->button1->Visible = false;
+		this->panel1->Visible = true;
+		panel1->BringToFront();
 
-			if (String::IsNullOrWhiteSpace(username) || String::IsNullOrWhiteSpace(password)) {
-				MessageBox::Show("Please enter a valid username and password.");
-				return;
-			}
-
-			SignUpUser(username, password);
-			MessageBox::Show("Account created successfully! You can now log in.");
-		}
+		System::Media::SoundPlayer^ userSound = gcnew System::Media::SoundPlayer("usernameSound.wav");
+		userSound->PlayLooping();
+	}
+	private: System::Void MainForm_Load(System::Object^ sender, System::EventArgs^ e) {
+		System::Media::SoundPlayer^ background = gcnew System::Media::SoundPlayer("mainBackground.wav");
+		background->PlayLooping();
+	}
 	};
 }
-
 // Use of Vectors for efficiency and scalability(To make it easier to manage user data in memory).

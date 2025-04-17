@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Question.h"
 #include "global.h"
 #include "FuelBar.h"
@@ -68,6 +68,10 @@ namespace ExtinctionProtocol {
 		
 
 		void loadQuestion() {
+			String^ username = GetLastUsername();
+			
+			
+			
 			QuestionForm^ secondForm = this; // Points to the current form
 
 			secondForm->lblQuestion->Visible = false;
@@ -94,6 +98,125 @@ namespace ExtinctionProtocol {
 				secondForm->gbxOptions->Controls[index]->Visible = true;
 				index--;
 			}
+			
+			if (currLevel == 0 && questionCount == 0) { //before second question
+				pauseBackground();
+				
+
+				fullText = "Captain " + username + "\n" + "you don't have enough\n medical kits\n" + "You'll need them if\n the crew gets sick or\n" + "injured in space!";
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();   // Start timer
+				tmrDescription->Start();
+
+			}
+
+			if (currLevel == 0 && questionCount == 1) { // before third and question
+				pauseBackground();
+				
+				fullText = "Captain " + username + "\n" + "the main engine needs a \n backup system and the ship\n is missing components\n needed for launch \nGather everything \n before the planet's \n condition worsen";
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();
+				
+				tmrDescription->Start();
+
+
+			}
+
+			if (currLevel == 0 && questionCount == 3) { // before fifth and sixth question
+				pauseBackground();
+				fullText = "The crew will need sufficient" +"\n" + "food supplies and a stable" + "\n" + "renewable oxygen supply" + "\n" + "you don't have space" + "\n" + "for everything so you" + "\n" + "need to make tough decisions";
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();
+				tmrDescription->Start();
+
+			}
+
+			if (currLevel == 0 && questionCount == 5) { // before seventh
+				pauseBackground();
+			
+				fullText = "Captain " + username + "\n" + "the planet's condition is \ngetting" + "\n" + " worser! You can't take" + "\n" + "everyone! You only have\n space" + "\n" + " for a limited number of" + "\n" + " people. Make a decision\n quickly!!!";
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();
+				tmrDescription->Start();
+
+			}
+			
+			if (currLevel == 0 && questionCount == 6) { // before eigth question
+				
+				pauseBackground();
+				fullText = "The end is here" + "\n" + "It's time Captain\n " + username + "\n" + "You have to takeoff NOW " + "\n" + "...but wait, it looks like" + "\n" + "you have room for 1 more" + "\n" + " person...";
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();
+				tmrDescription->Start();
+
+			}
+		
+			if (currLevel == 1 && questionCount == 0) { // level 2 question 2n3
+
+				pauseBackground();
+				fullText = "Captain " + username + "\n" + " it looks like you have\n a breach" + "\n" + "Oxygen levels are dropping" + "\n" + " fast! Act quickly!"+ "\n" + "Oh wait, sensors are also" + "\n" + " picking up a massive \ngravitational" + "\n" + " disturbance ahead,\nso be on a" + "\n" +"look out" ;
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();
+				tmrDescription->Start();
+
+			}
+
+			if (currLevel == 1 && questionCount == 2) { // 4
+
+				pauseBackground();
+				
+				if (wasPreviousAnswerCorrect) {
+					fullText = "Great job, Captain\n" + username + "!\n" + "But it looks like\n you have\n" + "a new problem\n" + "Food supply is running\n low, \n" + "you have to ration\n what's left.";
+				}
+				else {
+					fullText = "Captain " + username + "...\n" + "That wasn't the best \ndecision.\n" + "it looks like you have\n" + "a new problem\n" + "Food supply is \nrunning low, \n" + "you have to ration \nwhat's left.";
+				}
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();
+				tmrDescription->Start();
+
+			}
+
+			if (currLevel == 1 && questionCount == 4) { // 6
+
+				pauseBackground();
+				fullText = "A crew member has fallen ill" + "\n" + "with an unknown sickness" + "\n" + "and the sensors are\n" +"detecting power shortage\n" + "You have a lot of decision\n" + "making to do Captain\n" + username;
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();
+				tmrDescription->Start();
+
+			}
+
+			if (currLevel == 1 && questionCount == 6) { //8
+
+				pauseBackground();
+				fullText = "Good news Captain\n" + username+ "\n"+ "You are almost there" + "\n" +  "But it looks like the ship" + "\n" + "might not hold. If something" + "\n" + "happens and only one person\n can survive....";
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();
+				tmrDescription->Start();
+
+			}
+
+			if (currLevel == 1 && questionCount == 7) { //9
+
+				pauseBackground2();
+				fullText = "Captain " + username + "\n" + "You have a problem" + "\n" + "It looks like the new\n planet is locked" + "\n" + "You need to crack the code to" + "\n" + "gain access. The encypted \nplanetary" + "\n"+ "security systems are armed" + "\n" + "And time is running out";
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();
+				tmrDecrypt->Start();
+
+			}
+
 
 			lbltime->Text = "00:15";
 			lbltime->ForeColor = Color::White;
@@ -107,6 +230,98 @@ namespace ExtinctionProtocol {
 			int progress = static_cast<int>((static_cast<double>(questionCount) / totalQuestions) * 100);
 			lblProgress->Text = "Progress: " + progress.ToString() + "%";
 		}
+
+		void pauseBackground() {
+			// Trigger alien signal sound and icon
+			String^ gender = GetLastUserGender();
+		
+
+			panel1->BringToFront();
+			panel1->Visible = true;
+
+			if (gender == "girl") {
+				pbxUser->Image = Image::FromFile("Images/girlAvatar.png");
+			}
+			else {
+
+				pbxUser->Image = Image::FromFile("Images/boyAvatar.png");
+			}
+
+
+			for each (Control ^ ctrl in this->Controls) {
+				if (ctrl != panel1) {
+					ctrl->Enabled = false;  // Disable everything except the description panel
+				}
+			}
+			lbltime->Text = "00:15";
+			lbltime->ForeColor = Color::White;
+			tmrDecreTime->Enabled = false;
+			queTime = 15;
+			tmrDecreTime->Enabled = false;
+
+		}
+		void pauseBackground2() {
+			// Trigger alien signal sound and icon
+			String^ gender = GetLastUserGender();
+			panel1->BringToFront();
+			panel1->Visible = true;
+
+			if (gender == "girl") {
+				pbxUser->Image = Image::FromFile("Images/girlAvatar.png");
+			}
+			else  {
+				
+				pbxUser->Image = Image::FromFile("Images/boyAvatar.png");
+			}
+
+
+			for each (Control ^ ctrl in this->Controls) {
+				if (ctrl != panel1) {
+					ctrl->Enabled = false;  // Disable everything except the description panel
+				}
+			}
+			lbltime->Text = "00:15";
+			lbltime->ForeColor = Color::White;
+			tmrDecreTime->Enabled = false;
+			queTime = 15;
+			tmrDecreTime->Enabled = false;
+
+		}
+
+private:
+	String^ GetLastUsername() {
+		if (System::IO::File::Exists("users.txt")) {
+			cli::array<String^>^ lines = System::IO::File::ReadAllLines("users.txt");
+
+			if (lines->Length > 0) {
+				String^ lastLine = lines[lines->Length - 1];
+				cli::array<String^>^ parts = lastLine->Split(',');
+
+				if (parts->Length >= 1) {
+					return parts[0]->Trim();
+				}
+			}
+		}
+		return "Captain";
+	}
+	
+ private:
+		String^ GetLastUserGender() {
+			if (System::IO::File::Exists("users.txt")) {
+				cli::array<String^>^ lines = System::IO::File::ReadAllLines("users.txt");
+
+				if (lines->Length > 0) {
+					String^ lastLine = lines[lines->Length - 1];
+					cli::array<String^>^ parts = lastLine->Split(',');
+
+					if (parts->Length >= 2) {
+						return parts[1]->Trim()->ToLower(); // return gender in lowercase for easy comparison
+					}
+				}
+			}
+			return "unknown"; // fallback if gender isn't found
+		}
+
 
 	protected:
 		/// <summary>
@@ -162,7 +377,12 @@ namespace ExtinctionProtocol {
 	public: System::Windows::Forms::Panel^ pnlRestart;
 	public: System::Windows::Forms::Label^ lblGameState;
 	public: System::Windows::Forms::Panel^ btnRestart;
-
+		  String^ fullText;
+		  int charIndex = 0;
+		  bool wasPreviousAnswerCorrect = true;
+		  System::Media::SoundPlayer^ explosionSound = gcnew System::Media::SoundPlayer("explosionSound.wav");
+		  System::Media::SoundPlayer^ decryptionSound = gcnew System::Media::SoundPlayer("decryptionSound.wav");
+		 
 
 
 	public:
@@ -176,6 +396,27 @@ private:
 	private: System::Windows::Forms::Panel^ pnlScore;
 	private: System::Windows::Forms::Label^ lblFinalScore;
 	private: System::Windows::Forms::Label^ lblScoreText;
+public: System::Windows::Forms::Panel^ panel1;
+private:
+private: System::Windows::Forms::PictureBox^ pictureBox3;
+public:
+private: System::Windows::Forms::PictureBox^ pbxUser;
+private: System::Windows::Forms::Label^ lblDescription;
+private: System::Windows::Forms::Timer^ tmrDescription;
+private: System::Windows::Forms::Timer^ tmrLabel;
+public: System::Windows::Forms::Panel^ pnlDecryption;
+private:
+
+private: System::Windows::Forms::Timer^ tmrDecrypt;
+private: System::Windows::Forms::Button^ btnProceed;
+private: System::Windows::Forms::Label^ label1;
+private: System::Windows::Forms::Label^ label2;
+private: System::Windows::Forms::Timer^ tmrGif;
+private: System::Windows::Forms::Label^ lblLevel2Feedback;
+
+public:
+private:
+
 
 
 
@@ -218,6 +459,7 @@ private:
 			this->tmrDecreTime = (gcnew System::Windows::Forms::Timer(this->components));
 			this->lblProgress = (gcnew System::Windows::Forms::Label());
 			this->pnlRestart = (gcnew System::Windows::Forms::Panel());
+			this->lblLevel2Feedback = (gcnew System::Windows::Forms::Label());
 			this->btnRestart = (gcnew System::Windows::Forms::Panel());
 			this->lblRestart = (gcnew System::Windows::Forms::Label());
 			this->lblLastScore = (gcnew System::Windows::Forms::Label());
@@ -225,6 +467,18 @@ private:
 			this->pnlScore = (gcnew System::Windows::Forms::Panel());
 			this->lblScoreText = (gcnew System::Windows::Forms::Label());
 			this->lblFinalScore = (gcnew System::Windows::Forms::Label());
+			this->panel1 = (gcnew System::Windows::Forms::Panel());
+			this->lblDescription = (gcnew System::Windows::Forms::Label());
+			this->pictureBox3 = (gcnew System::Windows::Forms::PictureBox());
+			this->pbxUser = (gcnew System::Windows::Forms::PictureBox());
+			this->pnlDecryption = (gcnew System::Windows::Forms::Panel());
+			this->label2 = (gcnew System::Windows::Forms::Label());
+			this->label1 = (gcnew System::Windows::Forms::Label());
+			this->btnProceed = (gcnew System::Windows::Forms::Button());
+			this->tmrDescription = (gcnew System::Windows::Forms::Timer(this->components));
+			this->tmrLabel = (gcnew System::Windows::Forms::Timer(this->components));
+			this->tmrDecrypt = (gcnew System::Windows::Forms::Timer(this->components));
+			this->tmrGif = (gcnew System::Windows::Forms::Timer(this->components));
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxQuestion))->BeginInit();
 			this->pnlOxyback->SuspendLayout();
@@ -234,6 +488,10 @@ private:
 			this->pnlRestart->SuspendLayout();
 			this->btnRestart->SuspendLayout();
 			this->pnlScore->SuspendLayout();
+			this->panel1->SuspendLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox3))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxUser))->BeginInit();
+			this->pnlDecryption->SuspendLayout();
 			this->SuspendLayout();
 			// 
 			// pictureBox1
@@ -242,6 +500,7 @@ private:
 			this->pictureBox1->Location = System::Drawing::Point(0, 0);
 			this->pictureBox1->Name = L"pictureBox1";
 			this->pictureBox1->Size = System::Drawing::Size(887, 597);
+			this->pictureBox1->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
 			this->pictureBox1->TabIndex = 0;
 			this->pictureBox1->TabStop = false;
 			// 
@@ -469,6 +728,7 @@ private:
 			this->pnlRestart->BackColor = System::Drawing::Color::Transparent;
 			this->pnlRestart->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pnlRestart.BackgroundImage")));
 			this->pnlRestart->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+			this->pnlRestart->Controls->Add(this->lblLevel2Feedback);
 			this->pnlRestart->Controls->Add(this->btnRestart);
 			this->pnlRestart->Controls->Add(this->lblLastScore);
 			this->pnlRestart->Controls->Add(this->lblGameState);
@@ -480,6 +740,20 @@ private:
 			this->pnlRestart->TabIndex = 10;
 			this->pnlRestart->Visible = false;
 			this->pnlRestart->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &QuestionForm::pnlRestart_Paint);
+			// 
+			// lblLevel2Feedback
+			// 
+			this->lblLevel2Feedback->AutoSize = true;
+			this->lblLevel2Feedback->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 18, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->lblLevel2Feedback->ForeColor = System::Drawing::SystemColors::ControlLightLight;
+			this->lblLevel2Feedback->Location = System::Drawing::Point(218, 2);
+			this->lblLevel2Feedback->Name = L"lblLevel2Feedback";
+			this->lblLevel2Feedback->Size = System::Drawing::Size(598, 261);
+			this->lblLevel2Feedback->TabIndex = 3;
+			this->lblLevel2Feedback->Text = resources->GetString(L"lblLevel2Feedback.Text");
+			this->lblLevel2Feedback->TextAlign = System::Drawing::ContentAlignment::TopCenter;
+			this->lblLevel2Feedback->Visible = false;
 			// 
 			// btnRestart
 			// 
@@ -529,7 +803,7 @@ private:
 			this->lblGameState->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 34, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->lblGameState->ForeColor = System::Drawing::Color::White;
-			this->lblGameState->Location = System::Drawing::Point(17, 71);
+			this->lblGameState->Location = System::Drawing::Point(16, 83);
 			this->lblGameState->Name = L"lblGameState";
 			this->lblGameState->Size = System::Drawing::Size(524, 110);
 			this->lblGameState->TabIndex = 0;
@@ -572,6 +846,137 @@ private:
 			this->lblFinalScore->TabIndex = 1;
 			this->lblFinalScore->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
 			// 
+			// panel1
+			// 
+			this->panel1->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom));
+			this->panel1->BackColor = System::Drawing::Color::Transparent;
+			this->panel1->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"panel1.BackgroundImage")));
+			this->panel1->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+			this->panel1->Controls->Add(this->lblDescription);
+			this->panel1->Controls->Add(this->pictureBox3);
+			this->panel1->Controls->Add(this->pbxUser);
+			this->panel1->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->panel1->Location = System::Drawing::Point(170, 14);
+			this->panel1->Margin = System::Windows::Forms::Padding(10);
+			this->panel1->Name = L"panel1";
+			this->panel1->Size = System::Drawing::Size(562, 476);
+			this->panel1->TabIndex = 13;
+			this->panel1->Visible = false;
+			// 
+			// lblDescription
+			// 
+			this->lblDescription->AutoSize = true;
+			this->lblDescription->BackColor = System::Drawing::Color::Transparent;
+			this->lblDescription->Font = (gcnew System::Drawing::Font(L"Cooper Black", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->lblDescription->ForeColor = System::Drawing::SystemColors::ButtonHighlight;
+			this->lblDescription->Location = System::Drawing::Point(22, 63);
+			this->lblDescription->Name = L"lblDescription";
+			this->lblDescription->Size = System::Drawing::Size(34, 19);
+			this->lblDescription->TabIndex = 2;
+			this->lblDescription->Text = L".....";
+			this->lblDescription->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
+			// 
+			// pictureBox3
+			// 
+			this->pictureBox3->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox3.Image")));
+			this->pictureBox3->Location = System::Drawing::Point(0, 2);
+			this->pictureBox3->Name = L"pictureBox3";
+			this->pictureBox3->Size = System::Drawing::Size(357, 278);
+			this->pictureBox3->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
+			this->pictureBox3->TabIndex = 1;
+			this->pictureBox3->TabStop = false;
+			// 
+			// pbxUser
+			// 
+			this->pbxUser->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
+				| System::Windows::Forms::AnchorStyles::Right));
+			this->pbxUser->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxUser.Image")));
+			this->pbxUser->Location = System::Drawing::Point(244, 167);
+			this->pbxUser->Name = L"pbxUser";
+			this->pbxUser->Size = System::Drawing::Size(333, 362);
+			this->pbxUser->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
+			this->pbxUser->TabIndex = 0;
+			this->pbxUser->TabStop = false;
+			// 
+			// pnlDecryption
+			// 
+			this->pnlDecryption->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom));
+			this->pnlDecryption->BackColor = System::Drawing::Color::Transparent;
+			this->pnlDecryption->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pnlDecryption.BackgroundImage")));
+			this->pnlDecryption->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+			this->pnlDecryption->Controls->Add(this->label2);
+			this->pnlDecryption->Controls->Add(this->label1);
+			this->pnlDecryption->Controls->Add(this->btnProceed);
+			this->pnlDecryption->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->pnlDecryption->Location = System::Drawing::Point(12, 14);
+			this->pnlDecryption->Margin = System::Windows::Forms::Padding(10);
+			this->pnlDecryption->Name = L"pnlDecryption";
+			this->pnlDecryption->Size = System::Drawing::Size(875, 583);
+			this->pnlDecryption->TabIndex = 11;
+			this->pnlDecryption->Visible = false;
+			// 
+			// label2
+			// 
+			this->label2->AutoSize = true;
+			this->label2->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->label2->Location = System::Drawing::Point(594, 116);
+			this->label2->Name = L"label2";
+			this->label2->Size = System::Drawing::Size(181, 384);
+			this->label2->TabIndex = 2;
+			this->label2->Text = resources->GetString(L"label2.Text");
+			this->label2->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
+			// 
+			// label1
+			// 
+			this->label1->AutoSize = true;
+			this->label1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 9.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->label1->Location = System::Drawing::Point(68, 116);
+			this->label1->Name = L"label1";
+			this->label1->Size = System::Drawing::Size(415, 448);
+			this->label1->TabIndex = 1;
+			this->label1->Text = resources->GetString(L"label1.Text");
+			this->label1->TextAlign = System::Drawing::ContentAlignment::TopCenter;
+			// 
+			// btnProceed
+			// 
+			this->btnProceed->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Right));
+			this->btnProceed->BackColor = System::Drawing::Color::Black;
+			this->btnProceed->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnProceed.BackgroundImage")));
+			this->btnProceed->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+			this->btnProceed->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnProceed->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->btnProceed->Location = System::Drawing::Point(679, 534);
+			this->btnProceed->Name = L"btnProceed";
+			this->btnProceed->Size = System::Drawing::Size(117, 37);
+			this->btnProceed->TabIndex = 0;
+			this->btnProceed->Text = L"Proceed";
+			this->btnProceed->UseVisualStyleBackColor = false;
+			this->btnProceed->Click += gcnew System::EventHandler(this, &QuestionForm::btnProceed_Click);
+			// 
+			// tmrDescription
+			// 
+			this->tmrDescription->Interval = 18000;
+			this->tmrDescription->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrDescription_Tick);
+			// 
+			// tmrLabel
+			// 
+			this->tmrLabel->Interval = 75;
+			this->tmrLabel->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrLabel_Tick);
+			// 
+			// tmrDecrypt
+			// 
+			this->tmrDecrypt->Interval = 20000;
+			this->tmrDecrypt->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrDecrypt_Tick);
+			// 
+			// tmrGif
+			// 
+			this->tmrGif->Interval = 3500;
+			this->tmrGif->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrGif_Tick);
+			// 
 			// QuestionForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
@@ -579,6 +984,7 @@ private:
 			this->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"$this.BackgroundImage")));
 			this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->ClientSize = System::Drawing::Size(887, 597);
+			this->Controls->Add(this->pnlDecryption);
 			this->Controls->Add(this->pnlRestart);
 			this->Controls->Add(this->lblProgress);
 			this->Controls->Add(this->lbltime);
@@ -588,9 +994,10 @@ private:
 			this->Controls->Add(this->panel2);
 			this->Controls->Add(this->pnlOxyback);
 			this->Controls->Add(this->pbxQuestion);
-			this->Controls->Add(this->pictureBox1);
 			this->Controls->Add(this->pbxQuestions);
 			this->Controls->Add(this->pnlScore);
+			this->Controls->Add(this->pictureBox1);
+			this->Controls->Add(this->panel1);
 			this->DoubleBuffered = true;
 			this->KeyPreview = true;
 			this->Name = L"QuestionForm";
@@ -609,8 +1016,15 @@ private:
 			this->gbxOptions->PerformLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxTimer))->EndInit();
 			this->pnlRestart->ResumeLayout(false);
+			this->pnlRestart->PerformLayout();
 			this->btnRestart->ResumeLayout(false);
 			this->pnlScore->ResumeLayout(false);
+			this->panel1->ResumeLayout(false);
+			this->panel1->PerformLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox3))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxUser))->EndInit();
+			this->pnlDecryption->ResumeLayout(false);
+			this->pnlDecryption->PerformLayout();
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
@@ -662,7 +1076,9 @@ private:
 				rb = dynamic_cast<RadioButton^>(ctrl);
 				if (rb->Checked) {
 					if (chapters[currLevel].getQuestionAt(currQuestion).getOptionAt(selIndex).isCorrectAns()) {
-
+					
+						wasPreviousAnswerCorrect = true; // Mark as correct
+					
 						System::Media::SoundPlayer^ wrongSound = gcnew System::Media::SoundPlayer("correctAnswer.wav");
 						wrongSound->Play();
 						// Level 1: Increase fuel for correct answers
@@ -675,6 +1091,8 @@ private:
 						lblLastScore->Text = "Final Score: " + PlayerScore.ToString() + "/" + TotalScore.ToString();
 					}
 					else {
+						wasPreviousAnswerCorrect = false; // Mark as wrong
+
 						System::Media::SoundPlayer^ correctSound = gcnew System::Media::SoundPlayer("wrongAnswer.wav");
 						correctSound->Play();
 						// Level 1 & 2: Decrease fuel for wrong answers
@@ -733,12 +1151,26 @@ private:
 						int progress = static_cast<int>((static_cast<double>(questionCount) / totalQuestions) * 100);
 						lblProgress->Text = "Progress: " + progress.ToString() + "%";
 
-						pnlRestart->Visible = true;
-						if (currLevel < 2) {
+
+						if (currLevel == 0) {
+							// Instead of showing pnlRestart right away:
+							explosionSound->Play();
+							pictureBox1->Visible = true;
+							pictureBox1->BringToFront();
+							pictureBox1->Image = Image::FromFile("Images/planetblow.gif");
+							pnlRestart->Visible = false;
+							tmrGif->Start();
+							return;
+
+						}
+					
+						if (currLevel == 1) {
+							pnlRestart->Visible = true;
 							lblGameState->Text = "Level Complete!";
 							lblRestart->Text = "Next Level";
 						}
 						else {
+							pnlRestart->Visible = true;
 							lblGameState->Text = "Game Complete!";
 							lblRestart->Text = "Finish";
 						}
@@ -755,6 +1187,7 @@ private:
 			}
 		}
 	}
+	
 
 	private: System::Void rdbOpt1_CheckedChanged(System::Object^ sender, System::EventArgs^ e) {
 		selectedOpt = dynamic_cast<RadioButton^>(sender);
@@ -762,7 +1195,7 @@ private:
 
 	private: System::Void tmrDecreTime_Tick(System::Object^ sender, System::EventArgs^ e) {
 
-		if (pnlRestart->Visible == false) {
+		if (pnlRestart->Visible == false && pnlDecryption->Visible == false && panel1->Visible == false) {
 			queTime--;
 
 			if (queTime < 10) {
@@ -830,6 +1263,77 @@ private: System::Void QuestionForm_KeyDown(System::Object^ sender, System::Windo
 		pbxQuestion_Click(sender, e);
 		e->SuppressKeyPress = true; // Optional: stops the 'ding' sound
 	}
+}
+
+private: System::Void tmrDescription_Tick(System::Object^ sender, System::EventArgs^ e) {
+	panel1->Visible = false;
+
+	tmrDescription->Stop();
+	
+	for each (Control ^ ctrl in this->Controls) {
+		if (ctrl != panel1) {
+			ctrl->Enabled = true;
+		}
+	}
+	lbltime->Text = "00:15";
+	lbltime->ForeColor = Color::White;
+	tmrDecreTime->Enabled = false;
+	queTime = 15;
+	tmrDecreTime->Enabled = true;
+
+
+
+}
+
+private: System::Void tmrLabel_Tick(System::Object^ sender, System::EventArgs^ e) {
+	
+	
+	if (charIndex < fullText->Length) {
+		lblDescription->Text += fullText[charIndex];
+		charIndex++;
+
+
+	}
+	else {
+		}
+}
+private: System::Void tmrDecrypt_Tick(System::Object^ sender, System::EventArgs^ e) {
+	panel1->Visible = false;
+	pnlDecryption->Visible = true;
+	decryptionSound->PlayLooping();
+	tmrDecrypt->Stop();
+	
+	for each (Control ^ ctrl in this->Controls) {
+		if (ctrl != panel1) {
+			ctrl->Enabled = true;
+		}
+	}
+}
+
+private: System::Void btnProceed_Click(System::Object^ sender, System::EventArgs^ e) {
+	pnlDecryption->Visible = false;
+	decryptionSound->Stop();
+	for each (Control ^ ctrl in this->Controls) {
+		if (ctrl != pnlDecryption) {
+			ctrl->Enabled = true;
+		}
+	}
+	
+	lbltime->Text = "00:15";
+	lbltime->ForeColor = Color::White;
+	tmrDecreTime->Enabled = false;
+	queTime = 15;
+	tmrDecreTime->Enabled = true;
+
+}
+private: System::Void tmrGif_Tick(System::Object^ sender, System::EventArgs^ e) {
+	tmrGif->Stop();
+	pictureBox1->Visible = false;
+	pictureBox1->SendToBack();
+	pnlRestart->Visible = true;
+	lblGameState->Visible = false;
+	lblLevel2Feedback->Visible = true;
+	lblRestart->Text = "Next Level";
 }
 
 };
