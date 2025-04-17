@@ -58,10 +58,10 @@ namespace ExtinctionProtocol {
 			this->SetStyle(ControlStyles::UserPaint, true);
 			this->SetStyle(ControlStyles::AllPaintingInWmPaint, true);
 			this->SetStyle(ControlStyles::DoubleBuffer, true);
-
+			this->SetStyle(ControlStyles::OptimizedDoubleBuffer, true);
 			// Initialize scrolling animation
 			scrollTimer = gcnew System::Windows::Forms::Timer();
-			scrollTimer->Interval = 20; // Smooth movement
+			scrollTimer->Interval = 30; // Smooth movement
 			scrollTimer->Tick += gcnew EventHandler(this, &GameInfoForm::ScrollText);
 		}
 
@@ -104,6 +104,7 @@ namespace ExtinctionProtocol {
 			this->panel1->Name = L"panel1";
 			this->panel1->Size = System::Drawing::Size(1346, 495);
 			this->panel1->TabIndex = 0;
+			
 			// 
 			// label1
 			// 

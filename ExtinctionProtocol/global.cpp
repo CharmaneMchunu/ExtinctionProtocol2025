@@ -14,45 +14,45 @@ Oxygen oxyLevel = Oxygen();
 
 Option opt1 = Option("True", "Images/Lv3 Question 5 A.png", true);
 Option opt2 = Option("False", "Images/Lv3 Question 5 B.png", false);
-Question que1 = Question("Liquid hydrogen is the most commonly used fuel for space travel?", "Images/Lv3 Question 1.png", { opt1, opt2 }, "TF");
+Question que1 = Question("Liquid hydrogen is the most commonly used fuel for space travel?", "Images/LVL1 Q1.jpg", { opt1, opt2 }, "TF");
 
 Option opt3 = Option("Bandages", "Images/Lv1 Question 5 A.png", false);
 Option opt4 = Option("Antibiotics", "Images/Lv1 Question 5 B.png", false);
 Option opt5 = Option("Painkillers", "Images/Lv1 Question 5 A.png", false);
 Option opt6 = Option("All of the above", "Images/Lv1 Question 5 B.png", true);
-Question que2 = Question("Which is the most essential in a spaceship's medical kit?", "Images/Lv3 Question 1.png", { opt3, opt4, opt5, opt6 }, "M");
+Question que2 = Question("Which is the most essential in a spaceship's medical kit?", "Images/medical supplies.jpg", { opt3, opt4, opt5, opt6 }, "M");
 
 Option opt7 = Option("Solar power", "Images/Lv1 Question 5 A.png", false);
 Option opt8 = Option("Extra fuel tanks", "Images/Lv1 Question 5 B.png", false);
 Option opt9 = Option("Manual thrusters", "Images/Lv1 Question 5 A.png", true);
 Option opt10 = Option("Wind turbines", "Images/Lv1 Question 5 B.png", false);
-Question que3 = Question("What is the best backup system for a spaceship's main engine?", "Images/Lv3 Question 1.png", { opt7, opt8, opt9, opt10 }, "M");
+Question que3 = Question("What is the best backup system for a spaceship's main engine?", "Images/manual thrusters.jpg", { opt7, opt8, opt9, opt10 }, "M");
 
 Option opt11 = Option("Oxygen generation system", "Images/Lv1 Question 5 A.png", true);
 Option opt12 = Option("Fuel cells", "Images/Lv1 Question 5 B.png", false);
 Option opt13 = Option("Communication system", "Images/Lv1 Question 5 A.png", false);
 Option opt14 = Option("Advanced life support equipment", "Images/Lv1 Question 5 B.png", false);
-Question que4 = Question("Which ciritical component should you prioritize for the ship's launch?", "Images/Lv3 Question 1.png", { opt11, opt12, opt13, opt14 }, "M");
+Question que4 = Question("Which ciritical component should you prioritize for the ship's launch?", "Images/oxygen supplies.jpg", { opt11, opt12, opt13, opt14 }, "M");
 
 Option opt15 = Option("Freeze-dried meals", "Images/Lv1 Question 5 A.png", true);
 Option opt16 = Option("Fresh fruits and vegetables", "Images/Lv1 Question 5 B.png", false);
 Option opt17 = Option("Protein-rich food packs", "Images/Lv1 Question 5 A.png", false);
 Option opt18 = Option("Instant energy bars", "Images/Lv1 Question 5 B.png", false);
-Question que5 = Question("What type of food supply is most important for a long-duration space journey?", "Images/Lv3 Question 1.png", { opt15, opt16, opt17, opt18 }, "M");
+Question que5 = Question("What type of food supply is most important for a long-duration space journey?", "Images/LV1 Q5.jpg", { opt15, opt16, opt17, opt18 }, "M");
 
 Option opt19 = Option("True", "Images/Lv3 Question 5 A.png", true);
 Option opt20 = Option("False", "Images/Lv3 Question 5 B.png", false);
-Question que6 = Question("Chemical oxygen generators is the best method for providing oxygen to the crew during the journey?", "Images/Lv3 Question 1.png", { opt19, opt20 }, "TF");
+Question que6 = Question("Chemical oxygen generators is the best method for providing oxygen to the crew during the journey?", "Images/chemical oxygen.jpg", { opt19, opt20 }, "TF");
 
 Option opt21 = Option("A highly skilled engineer", "Images/Lv1 Question 5 A.png", true);
 Option opt22 = Option("A medical doctor", "Images/Lv1 Question 5 B.png", false);
 Option opt23 = Option("A biologist", "Images/Lv1 Question 5 A.png", true);
 Option opt24 = Option("A security", "Images/Lv1 Question 5 B.png", false);
-Question que7 = Question("Which crew member is MOST important for survival in deep space?", "Images/Lv3 Question 1.png", { opt21, opt22, opt23, opt24 }, "M");
+Question que7 = Question("Which crew member is MOST important for survival in deep space?", "Images/people selection.jpg", { opt21, opt22, opt23, opt24 }, "M");
 
 Option opt25 = Option("True", "Images/Lv3 Question 5 A.png", true);
 Option opt26 = Option("False", "Images/Lv3 Question 5 B.png", false);
-Question que8 = Question("Taking a scientist who can find resources on other planets will be beneficial.", "Images/Lv3 Question 1.png", { opt25, opt26 }, "TF");
+Question que8 = Question("Taking a scientist who can find resources on other planets will be beneficial.", "Images/scientist.jpg", { opt25, opt26 }, "TF");
 
 //level 2 questions
 
@@ -106,13 +106,13 @@ Option opt55 = Option("Time", "Images/Lv1 Question 5 A.png", true);
 Option opt56 = Option("Code", "Images/Lv1 Question 5 B.png", false);
 Option opt57 = Option("Star", "Images/Lv1 Question 5 A.png", false);
 Option opt58 = Option("Safe", "Images/Lv1 Question 5 B.png", false);
-Question que17 = Question("Encrypted Code: \"87 76 80 72\" \n Key: 3", "Images/Lv2 Encryption 1A.png", { opt58, opt57, opt56, opt55 }, "M");
+Question que17 = Question("Encrypted Code: \"87 76 80 72\" \n Key: 3", "Images/lv2 Q8 & 9.png", { opt58, opt57, opt56, opt55 }, "M");
 
 Option opt59 = Option("Reck", "Images/Lv1 Question 5 A.png", true);
 Option opt60 = Option("Pass", "Images/Lv1 Question 5 B.png", false);
 Option opt61 = Option("Open", "Images/Lv1 Question 5 A.png", false);
 Option opt62 = Option("Lock", "Images/Lv1 Question 5 B.png", false);
-Question que18 = Question("Encrypted Code: \"83 70 68 76\" \n Key: 1", "Images/Lv2 Encryption 1A.png", { opt62, opt61, opt60, opt59 }, "M");
+Question que18 = Question("Encrypted Code: \"83 70 68 76\" \n Key: 1", "Images/lv2 Q8 & 9.png", { opt62, opt61, opt60, opt59 }, "M");
 
 
 
@@ -124,14 +124,14 @@ Option opt65 = Option("Ancient AI ruins", "Images/Lv1 Question 5 A.png", false);
 Option opt66 = Option("Metallic ravine", "Images/Lv1 Question 5 B.png", false);
 Question que19 = Question("Select emergency landing site", "Images/Lv3 Question 1.png", { opt63, opt64, opt65, opt66 }, "M");
 
-Option opt67 = Option("Timelock", "Images/Lv1 Question 5 A.png", true);
+Option opt67 = Option("Timelock", "Images/Lv1 Question 5 A.png", false);
 Option opt68 = Option("Starlock", "Images/Lv1 Question 5 B.png", false);
 Option opt69 = Option("Codepass", "Images/Lv1 Question 5 A.png", false);
-Option opt70 = Option("	Timereck", "Images/Lv1 Question 5 B.png", false);
+Option opt70 = Option("	Timereck", "Images/Lv1 Question 5 B.png",true);
 Question que20 = Question("Enter the correct decrypted password", "Images/Lv3 Question 2.png", { opt67, opt68, opt69, opt70 }, "M");
 
-Option opt71 = Option("ACCESS_MED.TIMELOCK", "Images/Lv1 Question 5 A.png", false);
-Option opt72 = Option("RUN_HEALCODE.TIMELOCK", "Images/Lv1 Question 5 B.png", true);
+Option opt71 = Option("ACCESS_MED.TIMERECK", "Images/Lv1 Question 5 A.png",true);
+Option opt72 = Option("RUN_HEALCODE.TIMELOCK", "Images/Lv1 Question 5 B.png", false);
 Option opt73 = Option("SYSTEM_REBOOT.TIMELOCK", "Images/Lv1 Question 5 A.png", false);
 Option opt74 = Option("UNLOCK_NANITES.TIMELOCK", "Images/Lv1 Question 5 B.png", false);
 Question que21 = Question("Enter the correct command to activate healing nanites", "Images/Lv3 Question 3.png", { opt71, opt72, opt73, opt74 }, "M");

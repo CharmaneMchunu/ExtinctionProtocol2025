@@ -54,6 +54,9 @@ namespace ExtinctionProtocol {
             fuelLog = gcnew List<int>();
             UpdateAppearance();
         }
+        ~FuelBar(){
+            fuelLog->Clear();
+        }
 
         // Property for fuel level
         property int CurrentFuel {
