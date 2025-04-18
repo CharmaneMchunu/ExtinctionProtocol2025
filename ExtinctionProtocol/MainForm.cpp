@@ -1,5 +1,7 @@
 #include "MainForm.h"
 #include "GameInfo.h"
+#include "LeaderBoardForm.h"
+
 
 using namespace System;
 using namespace System::Windows::Forms;

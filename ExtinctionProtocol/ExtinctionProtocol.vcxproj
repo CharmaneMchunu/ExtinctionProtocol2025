@@ -143,6 +143,7 @@ xcopy /E /I /Y "$(ProjectDir)Images" "$(TargetDir)Images"</Command>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="global.cpp" />
+    <ClCompile Include="LeaderBoardForm.cpp" />
     <ClCompile Include="Level.cpp" />
     <ClCompile Include="AccessCode.cpp" />
     <ClCompile Include="MainForm.cpp" />
@@ -156,6 +157,9 @@ xcopy /E /I /Y "$(ProjectDir)Images" "$(TargetDir)Images"</Command>
   <ItemGroup>
     <ClInclude Include="FuelBar.h" />
     <ClInclude Include="global.h" />
+    <ClInclude Include="LeaderBoardForm.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="Level.h" />
     <ClInclude Include="AccessCode.h">
       <FileType>CppForm</FileType>
@@ -180,6 +184,9 @@ xcopy /E /I /Y "$(ProjectDir)Images" "$(TargetDir)Images"</Command>
   <ItemGroup>
     <EmbeddedResource Include="GameInfoForm.resx">
       <DependentUpon>GameInfoForm.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LeaderBoardForm.resx">
+      <DependentUpon>LeaderBoardForm.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LevelForm.resx">
       <DependentUpon>LevelForm.h</DependentUpon>

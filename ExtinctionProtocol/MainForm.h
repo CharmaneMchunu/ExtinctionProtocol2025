@@ -1,6 +1,8 @@
 #pragma once
 #include "GameInfoForm.h"
 #include <fstream>  // File handling
+#include "LeaderBoardForm.h"
+
 
 
 namespace ExtinctionProtocol {
@@ -289,6 +291,17 @@ namespace ExtinctionProtocol {
 	private: System::Void button1_Click_1(System::Object^ sender, System::EventArgs^ e) {
 		System::Media::SoundPlayer^ buttonSound = gcnew System::Media::SoundPlayer("buttonClickSound.wav");
 		buttonSound->Play();
+		// 1) grab the username from your textbox
+		String^ username = textBox1->Text->Trim();
+
+		// 2) grab the current score (global variable)
+		int score = PlayerScore;
+
+		// 3) show the leaderboard
+		auto lb = gcnew LeaderBoardForm();
+		lb->AddEntry(username, score);
+		lb->ShowDialog();  // modal so they must close it before continuing
+
 
 		this->button1->Visible = false;
 		this->panel1->Visible = true;
