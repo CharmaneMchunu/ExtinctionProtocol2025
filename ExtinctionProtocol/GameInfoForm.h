@@ -19,11 +19,12 @@ namespace ExtinctionProtocol {
 		GameInfoForm(void)
 		{
 			InitializeComponent();
-
+			
+			String^ username = GetLastUsername();
 			// Set initial text
 			label1->Text =
 				"EXTINCTION PROTOCOL\n\n"
-				"WELCOME, CAPTAIN\n\n"
+				"WELCOME, CAPTAIN " + username + "\n\n"
 				"Lead your crew to safety as Earth faces extinction.Make tough decisions, "
 				"gather resources,and answer questions under pressure to survive.\n\n"
 				"GAMEPLAY HIGHLIGHTS\n\n"
@@ -58,12 +59,30 @@ namespace ExtinctionProtocol {
 			this->SetStyle(ControlStyles::UserPaint, true);
 			this->SetStyle(ControlStyles::AllPaintingInWmPaint, true);
 			this->SetStyle(ControlStyles::DoubleBuffer, true);
-
+			this->SetStyle(ControlStyles::OptimizedDoubleBuffer, true);
 			// Initialize scrolling animation
 			scrollTimer = gcnew System::Windows::Forms::Timer();
-			scrollTimer->Interval = 20; // Smooth movement
+			scrollTimer->Interval = 30; // Smooth movement
 			scrollTimer->Tick += gcnew EventHandler(this, &GameInfoForm::ScrollText);
 		}
+
+	private:
+		String^ GetLastUsername() {
+			if (System::IO::File::Exists("users.txt")) {
+				cli::array<String^>^ lines = System::IO::File::ReadAllLines("users.txt");
+
+				if (lines->Length > 0) {
+					String^ lastLine = lines[lines->Length - 1];
+					cli::array<String^>^ parts = lastLine->Split(',');
+
+					if (parts->Length >= 1) {
+						return parts[0]->Trim();
+					}
+				}
+			}
+			return "Captain";
+		}
+
 
 	protected:
 		~GameInfoForm()
@@ -104,6 +123,7 @@ namespace ExtinctionProtocol {
 			this->panel1->Name = L"panel1";
 			this->panel1->Size = System::Drawing::Size(1346, 495);
 			this->panel1->TabIndex = 0;
+			
 			// 
 			// label1
 			// 
