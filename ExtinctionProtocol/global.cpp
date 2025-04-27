@@ -14,7 +14,7 @@ Oxygen oxyLevel = Oxygen();
 
 Option opt1 = Option("True", "Images/Lvl1Eng.jpg", true);
 Option opt2 = Option("False", "Images/Lvl1Eng.jpg", false);
-Question que1 = Question("Liquid hydrogen is the most commonly used fuel for space travel?", "Images/leaving.jpg", { opt1, opt2 }, "TF");
+Question que1 = Question("Liquid hydrogen is the most commonly used fuel for space travel?", "Images/LVL1 Q1.jpg", { opt1, opt2 }, "TF");
 
 Option opt3 = Option("Bandages", "Images/Lvl1Q2.jpg", false);
 Option opt4 = Option("Antibiotics", "Images/Lvl1Q2.jpg", false);
@@ -32,7 +32,7 @@ Option opt11 = Option("Oxygen generation system", "Images/Lv1 Question 5 A.png",
 Option opt12 = Option("Fuel cells", "Images/Lv1 Question 5 B.png", false);
 Option opt13 = Option("Communication system", "Images/Lv1 Question 5 A.png", false);
 Option opt14 = Option("Advanced life support equipment", "Images/Lv1 Question 5 B.png", false);
-Question que4 = Question("Which critical component should you prioritize for the ship's launch?", "Images/Lvl1Q4.jpg", { opt11, opt12, opt13, opt14 }, "M");
+Question que4 = Question("Which critical component should you prioritize for the ship's launch?", "Images/oxygen supplies.jpg", { opt11, opt12, opt13, opt14 }, "M");
 
 Option opt15 = Option("Freeze-dried meals", "Images/Lv1 Question 5 A.png", true);
 Option opt16 = Option("Fresh fruits and vegetables", "Images/Lv1 Question 5 B.png", false);
@@ -42,11 +42,11 @@ Question que5 = Question("What type of food supply is most important for a long-
 
 Option opt19 = Option("True", "Images/Lv3 Question 5 A.png", true);
 Option opt20 = Option("False", "Images/Lv3 Question 5 B.png", false);
-Question que6 = Question("Chemical oxygen generators is the best method for providing oxygen to the crew during the journey?", "Images/Lvl1OxyT.jpg", { opt19, opt20 }, "TF");
+Question que6 = Question("Chemical oxygen generators is the best method for providing oxygen to the crew during the journey?", "Images/chemical oxygen.jpg", { opt19, opt20 }, "TF");
 
 Option opt21 = Option("A highly skilled engineer", "Images/Lv1 Question 5 A.png", true);
 Option opt22 = Option("A medical doctor", "Images/Lv1 Question 5 B.png", false);
-Option opt23 = Option("A biologist", "Images/Lv1 Question 5 A.png", true);
+Option opt23 = Option("A biologist", "Images/Lv1 Question 5 A.png", false);
 Option opt24 = Option("A security", "Images/Lv1 Question 5 B.png", false);
 Question que7 = Question("Which crew member is MOST important for survival in deep space?", "Images/crew.jpg", { opt21, opt22, opt23, opt24 }, "M");
 
@@ -58,25 +58,25 @@ Question que8 = Question("Taking a scientist who can find resources on other pla
 
 Option opt27 = Option("Fly through at full speed", "Images/Lv1 Question 5 A.png", false);
 Option opt28 = Option("Use the ship's shields", "Images/Lv1 Question 5 B.png", false);
-Option opt29 = Option("Manuever at a steady speed", "Images/Lv1 Question 5 A.png", true);
+Option opt29 = Option("Maneuver at a steady speed", "Images/Lv1 Question 5 A.png", true);
 Option opt30 = Option("Look for another route", "Images/Lv1 Question 5 B.png", false);
-Question que9 = Question("What is the best way to navigate through an aestroid field?", "Images/Lv2 Question 2A.png", { opt27, opt28, opt29, opt30 }, "M");
+Question que9 = Question("What is the best way to navigate through an asteroid field?", "Images/Lv2 Q1.jpg", { opt27, opt28, opt29, opt30 }, "M");
 
 Option opt31 = Option("True", "Images/Lv3 Question 5 A.png", true);
 Option opt32 = Option("False", "Images/Lv3 Question 5 B.png", false);
 Question que10 = Question("Sealing off affected areas and rerouting oxygen can temporary stabilize the situation", "Images/Lv2 oxygenLeak.png", { opt31, opt32 }, "TF");
 
 Option opt33 = Option("Outrun it", "Images/Lv1 Question 5 A.png", false);
-Option opt34 = Option("Use gravity slingshot manuevers", "Images/Lv1 Question 5 B.png", true);
+Option opt34 = Option("Use gravity slingshot maneuvers", "Images/Lv1 Question 5 B.png", true);
 Option opt35 = Option("Drift through silently", "Images/Lv1 Question 5 A.png", false);
 Option opt36 = Option("Fire the ships weapons", "Images/Lv1 Question 5 B.png", false);
-Question que11 = Question("How should the crew handle the gravitational anomaly?", "Images/Lv2 Question 3.png", { opt33, opt34, opt35, opt36 }, "M");
+Question que11 = Question("How should the crew handle the gravitational anomaly?", "Images/gravitational.jpg", { opt33, opt34, opt35, opt36 }, "M");
 
-Option opt37 = Option("Prioritise essential crew members", "Images/Lv1 Question 5 A.png", true);
+Option opt37 = Option("Prioritize essential crew members", "Images/Lv1 Question 5 A.png", true);
 Option opt38 = Option("Divide food equally", "Images/Lv1 Question 5 B.png", true);
 Option opt39 = Option("Eat only emergency rations", "Images/Lv1 Question 5 A.png", false);
 Option opt40 = Option("Food chosen by luck", "Images/Lv1 Question 5 B.png", false);
-Question que12 = Question("How should the food be distributed?", "Images/Lv2 foodCrisis.png", { opt37, opt38, opt39, opt40 }, "M");
+Question que12 = Question("How should the food be distributed?", "Images/food lvl2.jpg", { opt37, opt38, opt39, opt40 }, "M");
 
 Option opt41 = Option("Maximizing communication range", "Images/Lv1 Question 5 A.png", false);
 Option opt42 = Option("Maximizing speed", "Images/Lv1 Question 5 B.png", false);
@@ -86,7 +86,7 @@ Question que13 = Question("What should be the primary consideration when selecti
 
 Option opt45 = Option("True", "Images/Lv3 Question 5 A.png", true);
 Option opt46 = Option("False", "Images/Lv3 Question 5 B.png", false);
-Question que14 = Question("Quarantining crew member and administrating broad-spectrum antibiotics is teh safest approach", "Images/Lv3 Question 1.png", { opt45, opt46 }, "TF");
+Question que14 = Question("Quarantining crew member and administrating broad-spectrum antibiotics is teh safest approach", "Images/quarantine.jpg", { opt45, opt46 }, "TF");
 
 Option opt51 = Option("Shut down non-essential systems", "Images/Lv1 Question 6 A.png", true);
 Option opt52 = Option("Keep all systems running", "Images/Lv1 Question 6 B.png", false);
@@ -94,11 +94,11 @@ Option opt53 = Option("Use emergency power", "Images/Lv1 Question 6 A.png", fals
 Option opt54 = Option("Broadcast distress signals", "Images/Lv1 Question 6 B.png", false);
 Question que16 = Question("What is the best way to conserve power when stranded in deep space?", "Images/Lv3 Question 3.png", { opt51, opt52, opt53, opt54 }, "M");
 
-Option opt47 = Option("The pilot(you, Captain Juno Vox)", "Images/Lv1 Question 5 A.png", false);
-Option opt48 = Option("The last remaining crew member", "Images/Lv1 Question 5 B.png", false);
-Option opt49 = Option("Everyone", "Images/Lv1 Question 5 A.png", true);
+Option opt47 = Option("You Captain", "Images/Lv1 Question 5 A.png", false);
+Option opt48 = Option("The last remaining crew member", "Images/Lv1 Question 5 B.png", true);
+Option opt49 = Option("Everyone", "Images/Lv1 Question 5 A.png", false);
 Option opt50 = Option("Nobody", "Images/Lv1 Question 5 B.png", false);
-Question que15 = Question("Who should be the last survivor to reach the planet?", "Images/Lv3 Question 3.png", { opt47, opt48, opt49, opt50 }, "M");
+Question que15 = Question("Who should be the last survivor to reach the planet?", "Images/last survivor.jpg", { opt47, opt48, opt49, opt50 }, "M");
 
 
 //decryption questions
@@ -106,13 +106,13 @@ Option opt55 = Option("Time", "Images/Lv1 Question 5 A.png", true);
 Option opt56 = Option("Code", "Images/Lv1 Question 5 B.png", false);
 Option opt57 = Option("Star", "Images/Lv1 Question 5 A.png", false);
 Option opt58 = Option("Safe", "Images/Lv1 Question 5 B.png", false);
-Question que17 = Question("Encrypted Code: \"87 76 80 72\" \n Key: 3", "Images/Lv2 Encryption 1A.png", { opt58, opt57, opt56, opt55 }, "M");
+Question que17 = Question("Encrypted Code: \"87 76 80 72\" \n Key: -3", "Images/lv2 Q9 & 10.png", { opt58, opt57, opt56, opt55 }, "M");
 
 Option opt59 = Option("Reck", "Images/Lv1 Question 5 A.png", true);
 Option opt60 = Option("Pass", "Images/Lv1 Question 5 B.png", false);
 Option opt61 = Option("Open", "Images/Lv1 Question 5 A.png", false);
 Option opt62 = Option("Lock", "Images/Lv1 Question 5 B.png", false);
-Question que18 = Question("Encrypted Code: \"83 70 68 76\" \n Key: 1", "Images/Lv2 Encryption 1A.png", { opt62, opt61, opt60, opt59 }, "M");
+Question que18 = Question("Encrypted Code: \"83 70 68 76\" \n Key: -1", "Images/lv2 Q9 & 10.png", { opt62, opt61, opt60, opt59 }, "M");
 
 
 
