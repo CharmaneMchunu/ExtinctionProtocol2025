@@ -25,8 +25,8 @@ namespace ExtinctionProtocol {
 			label1->Text =
 				"EXTINCTION PROTOCOL\n\n"
 				"WELCOME, CAPTAIN " + username + "\n\n"
-				"Lead your crew to safety as Earth faces extinction.Make tough decisions, "
-				"gather resources,and answer questions under pressure to survive.\n\n"
+				"Lead your crew to safety as Earth faces extinction,make tough decisions, "
+				"gather resources, and answer questions under pressure to survive.\n\n"
 				"GAMEPLAY HIGHLIGHTS\n\n"
 				"- MAKE LIFE-OR-DEATH DECISIONS: Gather fuel and supplies while navigating "
 				"through oxygen leaks,and alien signals.\n"
@@ -39,9 +39,9 @@ namespace ExtinctionProtocol {
 				"GAME STRUCTURE\n\n"
 				"This game consists of three levels,each with 8 challenging questions. You'll face:\n"
 				"- Timed True or False questions and multiple-choice questions with complex consequences.\n"
-				"Your progress depends on strategic decision-making,fuel and oxygen levels "
+				"Your progress depends on strategic decision-making, fuel and oxygen levels "
 				"Fuel and oxygen will decrease with incorrect answers and increase with correct ones.If you run out of fuel or oxygen, "
-				"you will fail the mission,and you'll have to restart.\n\n"
+				"you will fail the mission, and you'll have to restart.\n\n"
 				"WILL YOU RISE TO THE CHALLENGE?";
 
 			// Create a graphics object to measure the text
