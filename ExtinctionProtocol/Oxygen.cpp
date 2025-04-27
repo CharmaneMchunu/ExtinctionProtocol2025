@@ -20,6 +20,5 @@ namespace ExtinctionProtocol {
 
 	void Oxygen::increaseOxygenLevel(double aPercentage)
 	{
-		oxyLevel = oxyLevel + (208 * (aPercentage / 100)) <= 208 ? oxyLevel + (208 * (aPercentage / 100)) : 208;
-	}
+		oxyLevel = oxyLevel + (208 * (aPercentage / 100)) <= 208 ? oxyLevel + (208 * (aPercentage / 100)):208;	}
 }

@@ -99,6 +99,7 @@ namespace ExtinctionProtocol {
 			this->lblFeedback->Size = System::Drawing::Size(356, 31);
 			this->lblFeedback->TabIndex = 2;
 			this->lblFeedback->Text = L"YOU HAVE 3 ATTEMPTS!";
+			this->lblFeedback->Click += gcnew System::EventHandler(this, &AccessCode::lblFeedback_Click);
 			// 
 			// panel1
 			// 
@@ -174,6 +175,8 @@ namespace ExtinctionProtocol {
 			}
 		}
 	}
+private: System::Void lblFeedback_Click(System::Object^ sender, System::EventArgs^ e) {
+}
 };
 //The generic case-insensitive comparer .
 

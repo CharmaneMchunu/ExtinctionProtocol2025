@@ -66,6 +66,23 @@ namespace ExtinctionProtocol {
 
 		}
 		
+		int getTime() {
+			if (currLevel == 0) {
+				return 18; // Level 1 = 18 seconds
+			}
+			else if (currLevel == 1) {
+				if (questionCount == 8 || questionCount == 19) {
+					return 50; // Level 2, Q9 or Q10 = 50 seconds
+				}
+				else {
+					return 15; // Level 2 normal = 15 seconds
+				}
+			}
+			else if (currLevel == 2) {
+				return 12; // Level 3 = 12 seconds
+			}
+			return 18; // Default fallback
+		}
 
 		void loadQuestion() {
 			String^ username = GetLastUsername();
@@ -218,10 +235,11 @@ namespace ExtinctionProtocol {
 			}
 
 
-			lbltime->Text = "00:15";
-			lbltime->ForeColor = Color::White;
+			
 			tmrDecreTime->Enabled = false;
-			queTime = 15;
+			queTime = getTime();
+			lbltime->Text = gcnew String("00:" + (queTime < 10 ? "0" : "") + queTime); // Display the updated time immediately
+			lbltime->ForeColor = Color::White;
 			tmrDecreTime->Enabled = true;
 			//**increment questionCount before updating progress
 			questionCount++;
@@ -253,10 +271,9 @@ namespace ExtinctionProtocol {
 					ctrl->Enabled = false;  // Disable everything except the description panel
 				}
 			}
-			lbltime->Text = "00:15";
-			lbltime->ForeColor = Color::White;
+			
 			tmrDecreTime->Enabled = false;
-			queTime = 15;
+			queTime = getTime();
 			tmrDecreTime->Enabled = false;
 
 		}
@@ -280,10 +297,9 @@ namespace ExtinctionProtocol {
 					ctrl->Enabled = false;  // Disable everything except the description panel
 				}
 			}
-			lbltime->Text = "00:15";
-			lbltime->ForeColor = Color::White;
+
 			tmrDecreTime->Enabled = false;
-			queTime = 15;
+			queTime = getTime();
 			tmrDecreTime->Enabled = false;
 
 		}
@@ -700,7 +716,7 @@ private:
 			this->lbltime->Name = L"lbltime";
 			this->lbltime->Size = System::Drawing::Size(76, 29);
 			this->lbltime->TabIndex = 9;
-			this->lbltime->Text = L"00:15";
+			this->lbltime->Text = L" ";
 			// 
 			// tmrDecreTime
 			// 
@@ -749,7 +765,7 @@ private:
 			this->lblLevel2Feedback->ForeColor = System::Drawing::SystemColors::ControlLightLight;
 			this->lblLevel2Feedback->Location = System::Drawing::Point(218, 2);
 			this->lblLevel2Feedback->Name = L"lblLevel2Feedback";
-			this->lblLevel2Feedback->Size = System::Drawing::Size(598, 261);
+			this->lblLevel2Feedback->Size = System::Drawing::Size(607, 261);
 			this->lblLevel2Feedback->TabIndex = 3;
 			this->lblLevel2Feedback->Text = resources->GetString(L"lblLevel2Feedback.Text");
 			this->lblLevel2Feedback->TextAlign = System::Drawing::ContentAlignment::TopCenter;
@@ -915,6 +931,7 @@ private:
 			this->pnlDecryption->Size = System::Drawing::Size(875, 583);
 			this->pnlDecryption->TabIndex = 11;
 			this->pnlDecryption->Visible = false;
+			this->pnlDecryption->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &QuestionForm::pnlDecryption_Paint);
 			// 
 			// label2
 			// 
@@ -1092,6 +1109,15 @@ private:
 					}
 					else {
 						wasPreviousAnswerCorrect = false; // Mark as wrong
+						if (currLevel == 1 && (currQuestion == 8 || currQuestion == 9)) { 
+							lblGameState->Text = "GAME OVER\nINCORRECT ANSWER";
+							lblLastScore->Text = "Final Score: " + PlayerScore.ToString() + "/" + TotalScore.ToString();
+							pnlRestart->Visible = true;
+
+							gameOverSound->Play();
+							break;
+							
+						}
 
 						System::Media::SoundPlayer^ correctSound = gcnew System::Media::SoundPlayer("wrongAnswer.wav");
 						correctSound->Play();
@@ -1224,6 +1250,12 @@ private:
 	}
 
 	private: System::Void QuestionForm_Load(System::Object^ sender, System::EventArgs^ e) {
+		tmrDecreTime->Enabled = false; 
+		queTime = getTime();           
+		lbltime->Text = gcnew String("00:" + (queTime < 10 ? "0" : "") + queTime);
+		lbltime->ForeColor = Color::White; 
+		tmrDecreTime->Enabled = true;
+
 		// Level 3: Hide the fuel bar
 		if (currLevel == 2) {
 			this->fuelBar->Visible = false;
@@ -1275,10 +1307,9 @@ private: System::Void tmrDescription_Tick(System::Object^ sender, System::EventA
 			ctrl->Enabled = true;
 		}
 	}
-	lbltime->Text = "00:15";
-	lbltime->ForeColor = Color::White;
+
 	tmrDecreTime->Enabled = false;
-	queTime = 15;
+	queTime = getTime();
 	tmrDecreTime->Enabled = true;
 
 
@@ -1319,10 +1350,8 @@ private: System::Void btnProceed_Click(System::Object^ sender, System::EventArgs
 		}
 	}
 	
-	lbltime->Text = "00:15";
-	lbltime->ForeColor = Color::White;
 	tmrDecreTime->Enabled = false;
-	queTime = 15;
+	queTime = getTime();
 	tmrDecreTime->Enabled = true;
 
 }
@@ -1336,5 +1365,7 @@ private: System::Void tmrGif_Tick(System::Object^ sender, System::EventArgs^ e) 
 	lblRestart->Text = "Next Level";
 }
 
+private: System::Void pnlDecryption_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
+}
 };
 }

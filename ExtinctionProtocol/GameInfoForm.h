@@ -123,7 +123,7 @@ namespace ExtinctionProtocol {
 			this->panel1->Name = L"panel1";
 			this->panel1->Size = System::Drawing::Size(1346, 495);
 			this->panel1->TabIndex = 0;
-			
+			this->panel1->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &GameInfoForm::panel1_Paint);
 			// 
 			// label1
 			// 
@@ -202,5 +202,7 @@ namespace ExtinctionProtocol {
 	}
 	private: System::Void label1_Click(System::Object^ sender, System::EventArgs^ e) {
 	}
-	};
+	private: System::Void panel1_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
+	}
+};
 }
