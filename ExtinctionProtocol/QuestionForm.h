@@ -233,6 +233,87 @@ namespace ExtinctionProtocol {
 				tmrDecrypt->Start();
 
 			}
+			if (currLevel == 2 && questionCount == -2 ) {
+				pauseBackground();
+				fullText = "Captain " + username + "\n" + "A security protocol is triggered." + "\n" + "To bypass it ,you must identify \n a logical inconsistency" + "\n" +  "And time is running out";
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();
+				tmrDescription->Start();
+			}
+			if (currLevel == 2 && questionCount == 0 ) //question 2
+			{
+				pauseBackground();
+				fullText = "Captain " + username + "\n" + "The platform begins shifting" + "\n" + "at your feet.\n You must quickly \n calculate the safest \n path across rotating tiles" + "\n" + "And time is running out";
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();
+				tmrDescription->Start();
+			}
+			if (currLevel == 2 && questionCount == 1) {//3
+				pauseBackground();
+				fullText = "Captain " + username + "\n" + "An Alien AI demands you reroute\n power through the correct system." + "\n" + "Each system requires different \n resources" + "\n" + "And time is running out";
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();
+				tmrDescription->Start();
+			}
+			if (currLevel == 2 && questionCount == 2) {//4
+				pauseBackground();
+				fullText = "Captain " + username + "\n" + "You reach a locked console" + "\n" + "that requires a pattern to \n be recognised to proceed " + "\n" + "And time is running out";
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();
+				tmrDescription->Start();
+			}
+			if (currLevel == 2 && questionCount == 3) {//5
+				pauseBackground();
+				fullText = "Captain " + username + "\n" + "To power the beacon ," + "\n" + "you must complete a logical \n circuit using only one \nmissing piece" + "\n" + "And time is running out";
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();
+				tmrDescription->Start();
+			}
+			if (currLevel == 2 && questionCount == 4) {//6
+				pauseBackground();
+				fullText = "Captain " + username + "\n" + "A defense drone scans " + "\n" + "your logs and tries to \n detect anomalies" + "\n" + "And time is running out";
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();
+				tmrDescription->Start();
+			}
+			if (currLevel == 2 && questionCount == 5) {//7
+				pauseBackground();
+				fullText = "Captain " + username + "\n" + "There is a puzzle vault" + "\n" + "requiring you to pick \na correct pattern from four" + "\n" + "And time is running out";
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();
+				tmrDescription->Start();
+			}
+			if (currLevel == 2 && questionCount == 6) {//8
+				pauseBackground();
+				fullText = "Captain " + username + "\n" + "To unlock the final chamber," + "\n" + "you must pass a time-based \n logic riddle" + "\n" + "And time is running out";
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();
+				tmrDescription->Start();
+			}
+			if (currLevel == 2 && questionCount == 7) {//9
+				pauseBackground();
+				fullText = "Captain " + username + "\n" + "A locked gate presents the" + "\n" + "final puzzle: entering the right 4-symbol\n sequence derived from patterns \n gathered throughout the challenge" + "\n" + "And time is running out";
+				lblDescription->Text = ""; // Clear text
+				charIndex = 0;             // Reset index
+				tmrLabel->Start();
+				tmrDescription->Start();
+			}
+
+
+
+
+
+
+
+
 
 
 			
