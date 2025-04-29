@@ -105,9 +105,10 @@ namespace ExtinctionProtocol {
 			this->panel1->Controls->Add(this->textBox1);
 			this->panel1->Controls->Add(this->pbxBoy);
 			this->panel1->Controls->Add(this->pbxGirl);
-			this->panel1->Location = System::Drawing::Point(147, 1);
+			this->panel1->Dock = System::Windows::Forms::DockStyle::Fill;
+			this->panel1->Location = System::Drawing::Point(0, 0);
 			this->panel1->Name = L"panel1";
-			this->panel1->Size = System::Drawing::Size(771, 535);
+			this->panel1->Size = System::Drawing::Size(1020, 598);
 			this->panel1->TabIndex = 5;
 			this->panel1->Visible = false;
 			// 
@@ -117,7 +118,7 @@ namespace ExtinctionProtocol {
 			this->button2->BackColor = System::Drawing::Color::LightSteelBlue;
 			this->button2->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->button2->Location = System::Drawing::Point(334, 485);
+			this->button2->Location = System::Drawing::Point(459, 548);
 			this->button2->Name = L"button2";
 			this->button2->Size = System::Drawing::Size(148, 47);
 			this->button2->TabIndex = 5;
@@ -132,7 +133,7 @@ namespace ExtinctionProtocol {
 			this->label2->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->label2->ForeColor = System::Drawing::SystemColors::ControlLightLight;
-			this->label2->Location = System::Drawing::Point(96, 383);
+			this->label2->Location = System::Drawing::Point(221, 446);
 			this->label2->Name = L"label2";
 			this->label2->Size = System::Drawing::Size(648, 48);
 			this->label2->TabIndex = 4;
@@ -142,6 +143,7 @@ namespace ExtinctionProtocol {
 			// 
 			// label1
 			// 
+			this->label1->Anchor = System::Windows::Forms::AnchorStyles::Top;
 			this->label1->AutoSize = true;
 			this->label1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 15.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
@@ -151,7 +153,7 @@ namespace ExtinctionProtocol {
 			this->label1->Size = System::Drawing::Size(1036, 50);
 			this->label1->TabIndex = 3;
 			this->label1->Text = L"Hey Captain, I\'ll be your assistant throughout this mission but before we begin c"
-				L"hoose one of the \r\navailable assistants/narrators to accompany you";
+				L"hoose one of the \r\navailable assistants to accompany you";
 			this->label1->TextAlign = System::Drawing::ContentAlignment::TopCenter;
 			// 
 			// textBox1
@@ -162,7 +164,7 @@ namespace ExtinctionProtocol {
 			this->textBox1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->textBox1->ForeColor = System::Drawing::SystemColors::InfoText;
-			this->textBox1->Location = System::Drawing::Point(282, 434);
+			this->textBox1->Location = System::Drawing::Point(407, 497);
 			this->textBox1->Name = L"textBox1";
 			this->textBox1->Size = System::Drawing::Size(253, 22);
 			this->textBox1->TabIndex = 2;
@@ -172,7 +174,7 @@ namespace ExtinctionProtocol {
 			// 
 			this->pbxBoy->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
 			this->pbxBoy->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxBoy.Image")));
-			this->pbxBoy->Location = System::Drawing::Point(294, 65);
+			this->pbxBoy->Location = System::Drawing::Point(543, 65);
 			this->pbxBoy->Name = L"pbxBoy";
 			this->pbxBoy->Size = System::Drawing::Size(500, 448);
 			this->pbxBoy->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
