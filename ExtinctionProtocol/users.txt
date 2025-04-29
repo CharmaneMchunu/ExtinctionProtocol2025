@@ -27,3 +27,8 @@ cv,Boy
 sdfo,Boy
 lokj,Girl
 MKI,Girl
+FG,Boy
+SD,Girl
+FGHJK,Girl
+MNBL,Boy
+nqokk,Boy

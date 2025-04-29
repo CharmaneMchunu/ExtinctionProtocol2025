@@ -94,8 +94,8 @@ Option opt53 = Option("Use emergency power", "Images/Lv1 Question 6 A.png", fals
 Option opt54 = Option("Broadcast distress signals", "Images/Lv1 Question 6 B.png", false);
 Question que16 = Question("What is the best way to conserve power when stranded in deep space?", "Images/Lv3 Question 3.png", { opt51, opt52, opt53, opt54 }, "M");
 
-Option opt47 = Option("You Captain", "Images/Lv1 Question 5 A.png", false);
-Option opt48 = Option("The last remaining crew member", "Images/Lv1 Question 5 B.png", true);
+Option opt47 = Option("You Captain", "Images/Lv1 Question 5 A.png", true);
+Option opt48 = Option("The last remaining crew member", "Images/Lv1 Question 5 B.png", false);
 Option opt49 = Option("Everyone", "Images/Lv1 Question 5 A.png", false);
 Option opt50 = Option("Nobody", "Images/Lv1 Question 5 B.png", false);
 Question que15 = Question("Who should be the last survivor to reach the planet?", "Images/last survivor.jpg", { opt47, opt48, opt49, opt50 }, "M");
@@ -120,7 +120,7 @@ Question que18 = Question("Encrypted Code: \"83 70 68 76\" \n Key: -1", "Images/
 
 Option opt63 = Option("True", "Images/lvl3Q1.jpg", true);
 Option opt64 = Option("False", "Images/lvl3Q1.jpg", false);
-Question que19 = Question("A logical inconsistency:If all humans need oxygen to survive,and Captain Maren doesn’t need oxygen,then Captain Maren is not human.","Images/lvl3Q1.jpg", {opt63,opt64}, "M");
+Question que19 = Question("A logical inconsistency:If all humans need oxygen to survive,and Captain Maren doesn’t need oxygen,then Captain Maren is not human.", "Images/lvl3Q1.jpg", { opt63,opt64 }, "M");
 
 Option opt67 = Option("17", "Images/lvl3Q2.jpg", false);
 Option opt68 = Option("19", "Images/lvl3Q2.jpg", false);
@@ -150,7 +150,7 @@ Option opt81 = Option("True", "Images/Lvl3Q6.jpg", true);
 Option opt82 = Option("False", "Images/Lv13Q6.jpg", false);
 Question que24 = Question("If an object moves 10m in 2s then 30m in 3s , it has the same average speed", "Images/Lvl3Q6.jpg", { opt81, opt82 }, "M");
 
-Option opt85 = Option("Hexagon", "Images/Lvl3Q7.jpg",false);
+Option opt85 = Option("Hexagon", "Images/Lvl3Q7.jpg", false);
 Option opt86 = Option("Circle", "Images/Lv13Q7.jpg", false);
 Option opt87 = Option("Square", "Images/Lv3Q7.jpg", true);
 Option opt88 = Option("Pentagon", "Images/Lv3Q7.jpg", false);
@@ -158,7 +158,7 @@ Question que25 = Question("Which shape comes next : Circle,Triangle,Square,Circl
 
 Option opt93 = Option("True", "Images/Lvl3Q8.jpg", true);
 Option opt94 = Option("False", "Images/Lvl3Q8.jpg", false);
-Question que26 = Question("You are given an hourglass that measures 7min and one 4min.You can measure exactly 9min using both", "Images/Lvl3Q8.jpg", { opt93, opt94}, "M");
+Question que26 = Question("You are given an hourglass that measures 7min and one 4min.You can measure exactly 9min using both", "Images/Lvl3Q8.jpg", { opt93, opt94 }, "M");
 
 Option opt89 = Option("XOR-64-CIRCLE-9", "Images/Lvl3Q9.jpg", false);
 Option opt90 = Option("CIRCLE-XOR-64-9", "Images/Lvl3Q9.jpg", false);
@@ -189,10 +189,13 @@ Level lev3 = Level(" You have landed on planet Zuplidon with your crew. The decr
     "A trial has begun, one last challenge to determine humanity’s fate on this new world.\n"
     "THERE IS NO TURNING BACK...\n\n", { que19, que20, que21, que22, que23, que24, que25,que26, que27 });
 
-Level chapters[3] = { lev1, lev2, lev3 }; // Initializers levels into an array
+
+Level Conclusion = Level("Write your conclusion here....", {});
+Level chapters[4] = { lev1, lev2, lev3, Conclusion }; // Initializers levels into an array
+
 
 void loadNextLevel() {
-    if (currLevel < 2) {
+    if (currLevel < 3) {
         currLevel++;
         currQuestion = -1;
 

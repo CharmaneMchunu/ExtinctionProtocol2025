@@ -57,9 +57,9 @@ namespace ExtinctionProtocol {
 	public: System::Windows::Forms::PictureBox^ pbxLevel;
 	private: System::Windows::Forms::Timer^ tmrStory;
 	private: System::Windows::Forms::Panel^ pnlLevelsback;
-		   	   System::String^ fullStoryline; // Holds the complete story text
+		   System::String^ fullStoryline; // Holds the complete story text
 		   int currentCharIndex; // Tracks the current position of typing
-		   
+
 
 	public:
 
@@ -75,10 +75,10 @@ namespace ExtinctionProtocol {
 
 
 #pragma region Windows Form Designer generated code
-		/// <summary>
-		/// Required method for Designer support - do not modify
-		/// the contents of this method with the code editor.
-		/// </summary>
+			/// <summary>
+			/// Required method for Designer support - do not modify
+			/// the contents of this method with the code editor.
+			/// </summary>
 		void InitializeComponent(void)
 		{
 			this->components = (gcnew System::ComponentModel::Container());
@@ -92,9 +92,9 @@ namespace ExtinctionProtocol {
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxLevel))->BeginInit();
 			this->pnlLevelsback->SuspendLayout();
 			this->SuspendLayout();
-			// 
+			//
 			// lblLevel
-			// 
+			//
 			this->lblLevel->BackColor = System::Drawing::Color::Transparent;
 			this->lblLevel->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->lblLevel->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 28, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
@@ -106,9 +106,9 @@ namespace ExtinctionProtocol {
 			this->lblLevel->TabIndex = 0;
 			this->lblLevel->Text = L"Lvl 1";
 			this->lblLevel->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
-			// 
+			//
 			// button1
-			// 
+			//
 			this->button1->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
 			this->button1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 17, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
@@ -120,9 +120,9 @@ namespace ExtinctionProtocol {
 			this->button1->UseVisualStyleBackColor = true;
 			this->button1->Visible = false;
 			this->button1->Click += gcnew System::EventHandler(this, &LevelForm::button1_Click);
-			// 
+			//
 			// lblStoryline
-			// 
+			//
 			this->lblStoryline->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Left)
 				| System::Windows::Forms::AnchorStyles::Right));
 			this->lblStoryline->BackColor = System::Drawing::Color::Transparent;
@@ -139,9 +139,9 @@ namespace ExtinctionProtocol {
 			this->lblStoryline->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
 			this->lblStoryline->Visible = false;
 			this->lblStoryline->Click += gcnew System::EventHandler(this, &LevelForm::lblStoryline_Click);
-			// 
+			//
 			// pbxLevel
-			// 
+			//
 			this->pbxLevel->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->pbxLevel->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxLevel.Image")));
 			this->pbxLevel->Location = System::Drawing::Point(0, 0);
@@ -152,15 +152,15 @@ namespace ExtinctionProtocol {
 			this->pbxLevel->TabStop = false;
 			this->pbxLevel->Click += gcnew System::EventHandler(this, &LevelForm::button1_Click);
 			this->pbxLevel->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &LevelForm::pbxLevel_Paint);
-			// 
+			//
 			// tmrStory
-			// 
+			//
 			this->tmrStory->Enabled = true;
 			this->tmrStory->Interval = 1000;
 			this->tmrStory->Tick += gcnew System::EventHandler(this, &LevelForm::tmrStory_Tick);
-			// 
+			//
 			// pnlLevelsback
-			// 
+			//
 			this->pnlLevelsback->Anchor = System::Windows::Forms::AnchorStyles::Top;
 			this->pnlLevelsback->BackColor = System::Drawing::Color::Transparent;
 			this->pnlLevelsback->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pnlLevelsback.BackgroundImage")));
@@ -170,9 +170,9 @@ namespace ExtinctionProtocol {
 			this->pnlLevelsback->Name = L"pnlLevelsback";
 			this->pnlLevelsback->Size = System::Drawing::Size(149, 61);
 			this->pnlLevelsback->TabIndex = 6;
-			// 
+			//
 			// LevelForm
-			// 
+			//
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::White;
@@ -204,15 +204,15 @@ namespace ExtinctionProtocol {
 			secondForm->BackgroundImage = Image::FromFile(gcnew String(currQues.getImagePath().c_str()));
 			secondForm->pbxQuestion->Image = Image::FromFile(gcnew String(currQues.getImagePath().c_str()));
 			secondForm->lblQuestion->Text = gcnew String(currQues.getText().c_str());
-			
+
 			int index = 3;
-			for (Option queOpts: currQues.getOptions()) {
+			for (Option queOpts : currQues.getOptions()) {
 				secondForm->gbxOptions->Controls[index]->Visible = true;
 				secondForm->gbxOptions->Controls[index]->Text = gcnew String(queOpts.getText().c_str());
 				secondForm->gbxOptions->Controls[index]->Visible = true;
 				index--;
 			}
-			
+
 			// Check if the current level is Chapter 3
 			if (currLevel == 2) {
 				secondForm->pnlOxygen->Width = oxyLevel.getOxygenLevel();
@@ -220,12 +220,12 @@ namespace ExtinctionProtocol {
 				secondForm->tmrDecreTime->Enabled = false;
 
 				// Pass the QuestionForm to the AccessCode form
-				AccessCode^ loginForm = gcnew AccessCode(secondForm,"timereck");
-				
+				AccessCode^ loginForm = gcnew AccessCode(secondForm, "timereck");
+
 				// Hide the current form and show the AccessCode form
 				this->Hide();
 				loginForm->Show();
-				
+
 				return; // prevent continuing to the question form
 			}
 			else {
@@ -242,50 +242,55 @@ namespace ExtinctionProtocol {
 		}
 	}
 
-private: System::Void LevelForm_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
+	private: System::Void LevelForm_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
 
-}
-private: System::Void pbxLevel_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
-
-}
-private: System::Void tmrStory_Tick(System::Object^ sender, System::EventArgs^ e) {
-	
-	lblStoryline->Visible = true;
-	if (currentCharIndex < fullStoryline->Length) {
-		// Append the next character to the label
-		lblStoryline->Text += fullStoryline[currentCharIndex];
-
-
-
-		// Move to the next character
-		currentCharIndex++;
 	}
-	else {
-		// Stop the timer when the full text is displayed
-		tmrStory->Stop();
-		// If the current level is 2, play the different sound
-		
-	}
-}
+	private: System::Void pbxLevel_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
 
-private: System::Void LevelForm_Load(System::Object^ sender, System::EventArgs^ e) {
-	if (currLevel == 0) {
-		System::Media::SoundPlayer^ backgroundSound = gcnew System::Media::SoundPlayer("IntroSound.wav");
-		backgroundSound->PlayLooping();
 	}
-	if (currLevel == 1) {
-		System::Media::SoundPlayer^ level2Sound = gcnew System::Media::SoundPlayer("Level 2.wav");
-		level2Sound->PlayLooping();
+	private: System::Void tmrStory_Tick(System::Object^ sender, System::EventArgs^ e) {
+
+		lblStoryline->Visible = true;
+		if (currentCharIndex < fullStoryline->Length) {
+			// Append the next character to the label
+			lblStoryline->Text += fullStoryline[currentCharIndex];
+
+
+
+			// Move to the next character
+			currentCharIndex++;
+		}
+		else {
+			// Stop the timer when the full text is displayed
+			tmrStory->Stop();
+			// If the current level is 2, play the different sound
+
+		}
 	}
-	if (currLevel == 2) {
-		System::Media::SoundPlayer^ level3Sound = gcnew System::Media::SoundPlayer("Level 3.wav");
-		level3Sound->PlayLooping();
+
+	private: System::Void LevelForm_Load(System::Object^ sender, System::EventArgs^ e) {
+		if (currLevel == 0) {
+			System::Media::SoundPlayer^ backgroundSound = gcnew System::Media::SoundPlayer("IntroSound.wav");
+			backgroundSound->PlayLooping();
+		}
+		if (currLevel == 1) {
+			System::Media::SoundPlayer^ level2Sound = gcnew System::Media::SoundPlayer("Level 2.wav");
+			level2Sound->PlayLooping();
+		}
+		if (currLevel == 2) {
+			System::Media::SoundPlayer^ level3Sound = gcnew System::Media::SoundPlayer("Level 3.wav");
+			level3Sound->PlayLooping();
+		}
+
+		if (currLevel == 3) {
+			System::Media::SoundPlayer^ conclusionSound = gcnew System::Media::SoundPlayer("conclusion.wav");
+			conclusionSound->PlayLooping();
+		}
+		currentCharIndex = 0;
+		lblStoryline->Text = ""; // Clear previous text
+		tmrStory->Start(); // Start typing effect
 	}
-	currentCharIndex = 0;
-	lblStoryline->Text = ""; // Clear previous text
-	tmrStory->Start(); // Start typing effect
-}
-private: System::Void lblStoryline_Click(System::Object^ sender, System::EventArgs^ e) {
-}
-};
+	private: System::Void lblStoryline_Click(System::Object^ sender, System::EventArgs^ e) {
+	}
+	};
 }

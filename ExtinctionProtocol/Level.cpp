@@ -22,9 +22,11 @@ namespace ExtinctionProtocol {
 	}
 
 	Question Level::getQuestionAt(int index) {
-		questions.shrink_to_fit();
-		if (index > -1 && index < questions.size()) {
+		if (index >= 0 && index < questions.size()) {
 			return questions[index];
+		}
+		else {
+			return Question(); // assuming you have a default constructor
 		}
 	}
 
@@ -36,6 +38,7 @@ namespace ExtinctionProtocol {
 		else {
 			currQuestion = 0;
 			loadNextLevel();
+			return Question(); // return something even after loadNextLevel
 		}
 	}
 	int Level::getNumOfQuestions()

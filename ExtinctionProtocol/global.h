@@ -8,7 +8,7 @@ using namespace std;
 using namespace ExtinctionProtocol;
 
 // Use extern to declare the global variable
-extern Level chapters[3]; // Global variable declared to store levels in sequential order
+extern Level chapters[4]; // Global variable declared to store levels in sequential order
 extern Oxygen oxyLevel; // Global variable declared to manage oxygen levels
 extern int currLevel; // Global variable declared to manage level iteration
 extern int currQuestion; // Global variable declared to manage question iteration
