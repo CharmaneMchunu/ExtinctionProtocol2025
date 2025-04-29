@@ -546,9 +546,9 @@ namespace ExtinctionProtocol {
             this->pnlDecryption->SuspendLayout();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxLevel3Unlock))->BeginInit();
             this->SuspendLayout();
-            //
+            // 
             // pictureBox1
-            //
+            // 
             this->pictureBox1->Dock = System::Windows::Forms::DockStyle::Fill;
             this->pictureBox1->Location = System::Drawing::Point(0, 0);
             this->pictureBox1->Name = L"pictureBox1";
@@ -556,9 +556,9 @@ namespace ExtinctionProtocol {
             this->pictureBox1->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
             this->pictureBox1->TabIndex = 0;
             this->pictureBox1->TabStop = false;
-            //
+            // 
             // pbxQuestion
-            //
+            // 
             this->pbxQuestion->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxQuestion.BackgroundImage")));
             this->pbxQuestion->BackgroundImageLayout = System::Windows::Forms::ImageLayout::None;
             this->pbxQuestion->Dock = System::Windows::Forms::DockStyle::Fill;
@@ -570,18 +570,18 @@ namespace ExtinctionProtocol {
             this->pbxQuestion->TabIndex = 1;
             this->pbxQuestion->TabStop = false;
             this->pbxQuestion->Click += gcnew System::EventHandler(this, &QuestionForm::pbxQuestion_Click);
-            //
+            // 
             // pnlOxygen
-            //
+            // 
             this->pnlOxygen->BackColor = System::Drawing::Color::Aqua;
             this->pnlOxygen->Dock = System::Windows::Forms::DockStyle::Left;
             this->pnlOxygen->Location = System::Drawing::Point(0, 0);
             this->pnlOxygen->Name = L"pnlOxygen";
             this->pnlOxygen->Size = System::Drawing::Size(81, 15);
             this->pnlOxygen->TabIndex = 2;
-            //
+            // 
             // pnlOxyback
-            //
+            // 
             this->pnlOxyback->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
             this->pnlOxyback->BackColor = System::Drawing::Color::LightGray;
             this->pnlOxyback->Controls->Add(this->pnlOxygen);
@@ -589,18 +589,18 @@ namespace ExtinctionProtocol {
             this->pnlOxyback->Name = L"pnlOxyback";
             this->pnlOxyback->Size = System::Drawing::Size(208, 15);
             this->pnlOxyback->TabIndex = 3;
-            //
+            // 
             // panel2
-            //
+            // 
             this->panel2->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
             this->panel2->BackColor = System::Drawing::Color::LightGray;
             this->panel2->Location = System::Drawing::Point(661, 49);
             this->panel2->Name = L"panel2";
             this->panel2->Size = System::Drawing::Size(208, 15);
             this->panel2->TabIndex = 3;
-            //
+            // 
             // lblQuestion
-            //
+            // 
             this->lblQuestion->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
                 | System::Windows::Forms::AnchorStyles::Right));
             this->lblQuestion->BackColor = System::Drawing::Color::Transparent;
@@ -615,9 +615,9 @@ namespace ExtinctionProtocol {
             this->lblQuestion->Text = L"Question";
             this->lblQuestion->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
             this->lblQuestion->Visible = false;
-            //
+            // 
             // pbxQuestions
-            //
+            // 
             this->pbxQuestions->Dock = System::Windows::Forms::DockStyle::Fill;
             this->pbxQuestions->Location = System::Drawing::Point(0, 0);
             this->pbxQuestions->Name = L"pbxQuestions";
@@ -625,9 +625,9 @@ namespace ExtinctionProtocol {
             this->pbxQuestions->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
             this->pbxQuestions->TabIndex = 5;
             this->pbxQuestions->TabStop = false;
-            //
+            // 
             // gbxOptions
-            //
+            // 
             this->gbxOptions->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Left)
                 | System::Windows::Forms::AnchorStyles::Right));
             this->gbxOptions->BackColor = System::Drawing::Color::Transparent;
@@ -643,9 +643,9 @@ namespace ExtinctionProtocol {
             this->gbxOptions->TabIndex = 6;
             this->gbxOptions->TabStop = false;
             this->gbxOptions->Visible = false;
-            //
+            // 
             // rdbOpt4
-            //
+            // 
             this->rdbOpt4->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Left));
             this->rdbOpt4->AutoSize = true;
             this->rdbOpt4->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
@@ -662,9 +662,9 @@ namespace ExtinctionProtocol {
             this->rdbOpt4->UseVisualStyleBackColor = true;
             this->rdbOpt4->Visible = false;
             this->rdbOpt4->Click += gcnew System::EventHandler(this, &QuestionForm::rdbOpt1_CheckedChanged);
-            //
+            // 
             // rdbOpt3
-            //
+            // 
             this->rdbOpt3->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Right));
             this->rdbOpt3->AutoSize = true;
             this->rdbOpt3->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
@@ -680,9 +680,9 @@ namespace ExtinctionProtocol {
             this->rdbOpt3->UseVisualStyleBackColor = true;
             this->rdbOpt3->Visible = false;
             this->rdbOpt3->CheckedChanged += gcnew System::EventHandler(this, &QuestionForm::rdbOpt1_CheckedChanged);
-            //
+            // 
             // rdbOpt2
-            //
+            // 
             this->rdbOpt2->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
             this->rdbOpt2->AutoSize = true;
             this->rdbOpt2->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
@@ -698,9 +698,9 @@ namespace ExtinctionProtocol {
             this->rdbOpt2->UseVisualStyleBackColor = true;
             this->rdbOpt2->Visible = false;
             this->rdbOpt2->CheckedChanged += gcnew System::EventHandler(this, &QuestionForm::rdbOpt1_CheckedChanged);
-            //
+            // 
             // rdbOpt1
-            //
+            // 
             this->rdbOpt1->AutoSize = true;
             this->rdbOpt1->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
             this->rdbOpt1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 19, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
@@ -715,21 +715,21 @@ namespace ExtinctionProtocol {
             this->rdbOpt1->UseVisualStyleBackColor = true;
             this->rdbOpt1->Visible = false;
             this->rdbOpt1->CheckedChanged += gcnew System::EventHandler(this, &QuestionForm::rdbOpt1_CheckedChanged);
-            //
+            // 
             // tmrQuestion
-            //
+            // 
             this->tmrQuestion->Enabled = true;
             this->tmrQuestion->Interval = 1200;
             this->tmrQuestion->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrQuestion_Tick);
-            //
+            // 
             // tmrOptions
-            //
+            // 
             this->tmrOptions->Enabled = true;
             this->tmrOptions->Interval = 1750;
             this->tmrOptions->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrOptions_Tick);
-            //
+            // 
             // pbxTimer
-            //
+            // 
             this->pbxTimer->Anchor = System::Windows::Forms::AnchorStyles::Top;
             this->pbxTimer->BackColor = System::Drawing::Color::Transparent;
             this->pbxTimer->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxTimer.Image")));
@@ -739,9 +739,9 @@ namespace ExtinctionProtocol {
             this->pbxTimer->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
             this->pbxTimer->TabIndex = 7;
             this->pbxTimer->TabStop = false;
-            //
+            // 
             // lbltime
-            //
+            // 
             this->lbltime->Anchor = System::Windows::Forms::AnchorStyles::Top;
             this->lbltime->AutoSize = true;
             this->lbltime->BackColor = System::Drawing::Color::Transparent;
@@ -754,15 +754,15 @@ namespace ExtinctionProtocol {
             this->lbltime->Size = System::Drawing::Size(20, 29);
             this->lbltime->TabIndex = 9;
             this->lbltime->Text = L" ";
-            //
+            // 
             // tmrDecreTime
-            //
+            // 
             this->tmrDecreTime->Enabled = true;
             this->tmrDecreTime->Interval = 1000;
             this->tmrDecreTime->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrDecreTime_Tick);
-            //
+            // 
             // lblProgress
-            //
+            // 
             this->lblProgress->AutoSize = true;
             this->lblProgress->BackColor = System::Drawing::Color::Transparent;
             this->lblProgress->Font = (gcnew System::Drawing::Font(L"Segoe UI", 20, System::Drawing::FontStyle::Bold));
@@ -772,9 +772,9 @@ namespace ExtinctionProtocol {
             this->lblProgress->Size = System::Drawing::Size(182, 37);
             this->lblProgress->TabIndex = 0;
             this->lblProgress->Text = L"Progress: 0%";
-            //
+            // 
             // pnlRestart
-            //
+            // 
             this->pnlRestart->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
                 | System::Windows::Forms::AnchorStyles::Left)
                 | System::Windows::Forms::AnchorStyles::Right));
@@ -793,9 +793,9 @@ namespace ExtinctionProtocol {
             this->pnlRestart->TabIndex = 10;
             this->pnlRestart->Visible = false;
             this->pnlRestart->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &QuestionForm::pnlRestart_Paint);
-            //
+            // 
             // lblLevel2Feedback
-            //
+            // 
             this->lblLevel2Feedback->AutoSize = true;
             this->lblLevel2Feedback->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 18, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
@@ -807,9 +807,9 @@ namespace ExtinctionProtocol {
             this->lblLevel2Feedback->Text = resources->GetString(L"lblLevel2Feedback.Text");
             this->lblLevel2Feedback->TextAlign = System::Drawing::ContentAlignment::TopCenter;
             this->lblLevel2Feedback->Visible = false;
-            //
+            // 
             // btnRestart
-            //
+            // 
             this->btnRestart->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
             this->btnRestart->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnRestart.BackgroundImage")));
             this->btnRestart->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
@@ -819,9 +819,9 @@ namespace ExtinctionProtocol {
             this->btnRestart->Size = System::Drawing::Size(196, 98);
             this->btnRestart->TabIndex = 2;
             this->btnRestart->Click += gcnew System::EventHandler(this, &QuestionForm::btnRestart_Click);
-            //
+            // 
             // lblRestart
-            //
+            // 
             this->lblRestart->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
                 | System::Windows::Forms::AnchorStyles::Left)
                 | System::Windows::Forms::AnchorStyles::Right));
@@ -835,9 +835,9 @@ namespace ExtinctionProtocol {
             this->lblRestart->Text = L"Restart";
             this->lblRestart->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
             this->lblRestart->Click += gcnew System::EventHandler(this, &QuestionForm::btnRestart_Click);
-            //
+            // 
             // lblLastScore
-            //
+            // 
             this->lblLastScore->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Left | System::Windows::Forms::AnchorStyles::Right));
             this->lblLastScore->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 30, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
@@ -848,9 +848,9 @@ namespace ExtinctionProtocol {
             this->lblLastScore->Size = System::Drawing::Size(231, 63);
             this->lblLastScore->TabIndex = 1;
             this->lblLastScore->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
-            //
+            // 
             // lblGameState
-            //
+            // 
             this->lblGameState->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
                 | System::Windows::Forms::AnchorStyles::Right));
             this->lblGameState->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 34, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
@@ -863,9 +863,9 @@ namespace ExtinctionProtocol {
             this->lblGameState->Text = L"GAME OVER";
             this->lblGameState->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
             this->lblGameState->Click += gcnew System::EventHandler(this, &QuestionForm::lblGameState_Click);
-            //
+            // 
             // pnlScore
-            //
+            // 
             this->pnlScore->BackColor = System::Drawing::Color::Transparent;
             this->pnlScore->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
             this->pnlScore->Controls->Add(this->lblScoreText);
@@ -876,9 +876,9 @@ namespace ExtinctionProtocol {
             this->pnlScore->TabIndex = 12;
             this->pnlScore->Visible = false;
             this->pnlScore->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &QuestionForm::pnlScore_Paint);
-            //
+            // 
             // lblScoreText
-            //
+            // 
             this->lblScoreText->Font = (gcnew System::Drawing::Font(L"Segoe UI", 20, System::Drawing::FontStyle::Bold));
             this->lblScoreText->ForeColor = System::Drawing::Color::White;
             this->lblScoreText->Location = System::Drawing::Point(40, 20);
@@ -887,9 +887,9 @@ namespace ExtinctionProtocol {
             this->lblScoreText->TabIndex = 0;
             this->lblScoreText->Text = L"Final Score : ";
             this->lblScoreText->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
-            //
+            // 
             // lblFinalScore
-            //
+            // 
             this->lblFinalScore->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
                 | System::Windows::Forms::AnchorStyles::Right));
             this->lblFinalScore->Font = (gcnew System::Drawing::Font(L"Segoe UI", 36, System::Drawing::FontStyle::Bold));
@@ -898,9 +898,9 @@ namespace ExtinctionProtocol {
             this->lblFinalScore->Size = System::Drawing::Size(441, 65);
             this->lblFinalScore->TabIndex = 1;
             this->lblFinalScore->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
-            //
+            // 
             // panel1
-            //
+            // 
             this->panel1->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom));
             this->panel1->BackColor = System::Drawing::Color::Transparent;
             this->panel1->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"panel1.BackgroundImage")));
@@ -916,9 +916,9 @@ namespace ExtinctionProtocol {
             this->panel1->Size = System::Drawing::Size(562, 476);
             this->panel1->TabIndex = 13;
             this->panel1->Visible = false;
-            //
+            // 
             // button1
-            //
+            // 
             this->button1->Anchor = System::Windows::Forms::AnchorStyles::Top;
             this->button1->BackgroundImageLayout = System::Windows::Forms::ImageLayout::None;
             this->button1->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
@@ -932,9 +932,9 @@ namespace ExtinctionProtocol {
             this->button1->Text = L"Skip";
             this->button1->UseVisualStyleBackColor = true;
             this->button1->Click += gcnew System::EventHandler(this, &QuestionForm::button1_Click);
-            //
+            // 
             // lblDescription
-            //
+            // 
             this->lblDescription->AutoSize = true;
             this->lblDescription->BackColor = System::Drawing::Color::Transparent;
             this->lblDescription->Font = (gcnew System::Drawing::Font(L"Cooper Black", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
@@ -946,9 +946,9 @@ namespace ExtinctionProtocol {
             this->lblDescription->TabIndex = 2;
             this->lblDescription->Text = L".....";
             this->lblDescription->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
-            //
+            // 
             // pictureBox3
-            //
+            // 
             this->pictureBox3->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox3.Image")));
             this->pictureBox3->Location = System::Drawing::Point(0, 2);
             this->pictureBox3->Name = L"pictureBox3";
@@ -956,9 +956,9 @@ namespace ExtinctionProtocol {
             this->pictureBox3->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
             this->pictureBox3->TabIndex = 1;
             this->pictureBox3->TabStop = false;
-            //
+            // 
             // pbxUser
-            //
+            // 
             this->pbxUser->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
                 | System::Windows::Forms::AnchorStyles::Right));
             this->pbxUser->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxUser.Image")));
@@ -968,9 +968,9 @@ namespace ExtinctionProtocol {
             this->pbxUser->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
             this->pbxUser->TabIndex = 0;
             this->pbxUser->TabStop = false;
-            //
+            // 
             // pnlDecryption
-            //
+            // 
             this->pnlDecryption->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom));
             this->pnlDecryption->BackColor = System::Drawing::Color::Transparent;
             this->pnlDecryption->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pnlDecryption.BackgroundImage")));
@@ -986,9 +986,9 @@ namespace ExtinctionProtocol {
             this->pnlDecryption->TabIndex = 11;
             this->pnlDecryption->Visible = false;
             this->pnlDecryption->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &QuestionForm::pnlDecryption_Paint);
-            //
+            // 
             // label2
-            //
+            // 
             this->label2->AutoSize = true;
             this->label2->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
@@ -998,9 +998,9 @@ namespace ExtinctionProtocol {
             this->label2->TabIndex = 2;
             this->label2->Text = resources->GetString(L"label2.Text");
             this->label2->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
-            //
+            // 
             // label1
-            //
+            // 
             this->label1->AutoSize = true;
             this->label1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 9.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
@@ -1010,9 +1010,9 @@ namespace ExtinctionProtocol {
             this->label1->TabIndex = 1;
             this->label1->Text = resources->GetString(L"label1.Text");
             this->label1->TextAlign = System::Drawing::ContentAlignment::TopCenter;
-            //
+            // 
             // btnProceed
-            //
+            // 
             this->btnProceed->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Right));
             this->btnProceed->BackColor = System::Drawing::Color::Black;
             this->btnProceed->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnProceed.BackgroundImage")));
@@ -1027,34 +1027,34 @@ namespace ExtinctionProtocol {
             this->btnProceed->Text = L"Proceed";
             this->btnProceed->UseVisualStyleBackColor = false;
             this->btnProceed->Click += gcnew System::EventHandler(this, &QuestionForm::btnProceed_Click);
-            //
+            // 
             // tmrDescription
-            //
+            // 
             this->tmrDescription->Interval = 18000;
             this->tmrDescription->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrDescription_Tick);
-            //
+            // 
             // tmrLabel
-            //
+            // 
             this->tmrLabel->Interval = 75;
             this->tmrLabel->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrLabel_Tick);
-            //
+            // 
             // tmrDecrypt
-            //
+            // 
             this->tmrDecrypt->Interval = 20000;
             this->tmrDecrypt->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrDecrypt_Tick);
-            //
+            // 
             // tmrGif
-            //
+            // 
             this->tmrGif->Interval = 3500;
             this->tmrGif->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrGif_Tick);
-            //
+            // 
             // tmrUnlock
-            //
+            // 
             this->tmrUnlock->Interval = 8000;
             this->tmrUnlock->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrUnlock_Tick);
-            //
+            // 
             // pbxLevel3Unlock
-            //
+            // 
             this->pbxLevel3Unlock->Dock = System::Windows::Forms::DockStyle::Fill;
             this->pbxLevel3Unlock->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxLevel3Unlock.Image")));
             this->pbxLevel3Unlock->Location = System::Drawing::Point(0, 0);
@@ -1064,9 +1064,9 @@ namespace ExtinctionProtocol {
             this->pbxLevel3Unlock->TabIndex = 14;
             this->pbxLevel3Unlock->TabStop = false;
             this->pbxLevel3Unlock->Visible = false;
-            //
+            // 
             // QuestionForm
-            //
+            // 
             this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
             this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
             this->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"$this.BackgroundImage")));
