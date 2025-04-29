@@ -20,49 +20,19 @@ namespace ExtinctionProtocol {
 		{
 			InitializeComponent();
 			
-			String^ username = GetLastUsername();
-			// Set initial text
-			label1->Text =
-				"EXTINCTION PROTOCOL\n\n"
-				"WELCOME, CAPTAIN " + username + "\n\n"
-				"Lead your crew to safety as Earth faces extinction,make tough decisions, "
-				"gather resources, and answer questions under pressure to survive.\n\n"
-				"GAMEPLAY HIGHLIGHTS\n\n"
-				"- MAKE LIFE-OR-DEATH DECISIONS: Gather fuel and supplies while navigating "
-				"through oxygen leaks,and alien signals.\n"
-				"- ANSWER QUIZ QUESTIONS UNDER PRESSURE: Correct answers increase fuel and "
-				"oxygen levels, while wrong answers decrease them.\n"
-				"- DECRYPT ENCRYPTED MESSAGES: Unlock the password to the new planet.\n\n"
-				"CHALLENGES & FEATURES\n\n"
-				"- LIMITED RESOURCES: Manage fuel and oxygen to stay alive.\n"
-				"- UNEXPECTED TWISTS: Encounter surprises that will test your skills and strategy.\n\n"
-				"GAME STRUCTURE\n\n"
-				"This game consists of three levels,each with 8 challenging questions. You'll face:\n"
-				"- Timed True or False questions and multiple-choice questions with complex consequences.\n"
-				"Your progress depends on strategic decision-making, fuel and oxygen levels "
-				"Fuel and oxygen will decrease with incorrect answers and increase with correct ones.If you run out of fuel or oxygen, "
-				"you will fail the mission, and you'll have to restart.\n\n"
-				"WILL YOU RISE TO THE CHALLENGE?";
-
-			// Create a graphics object to measure the text
-			Graphics^ g = this->CreateGraphics();
-			SizeF textSize = g->MeasureString(label1->Text, label1->Font, panel1->Width - 20);
-
-			// Set label size based on calculated text size
-			label1->Size = System::Drawing::Size((int)textSize.Width, (int)textSize.Height);
-
-
-			// *Start label position BELOW the panel*
-			label1->Location = System::Drawing::Point(10, panel1->Height);
+			// Enable double buffering on the panel via reflection
+			panel1->GetType()->GetProperty("DoubleBuffered", System::Reflection::BindingFlags::Instance | System::Reflection::BindingFlags::NonPublic)
+				->SetValue(panel1, true, nullptr);
 
 			// Enable Double Buffering to prevent flickering
 			this->SetStyle(ControlStyles::UserPaint, true);
 			this->SetStyle(ControlStyles::AllPaintingInWmPaint, true);
 			this->SetStyle(ControlStyles::DoubleBuffer, true);
 			this->SetStyle(ControlStyles::OptimizedDoubleBuffer, true);
+			this->UpdateStyles(); // Apply the style changes
 			// Initialize scrolling animation
 			scrollTimer = gcnew System::Windows::Forms::Timer();
-			scrollTimer->Interval = 30; // Smooth movement
+			scrollTimer->Interval = 10; // Smooth movement
 			scrollTimer->Tick += gcnew EventHandler(this, &GameInfoForm::ScrollText);
 		}
 
@@ -175,6 +145,45 @@ namespace ExtinctionProtocol {
 		// Play background music
 		System::Media::SoundPlayer^ backgroundSound = gcnew System::Media::SoundPlayer("IntroSound.wav");
 		backgroundSound->PlayLooping();
+
+		String^ username = GetLastUsername();
+		// Set initial text
+		label1->Text =
+			"EXTINCTION PROTOCOL\n\n"
+			"WELCOME, CAPTAIN " + username + "\n\n"
+			"Lead your crew to safety as Earth faces extinction,make tough decisions, "
+			"gather resources, and answer questions under pressure to survive.\n\n"
+			"GAMEPLAY HIGHLIGHTS\n\n"
+			"- MAKE LIFE-OR-DEATH DECISIONS: Gather fuel and supplies while navigating "
+			"through oxygen leaks,and alien signals.\n"
+			"- ANSWER QUIZ QUESTIONS UNDER PRESSURE: Correct answers increase fuel and "
+			"oxygen levels, while wrong answers decrease them.\n"
+			"- DECRYPT ENCRYPTED MESSAGES: Unlock the password to the new planet.\n\n"
+			"CHALLENGES & FEATURES\n\n"
+			"- LIMITED RESOURCES: Manage fuel and oxygen to stay alive.\n"
+			"- UNEXPECTED TWISTS: Encounter surprises that will test your skills and strategy.\n\n"
+			"GAME STRUCTURE\n\n"
+			"This game consists of three levels,each with 8 or more challenging questions. You'll face:\n"
+			"-Timed True or False questions and multiple-choice questions with complex consequences.\n"
+			"Click outside the grey panel or press Enter key after choosing your answer.\n"
+			"If you run out of fuel, oxygen or timer , \n"
+			"you will fail the mission, and you'll have to RESTART.\n"
+			"Your progress depends on strategic decision-making.\n"
+			"WILL YOU RISE TO THE CHALLENGE?"
+			"GOODLUCK";
+		    
+		
+
+		// Create a graphics object to measure the text
+		Graphics^ g = this->CreateGraphics();
+		SizeF textSize = g->MeasureString(label1->Text, label1->Font, panel1->Width - 20);
+
+		// Set label size based on calculated text size
+		label1->Size = System::Drawing::Size((int)textSize.Width, (int)textSize.Height);
+
+
+		// *Start label position BELOW the panel*
+		label1->Location = System::Drawing::Point(10, panel1->Height);
 
 		// Start scrolling animation
 		scrollTimer->Start();

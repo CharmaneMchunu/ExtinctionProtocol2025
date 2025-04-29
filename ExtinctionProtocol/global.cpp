@@ -174,23 +174,21 @@ Level lev1 = Level("MISSION 1: OPERATION ESCAPE\n"
     "Gameplay:\n"
     "- Answer questions correctly to gain fuel.\n"
     "- Incorrect answers will deplete fuel.\n"
-    "- Run out of fuel, and you'll have to restart the Mission.\n"
-    "- Each question is timed,so think quickly!\n"
-    "Time is running out, and every decision counts!", { que1, que2, que3, que4, que5, que6, que7, que8 });
+    "- If you did not gain any fuel till the end, you'll have to restart the Mission.\n"
+    "Time is running out, and every decision counts!\n", { que1, que2, que3, que4, que5, que6, que7, que8 });
+
 Level lev2 = Level("MISSION 2: SECURITY BREACH NEW PLANET\n"
     "The EX-7 Arkship is navigating through the vast expanse of space in search of a new habitable planet. However, the journey is fraught with peril. Crew members must confront catastrophic events, make critical decisions, and confront the harsh reality that survival is not guaranteed.\n\n"
     "To proceed, you must decipher the encryption code to gain access to the new planet. The planetary security systems are armed, and time is of the essence.\n\n"
-    "Gameplay:\n"
-    "- Answer questions correctly to increase fuel and oxygen.\n"
-    "- Incorrect answers will decrease fuel and oxygen.\n"
-    "- Run out of fuel or oxygen, and you'll have to restart the Mission.\n"
-    "- Each question is timed, so think quickly!\n"
+    " Incorrect answers will decrease fuel and oxygen.\n"
     "Remember Time is running out, and every decision counts!",
     { que9, que10, que11, que12, que13, que14, que16, que15, que17, que18 });
+
 Level lev3 = Level(" You have landed on planet Zuplidon with your crew. The decrypted signal is more than a passcode, it’s a key, and it has just unlocked something far older than your journey.\n\n"
     "From the heart of the platform, an orb of swirling energy lifts into the air.Supremis, the Sentinel of Zuplidon, now awakened from centuries of stasis.\n\n"
     "A trial has begun, one last challenge to determine humanity’s fate on this new world.\n"
     "THERE IS NO TURNING BACK...\n\n", { que19, que20, que21, que22, que23, que24, que25,que26, que27 });
+
 Level chapters[3] = { lev1, lev2, lev3 }; // Initializers levels into an array
 
 void loadNextLevel() {
