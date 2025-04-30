@@ -45,7 +45,7 @@
     <ClCompile Include="GameInfoForm.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="LeaderBoardForm.cpp">
+    <ClCompile Include="HighestScore.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -83,7 +83,7 @@
     <ClInclude Include="GameInfoForm.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="LeaderBoardForm.h">
+    <ClInclude Include="HighestScore.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

@@ -3,6 +3,7 @@
 #include "global.h"
 #include "FuelBar.h"
 #include <string>
+#include "HighestScore.h"
 
 namespace ExtinctionProtocol {
 
@@ -399,7 +400,7 @@ namespace ExtinctionProtocol {
     public: System::Windows::Forms::Label^ lblQuestion;
     private:
     public: System::Windows::Forms::PictureBox^ pbxQuestions;
-    public: System::Windows::Forms::GroupBox^ gbxOptions;
+    public: System::Windows::Forms::Panel^ gbxOptions;
 
     public: System::Windows::Forms::RadioButton^ rdbOpt4;
     private:
@@ -459,9 +460,13 @@ namespace ExtinctionProtocol {
     private: System::Windows::Forms::Label^ label2;
     private: System::Windows::Forms::Timer^ tmrGif;
     private: System::Windows::Forms::Label^ lblLevel2Feedback;
+     private: System::Windows::Forms::Timer^ tmrViewScores;
+private: System::Windows::Forms::Panel^ panel3;
+private: System::Windows::Forms::Panel^ panel4;
     private: System::Windows::Forms::Button^ button1;
     private: System::Windows::Forms::Timer^ tmrUnlock;
     private: System::Windows::Forms::PictureBox^ pbxLevel3Unlock;
+           private: System::Windows::Forms::Panel^ panel5;
 
     public:
     private:
@@ -496,7 +501,7 @@ namespace ExtinctionProtocol {
             this->panel2 = (gcnew System::Windows::Forms::Panel());
             this->lblQuestion = (gcnew System::Windows::Forms::Label());
             this->pbxQuestions = (gcnew System::Windows::Forms::PictureBox());
-            this->gbxOptions = (gcnew System::Windows::Forms::GroupBox());
+            this->gbxOptions = (gcnew System::Windows::Forms::Panel());
             this->rdbOpt4 = (gcnew System::Windows::Forms::RadioButton());
             this->rdbOpt3 = (gcnew System::Windows::Forms::RadioButton());
             this->rdbOpt2 = (gcnew System::Windows::Forms::RadioButton());
@@ -517,10 +522,11 @@ namespace ExtinctionProtocol {
             this->lblScoreText = (gcnew System::Windows::Forms::Label());
             this->lblFinalScore = (gcnew System::Windows::Forms::Label());
             this->panel1 = (gcnew System::Windows::Forms::Panel());
-            this->button1 = (gcnew System::Windows::Forms::Button());
+            this->panel5 = (gcnew System::Windows::Forms::Panel());
             this->lblDescription = (gcnew System::Windows::Forms::Label());
             this->pictureBox3 = (gcnew System::Windows::Forms::PictureBox());
             this->pbxUser = (gcnew System::Windows::Forms::PictureBox());
+            this->button1 = (gcnew System::Windows::Forms::Button());
             this->pnlDecryption = (gcnew System::Windows::Forms::Panel());
             this->label2 = (gcnew System::Windows::Forms::Label());
             this->label1 = (gcnew System::Windows::Forms::Label());
@@ -529,6 +535,9 @@ namespace ExtinctionProtocol {
             this->tmrLabel = (gcnew System::Windows::Forms::Timer(this->components));
             this->tmrDecrypt = (gcnew System::Windows::Forms::Timer(this->components));
             this->tmrGif = (gcnew System::Windows::Forms::Timer(this->components));
+            this->tmrViewScores = (gcnew System::Windows::Forms::Timer(this->components));
+            this->panel3 = (gcnew System::Windows::Forms::Panel());
+            this->panel4 = (gcnew System::Windows::Forms::Panel());
             this->tmrUnlock = (gcnew System::Windows::Forms::Timer(this->components));
             this->pbxLevel3Unlock = (gcnew System::Windows::Forms::PictureBox());
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
@@ -541,6 +550,7 @@ namespace ExtinctionProtocol {
             this->btnRestart->SuspendLayout();
             this->pnlScore->SuspendLayout();
             this->panel1->SuspendLayout();
+            this->panel5->SuspendLayout();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox3))->BeginInit();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxUser))->BeginInit();
             this->pnlDecryption->SuspendLayout();
@@ -641,7 +651,6 @@ namespace ExtinctionProtocol {
             this->gbxOptions->Name = L"gbxOptions";
             this->gbxOptions->Size = System::Drawing::Size(387, 151);
             this->gbxOptions->TabIndex = 6;
-            this->gbxOptions->TabStop = false;
             this->gbxOptions->Visible = false;
             // 
             // rdbOpt4
@@ -792,6 +801,7 @@ namespace ExtinctionProtocol {
             this->pnlRestart->Size = System::Drawing::Size(562, 476);
             this->pnlRestart->TabIndex = 10;
             this->pnlRestart->Visible = false;
+            this->pnlRestart->VisibleChanged += gcnew System::EventHandler(this, &QuestionForm::pnlRestart_VisibleChanged);
             this->pnlRestart->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &QuestionForm::pnlRestart_Paint);
             // 
             // lblLevel2Feedback
@@ -842,7 +852,6 @@ namespace ExtinctionProtocol {
             this->lblLastScore->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 30, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
             this->lblLastScore->ForeColor = System::Drawing::Color::Red;
-            this->lblLastScore->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"lblLastScore.Image")));
             this->lblLastScore->Location = System::Drawing::Point(171, 215);
             this->lblLastScore->Name = L"lblLastScore";
             this->lblLastScore->Size = System::Drawing::Size(231, 63);
@@ -901,37 +910,32 @@ namespace ExtinctionProtocol {
             // 
             // panel1
             // 
-            this->panel1->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom));
             this->panel1->BackColor = System::Drawing::Color::Transparent;
             this->panel1->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"panel1.BackgroundImage")));
             this->panel1->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
-            this->panel1->Controls->Add(this->button1);
-            this->panel1->Controls->Add(this->lblDescription);
+            this->panel1->Controls->Add(this->panel5);
             this->panel1->Controls->Add(this->pictureBox3);
             this->panel1->Controls->Add(this->pbxUser);
+            this->panel1->Controls->Add(this->button1);
             this->panel1->Cursor = System::Windows::Forms::Cursors::Hand;
-            this->panel1->Location = System::Drawing::Point(170, 14);
+            this->panel1->Location = System::Drawing::Point(0, 0);
             this->panel1->Margin = System::Windows::Forms::Padding(10);
             this->panel1->Name = L"panel1";
-            this->panel1->Size = System::Drawing::Size(562, 476);
+            this->panel1->Size = System::Drawing::Size(887, 597);
             this->panel1->TabIndex = 13;
             this->panel1->Visible = false;
             // 
-            // button1
+            // panel5
             // 
-            this->button1->Anchor = System::Windows::Forms::AnchorStyles::Top;
-            this->button1->BackgroundImageLayout = System::Windows::Forms::ImageLayout::None;
-            this->button1->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->button1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->button1->ForeColor = System::Drawing::Color::White;
-            this->button1->Location = System::Drawing::Point(410, 14);
-            this->button1->Name = L"button1";
-            this->button1->Size = System::Drawing::Size(107, 30);
-            this->button1->TabIndex = 3;
-            this->button1->Text = L"Skip";
-            this->button1->UseVisualStyleBackColor = true;
-            this->button1->Click += gcnew System::EventHandler(this, &QuestionForm::button1_Click);
+            this->panel5->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
+            this->panel5->AutoSize = true;
+            this->panel5->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"panel5.BackgroundImage")));
+            this->panel5->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+            this->panel5->Controls->Add(this->lblDescription);
+            this->panel5->Location = System::Drawing::Point(155, 64);
+            this->panel5->Name = L"panel5";
+            this->panel5->Size = System::Drawing::Size(347, 253);
+            this->panel5->TabIndex = 3;
             // 
             // lblDescription
             // 
@@ -956,6 +960,7 @@ namespace ExtinctionProtocol {
             this->pictureBox3->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
             this->pictureBox3->TabIndex = 1;
             this->pictureBox3->TabStop = false;
+            this->pictureBox3->Visible = false;
             // 
             // pbxUser
             // 
@@ -968,6 +973,22 @@ namespace ExtinctionProtocol {
             this->pbxUser->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
             this->pbxUser->TabIndex = 0;
             this->pbxUser->TabStop = false;
+            // 
+            // button1
+            // 
+            this->button1->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
+            this->button1->BackgroundImageLayout = System::Windows::Forms::ImageLayout::None;
+            this->button1->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->button1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->button1->ForeColor = System::Drawing::Color::White;
+            this->button1->Location = System::Drawing::Point(610, 97);
+            this->button1->Name = L"button1";
+            this->button1->Size = System::Drawing::Size(107, 30);
+            this->button1->TabIndex = 3;
+            this->button1->Text = L"Skip";
+            this->button1->UseVisualStyleBackColor = true;
+            this->button1->Click += gcnew System::EventHandler(this, &QuestionForm::button1_Click);
             // 
             // pnlDecryption
             // 
@@ -1048,6 +1069,33 @@ namespace ExtinctionProtocol {
             this->tmrGif->Interval = 3500;
             this->tmrGif->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrGif_Tick);
             // 
+            // tmrViewScores
+            // 
+            this->tmrViewScores->Interval = 2000;
+            this->tmrViewScores->Tick += gcnew System::EventHandler(this, &QuestionForm::tmrViewScores_Tick);
+            // 
+            // panel3
+            // 
+            this->panel3->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
+            this->panel3->BackColor = System::Drawing::Color::Transparent;
+            this->panel3->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"panel3.BackgroundImage")));
+            this->panel3->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+            this->panel3->Location = System::Drawing::Point(632, 7);
+            this->panel3->Name = L"panel3";
+            this->panel3->Size = System::Drawing::Size(19, 31);
+            this->panel3->TabIndex = 14;
+            // 
+            // panel4
+            // 
+            this->panel4->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
+            this->panel4->BackColor = System::Drawing::Color::Transparent;
+            this->panel4->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"panel4.BackgroundImage")));
+            this->panel4->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+            this->panel4->Location = System::Drawing::Point(631, 46);
+            this->panel4->Name = L"panel4";
+            this->panel4->Size = System::Drawing::Size(21, 21);
+            this->panel4->TabIndex = 15;
+            // 
             // tmrUnlock
             // 
             this->tmrUnlock->Interval = 8000;
@@ -1056,7 +1104,6 @@ namespace ExtinctionProtocol {
             // pbxLevel3Unlock
             // 
             this->pbxLevel3Unlock->Dock = System::Windows::Forms::DockStyle::Fill;
-            this->pbxLevel3Unlock->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxLevel3Unlock.Image")));
             this->pbxLevel3Unlock->Location = System::Drawing::Point(0, 0);
             this->pbxLevel3Unlock->Name = L"pbxLevel3Unlock";
             this->pbxLevel3Unlock->Size = System::Drawing::Size(887, 597);
@@ -1072,6 +1119,9 @@ namespace ExtinctionProtocol {
             this->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"$this.BackgroundImage")));
             this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
             this->ClientSize = System::Drawing::Size(887, 597);
+            this->Controls->Add(this->panel1);
+            this->Controls->Add(this->panel4);
+            this->Controls->Add(this->panel3);
             this->Controls->Add(this->pnlDecryption);
             this->Controls->Add(this->pnlRestart);
             this->Controls->Add(this->lblProgress);
@@ -1086,7 +1136,6 @@ namespace ExtinctionProtocol {
             this->Controls->Add(this->pnlScore);
             this->Controls->Add(this->pictureBox1);
             this->Controls->Add(this->pbxLevel3Unlock);
-            this->Controls->Add(this->panel1);
             this->DoubleBuffered = true;
             this->KeyPreview = true;
             this->Name = L"QuestionForm";
@@ -1110,6 +1159,8 @@ namespace ExtinctionProtocol {
             this->pnlScore->ResumeLayout(false);
             this->panel1->ResumeLayout(false);
             this->panel1->PerformLayout();
+            this->panel5->ResumeLayout(false);
+            this->panel5->PerformLayout();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox3))->EndInit();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxUser))->EndInit();
             this->pnlDecryption->ResumeLayout(false);
@@ -1176,6 +1227,25 @@ namespace ExtinctionProtocol {
                         }
 
                         PlayerScore++;
+
+                        switch (currLevel)
+                        {
+                        case 0: {
+                            LevelOneScore++;
+                            break;
+                        }
+                        case 1: {
+                            LevelTwoScore++;
+                            break;
+                        }
+                        case 2: {
+                            LevelThreeScore++;
+                            break;
+                        }
+                        default:
+                            break;
+                        }
+
                         lblLastScore->Text = "Final Score: " + PlayerScore.ToString() + "/" + TotalScore.ToString();
                     }
                     else {
@@ -1487,5 +1557,25 @@ namespace ExtinctionProtocol {
             }
         }
     }
-    };
+
+       private: void ShowHighestScores() {
+           // Create the HighestScore form instance
+           HighestScore^ scoreForm = gcnew HighestScore();
+
+           // Show the form
+           scoreForm->Show();
+       }
+
+        private: System::Void pnlRestart_VisibleChanged(System::Object^ sender, System::EventArgs^ e) {
+            if (pnlRestart->Visible == true)
+                tmrViewScores->Enabled = true;
+        }
+
+        private: System::Void tmrViewScores_Tick(System::Object^ sender, System::EventArgs^ e) {
+            ShowHighestScores();
+
+            tmrViewScores->Enabled = false;
+        }
+
+};
 }

@@ -9,6 +9,9 @@ int currLevel = -1; // variable to index current level
 int currQuestion = -1; // variable to index current question of a level
 int PlayerScore = 0;
 int TotalScore = 8;
+int LevelOneScore = 0;
+int LevelTwoScore = 0;
+int LevelThreeScore = 0;
 
 Oxygen oxyLevel = Oxygen();
 
@@ -196,6 +199,12 @@ Level chapters[4] = { lev1, lev2, lev3, Conclusion }; // Initializers levels int
 
 void loadNextLevel() {
     if (currLevel < 3) {
+        if (currLevel < 0) {
+            LevelOneScore = 0;
+            LevelTwoScore = 0;
+            LevelThreeScore = 0;
+        }
+
         currLevel++;
         currQuestion = -1;
 

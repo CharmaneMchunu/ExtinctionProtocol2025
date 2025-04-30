@@ -60,7 +60,7 @@ namespace ExtinctionProtocol {
 		   System::String^ fullStoryline; // Holds the complete story text
 		   int currentCharIndex; // Tracks the current position of typing
 
-
+	private: System::Windows::Forms::Panel^ panel1;
 	public:
 
 	public:
@@ -88,13 +88,15 @@ namespace ExtinctionProtocol {
 			this->lblStoryline = (gcnew System::Windows::Forms::Label());
 			this->pbxLevel = (gcnew System::Windows::Forms::PictureBox());
 			this->tmrStory = (gcnew System::Windows::Forms::Timer(this->components));
+			this->panel1 = (gcnew System::Windows::Forms::Panel());
 			this->pnlLevelsback = (gcnew System::Windows::Forms::Panel());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxLevel))->BeginInit();
+			this->panel1->SuspendLayout();
 			this->pnlLevelsback->SuspendLayout();
 			this->SuspendLayout();
-			//
+			// 
 			// lblLevel
-			//
+			// 
 			this->lblLevel->BackColor = System::Drawing::Color::Transparent;
 			this->lblLevel->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->lblLevel->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 28, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
@@ -106,9 +108,9 @@ namespace ExtinctionProtocol {
 			this->lblLevel->TabIndex = 0;
 			this->lblLevel->Text = L"Lvl 1";
 			this->lblLevel->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
-			//
+			// 
 			// button1
-			//
+			// 
 			this->button1->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
 			this->button1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 17, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
@@ -120,28 +122,27 @@ namespace ExtinctionProtocol {
 			this->button1->UseVisualStyleBackColor = true;
 			this->button1->Visible = false;
 			this->button1->Click += gcnew System::EventHandler(this, &LevelForm::button1_Click);
-			//
+			// 
 			// lblStoryline
-			//
+			// 
 			this->lblStoryline->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Left)
 				| System::Windows::Forms::AnchorStyles::Right));
 			this->lblStoryline->BackColor = System::Drawing::Color::Transparent;
-			this->lblStoryline->BorderStyle = System::Windows::Forms::BorderStyle::Fixed3D;
-			this->lblStoryline->Font = (gcnew System::Drawing::Font(L"Segoe UI", 18, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			this->lblStoryline->Font = (gcnew System::Drawing::Font(L"Segoe UI", 15, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->lblStoryline->ForeColor = System::Drawing::Color::White;
-			this->lblStoryline->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"lblStoryline.Image")));
-			this->lblStoryline->Location = System::Drawing::Point(24, 25);
+			this->lblStoryline->Location = System::Drawing::Point(10, 12);
 			this->lblStoryline->Name = L"lblStoryline";
-			this->lblStoryline->Size = System::Drawing::Size(842, 544);
+			this->lblStoryline->Padding = System::Windows::Forms::Padding(50, 0, 50, 0);
+			this->lblStoryline->Size = System::Drawing::Size(879, 543);
 			this->lblStoryline->TabIndex = 4;
 			this->lblStoryline->Text = L"(Story line)";
 			this->lblStoryline->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
 			this->lblStoryline->Visible = false;
-			this->lblStoryline->Click += gcnew System::EventHandler(this, &LevelForm::lblStoryline_Click);
-			//
+			this->lblStoryline->Click += gcnew System::EventHandler(this, &LevelForm::button1_Click);
+			// 
 			// pbxLevel
-			//
+			// 
 			this->pbxLevel->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->pbxLevel->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxLevel.Image")));
 			this->pbxLevel->Location = System::Drawing::Point(0, 0);
@@ -152,35 +153,47 @@ namespace ExtinctionProtocol {
 			this->pbxLevel->TabStop = false;
 			this->pbxLevel->Click += gcnew System::EventHandler(this, &LevelForm::button1_Click);
 			this->pbxLevel->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &LevelForm::pbxLevel_Paint);
-			//
+			// 
 			// tmrStory
-			//
+			// 
 			this->tmrStory->Enabled = true;
 			this->tmrStory->Interval = 1000;
 			this->tmrStory->Tick += gcnew System::EventHandler(this, &LevelForm::tmrStory_Tick);
-			//
+			// 
+			// panel1
+			// 
+			this->panel1->Anchor = System::Windows::Forms::AnchorStyles::Top;
+			this->panel1->BackColor = System::Drawing::Color::Transparent;
+			this->panel1->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"panel1.BackgroundImage")));
+			this->panel1->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+			this->panel1->Controls->Add(this->lblStoryline);
+			this->panel1->Location = System::Drawing::Point(-6, 170);
+			this->panel1->Name = L"panel1";
+			this->panel1->Size = System::Drawing::Size(900, 557);
+			this->panel1->TabIndex = 7;
+			// 
 			// pnlLevelsback
-			//
+			// 
 			this->pnlLevelsback->Anchor = System::Windows::Forms::AnchorStyles::Top;
 			this->pnlLevelsback->BackColor = System::Drawing::Color::Transparent;
 			this->pnlLevelsback->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pnlLevelsback.BackgroundImage")));
 			this->pnlLevelsback->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->pnlLevelsback->Controls->Add(this->lblLevel);
-			this->pnlLevelsback->Location = System::Drawing::Point(358, 54);
+			this->pnlLevelsback->Location = System::Drawing::Point(369, 65);
 			this->pnlLevelsback->Name = L"pnlLevelsback";
 			this->pnlLevelsback->Size = System::Drawing::Size(149, 61);
 			this->pnlLevelsback->TabIndex = 6;
-			//
+			// 
 			// LevelForm
-			//
+			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::White;
 			this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->ClientSize = System::Drawing::Size(887, 597);
 			this->Controls->Add(this->pnlLevelsback);
+			this->Controls->Add(this->panel1);
 			this->Controls->Add(this->button1);
-			this->Controls->Add(this->lblStoryline);
 			this->Controls->Add(this->pbxLevel);
 			this->DoubleBuffered = true;
 			this->ForeColor = System::Drawing::SystemColors::ControlText;
@@ -191,6 +204,7 @@ namespace ExtinctionProtocol {
 			this->Load += gcnew System::EventHandler(this, &LevelForm::LevelForm_Load);
 			this->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &LevelForm::LevelForm_Paint);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxLevel))->EndInit();
+			this->panel1->ResumeLayout(false);
 			this->pnlLevelsback->ResumeLayout(false);
 			this->ResumeLayout(false);
 
