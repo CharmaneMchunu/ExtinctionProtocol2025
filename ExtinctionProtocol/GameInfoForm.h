@@ -97,7 +97,7 @@ namespace ExtinctionProtocol {
 			// 
 			// label1
 			// 
-			this->label1->Font = (gcnew System::Drawing::Font(L"Elephant", 20.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			this->label1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 20.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->label1->ForeColor = System::Drawing::Color::White;
 			this->label1->Location = System::Drawing::Point(10, 200);
@@ -143,7 +143,7 @@ namespace ExtinctionProtocol {
 
 	private: System::Void GameInfoForm_Load(System::Object^ sender, System::EventArgs^ e) {
 		// Play background music
-		System::Media::SoundPlayer^ backgroundSound = gcnew System::Media::SoundPlayer("IntroSound.wav");
+		System::Media::SoundPlayer^ backgroundSound = gcnew System::Media::SoundPlayer("Sound/IntroSound.wav");
 		backgroundSound->PlayLooping();
 
 		String^ username = GetLastUsername();
@@ -163,14 +163,14 @@ namespace ExtinctionProtocol {
 			"- LIMITED RESOURCES: Manage fuel and oxygen to stay alive.\n"
 			"- UNEXPECTED TWISTS: Encounter surprises that will test your skills and strategy.\n\n"
 			"GAME STRUCTURE\n\n"
-			"This game consists of three levels,each with 8 or more challenging questions. You'll face:\n"
-			"-Timed True or False questions and multiple-choice questions with complex consequences.\n"
+			"This game consists of three levels,each with 8 or more challenging questions. You'll face:\n\n"
+			"-Timed True or False questions and multiple-choice questions with complex consequences.\n\n"
 			"Click outside the grey panel or press Enter key after choosing your answer.\n"
-			"If you run out of fuel, oxygen or timer , \n"
-			"you will fail the mission, and you'll have to RESTART.\n"
-			"Your progress depends on strategic decision-making.\n"
-			"WILL YOU RISE TO THE CHALLENGE?"
-			"GOODLUCK";
+			"If you run out of fuel, oxygen or timer , \n\n"
+			"you will fail the mission, and you'll have to RESTART.\n\n"
+			"Your progress depends on strategic decision-making.\n\n"
+			"WILL YOU RISE TO THE CHALLENGE?\n\n"
+			"GOODLUCK\n\n";
 		    
 		
 

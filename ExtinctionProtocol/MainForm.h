@@ -15,12 +15,24 @@ namespace ExtinctionProtocol {
 	using namespace System::Drawing;
 	using namespace System::IO; // File handling in .NET
 
+
 	public ref class MainForm : public System::Windows::Forms::Form
 	{
 	public:
 		MainForm(void)
 		{
 			InitializeComponent();
+			// Enable double buffering on the panel via reflection
+			panel1->GetType()->GetProperty("DoubleBuffered", System::Reflection::BindingFlags::Instance | System::Reflection::BindingFlags::NonPublic)
+				->SetValue(panel1, true, nullptr);
+
+			// Enable Double Buffering to prevent flickering
+			this->SetStyle(ControlStyles::UserPaint, true);
+			this->SetStyle(ControlStyles::AllPaintingInWmPaint, true);
+			this->SetStyle(ControlStyles::DoubleBuffer, true);
+			this->SetStyle(ControlStyles::OptimizedDoubleBuffer, true);
+			this->UpdateStyles(); // Apply the style changes
+			
 		}
 
 	protected:
@@ -29,6 +41,7 @@ namespace ExtinctionProtocol {
 			if (components)
 			{
 				delete components;
+
 			}
 		}
 
@@ -262,7 +275,7 @@ namespace ExtinctionProtocol {
 
 		// Check if a picture was selected
 		if (selectedPbx == nullptr) {
-			MessageBox::Show("Please select your narrator/assistant");
+			MessageBox::Show("Please select your assistant");
 			return;
 		}
 
@@ -287,7 +300,7 @@ namespace ExtinctionProtocol {
 		}
 	}
 	private: System::Void button1_Click_1(System::Object^ sender, System::EventArgs^ e) {
-		System::Media::SoundPlayer^ buttonSound = gcnew System::Media::SoundPlayer("buttonClickSound.wav");
+		System::Media::SoundPlayer^ buttonSound = gcnew System::Media::SoundPlayer("Sound/buttonClickSound.wav");
 		buttonSound->Play();
 		// 1) grab the username from your textbox
 		String^ username = textBox1->Text->Trim();
@@ -305,11 +318,11 @@ namespace ExtinctionProtocol {
 		this->panel1->Visible = true;
 		panel1->BringToFront();
 
-		System::Media::SoundPlayer^ userSound = gcnew System::Media::SoundPlayer("usernameSound.wav");
+		System::Media::SoundPlayer^ userSound = gcnew System::Media::SoundPlayer("Sound/usernameSound.wav");
 		userSound->PlayLooping();
 	}
 	private: System::Void MainForm_Load(System::Object^ sender, System::EventArgs^ e) {
-		System::Media::SoundPlayer^ background = gcnew System::Media::SoundPlayer("mainBackground.wav");
+		System::Media::SoundPlayer^ background = gcnew System::Media::SoundPlayer("Sound/mainBackground.wav");
 		background->PlayLooping();
 	}
 	};

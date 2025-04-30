@@ -104,7 +104,10 @@ xcopy /E /I /Y "$(ProjectDir)Images" "$(TargetDir)Images"
     </Link>
     <PostBuildEvent>
       <Command>if not exist "$(TargetDir)Images" mkdir "$(TargetDir)Images"
-xcopy /E /I /Y "$(ProjectDir)Images" "$(TargetDir)Images"</Command>
+xcopy /E /I /Y "$(ProjectDir)Images" "$(TargetDir)Images"
+
+if not exist "$(TargetDir)Sound" mkdir "$(TargetDir)Sound"
+xcopy /E /I /Y "$(ProjectDir)Sound" "$(TargetDir)Sound"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -131,7 +134,10 @@ xcopy /E /I /Y "$(ProjectDir)Images" "$(TargetDir)Images"
     </Link>
     <PostBuildEvent>
       <Command>if not exist "$(TargetDir)Images" mkdir "$(TargetDir)Images"
-xcopy /E /I /Y "$(ProjectDir)Images" "$(TargetDir)Images"</Command>
+xcopy /E /I /Y "$(ProjectDir)Images" "$(TargetDir)Images"
+
+if not exist "$(TargetDir)Sound" mkdir "$(TargetDir)Sound"
+xcopy /E /I /Y "$(ProjectDir)Sound" "$(TargetDir)Sound"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>

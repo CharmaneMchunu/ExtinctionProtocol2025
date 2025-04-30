@@ -420,15 +420,15 @@ namespace ExtinctionProtocol {
     private:int totalQuestions = chapters[currLevel].getNumOfQuestions();
     public: int queTime;
 
-          System::Media::SoundPlayer^ gameOverSound = gcnew System::Media::SoundPlayer("GameOver.wav");
+          System::Media::SoundPlayer^ gameOverSound = gcnew System::Media::SoundPlayer("Sound/GameOver.wav");
     public: System::Windows::Forms::Panel^ pnlRestart;
     public: System::Windows::Forms::Label^ lblGameState;
     public: System::Windows::Forms::Panel^ btnRestart;
           String^ fullText;
           int charIndex = 0;
           bool wasPreviousAnswerCorrect = true;
-          System::Media::SoundPlayer^ explosionSound = gcnew System::Media::SoundPlayer("explosionSound.wav");
-          System::Media::SoundPlayer^ decryptionSound = gcnew System::Media::SoundPlayer("decryptionSound.wav");
+          System::Media::SoundPlayer^ explosionSound = gcnew System::Media::SoundPlayer("Sound/explosionSound.wav");
+          System::Media::SoundPlayer^ decryptionSound = gcnew System::Media::SoundPlayer("Sound/decryptionSound.wav");
 
 
     public:
@@ -1167,7 +1167,7 @@ namespace ExtinctionProtocol {
                 if (rb->Checked) {
                     if (chapters[currLevel].getQuestionAt(currQuestion).getOptionAt(selIndex).isCorrectAns()) {
                         wasPreviousAnswerCorrect = true; // Mark as correct
-                        System::Media::SoundPlayer^ wrongSound = gcnew System::Media::SoundPlayer("correctAnswer.wav");
+                        System::Media::SoundPlayer^ wrongSound = gcnew System::Media::SoundPlayer("Sound/correctAnswer.wav");
                         wrongSound->Play();
                         // Level 1: Increase fuel for correct answers
                         if (currLevel == 0) {
@@ -1189,7 +1189,7 @@ namespace ExtinctionProtocol {
                             break;
                         }
 
-                        System::Media::SoundPlayer^ correctSound = gcnew System::Media::SoundPlayer("wrongAnswer.wav");
+                        System::Media::SoundPlayer^ correctSound = gcnew System::Media::SoundPlayer("Sound/wrongAnswer.wav");
                         correctSound->Play();
                         // Level 1 & 2: Decrease fuel for wrong answers
                         if (currLevel == 0 || currLevel == 1) {

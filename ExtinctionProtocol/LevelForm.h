@@ -270,20 +270,20 @@ namespace ExtinctionProtocol {
 
 	private: System::Void LevelForm_Load(System::Object^ sender, System::EventArgs^ e) {
 		if (currLevel == 0) {
-			System::Media::SoundPlayer^ backgroundSound = gcnew System::Media::SoundPlayer("IntroSound.wav");
+			System::Media::SoundPlayer^ backgroundSound = gcnew System::Media::SoundPlayer("Sound/IntroSound.wav");
 			backgroundSound->PlayLooping();
 		}
 		if (currLevel == 1) {
-			System::Media::SoundPlayer^ level2Sound = gcnew System::Media::SoundPlayer("Level 2.wav");
+			System::Media::SoundPlayer^ level2Sound = gcnew System::Media::SoundPlayer("Sound/Level 2.wav");
 			level2Sound->PlayLooping();
 		}
 		if (currLevel == 2) {
-			System::Media::SoundPlayer^ level3Sound = gcnew System::Media::SoundPlayer("Level 3.wav");
+			System::Media::SoundPlayer^ level3Sound = gcnew System::Media::SoundPlayer("Sound/Level 3.wav");
 			level3Sound->PlayLooping();
 		}
 
 		if (currLevel == 3) {
-			System::Media::SoundPlayer^ conclusionSound = gcnew System::Media::SoundPlayer("conclusion.wav");
+			System::Media::SoundPlayer^ conclusionSound = gcnew System::Media::SoundPlayer("Sound/conclusion.wav");
 			conclusionSound->PlayLooping();
 		}
 		currentCharIndex = 0;
