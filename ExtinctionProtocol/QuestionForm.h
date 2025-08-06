@@ -5,6 +5,7 @@
 #include <string>
 #include "HighestScore.h"
 
+
 namespace ExtinctionProtocol {
 
     using namespace System;
@@ -561,8 +562,9 @@ private: System::Windows::Forms::Panel^ panel4;
             // 
             this->pictureBox1->Dock = System::Windows::Forms::DockStyle::Fill;
             this->pictureBox1->Location = System::Drawing::Point(0, 0);
+            this->pictureBox1->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->pictureBox1->Name = L"pictureBox1";
-            this->pictureBox1->Size = System::Drawing::Size(887, 597);
+            this->pictureBox1->Size = System::Drawing::Size(1330, 918);
             this->pictureBox1->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
             this->pictureBox1->TabIndex = 0;
             this->pictureBox1->TabStop = false;
@@ -574,8 +576,9 @@ private: System::Windows::Forms::Panel^ panel4;
             this->pbxQuestion->Dock = System::Windows::Forms::DockStyle::Fill;
             this->pbxQuestion->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxQuestion.Image")));
             this->pbxQuestion->Location = System::Drawing::Point(0, 0);
+            this->pbxQuestion->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->pbxQuestion->Name = L"pbxQuestion";
-            this->pbxQuestion->Size = System::Drawing::Size(887, 597);
+            this->pbxQuestion->Size = System::Drawing::Size(1330, 918);
             this->pbxQuestion->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
             this->pbxQuestion->TabIndex = 1;
             this->pbxQuestion->TabStop = false;
@@ -586,8 +589,9 @@ private: System::Windows::Forms::Panel^ panel4;
             this->pnlOxygen->BackColor = System::Drawing::Color::Aqua;
             this->pnlOxygen->Dock = System::Windows::Forms::DockStyle::Left;
             this->pnlOxygen->Location = System::Drawing::Point(0, 0);
+            this->pnlOxygen->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->pnlOxygen->Name = L"pnlOxygen";
-            this->pnlOxygen->Size = System::Drawing::Size(81, 15);
+            this->pnlOxygen->Size = System::Drawing::Size(122, 23);
             this->pnlOxygen->TabIndex = 2;
             // 
             // pnlOxyback
@@ -595,18 +599,20 @@ private: System::Windows::Forms::Panel^ panel4;
             this->pnlOxyback->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
             this->pnlOxyback->BackColor = System::Drawing::Color::LightGray;
             this->pnlOxyback->Controls->Add(this->pnlOxygen);
-            this->pnlOxyback->Location = System::Drawing::Point(661, 16);
+            this->pnlOxyback->Location = System::Drawing::Point(992, 25);
+            this->pnlOxyback->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->pnlOxyback->Name = L"pnlOxyback";
-            this->pnlOxyback->Size = System::Drawing::Size(208, 15);
+            this->pnlOxyback->Size = System::Drawing::Size(312, 23);
             this->pnlOxyback->TabIndex = 3;
             // 
             // panel2
             // 
             this->panel2->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
             this->panel2->BackColor = System::Drawing::Color::LightGray;
-            this->panel2->Location = System::Drawing::Point(661, 49);
+            this->panel2->Location = System::Drawing::Point(992, 75);
+            this->panel2->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->panel2->Name = L"panel2";
-            this->panel2->Size = System::Drawing::Size(208, 15);
+            this->panel2->Size = System::Drawing::Size(312, 23);
             this->panel2->TabIndex = 3;
             // 
             // lblQuestion
@@ -618,9 +624,10 @@ private: System::Windows::Forms::Panel^ panel4;
                 static_cast<System::Byte>(0)));
             this->lblQuestion->ForeColor = System::Drawing::Color::White;
             this->lblQuestion->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"lblQuestion.Image")));
-            this->lblQuestion->Location = System::Drawing::Point(163, 238);
+            this->lblQuestion->Location = System::Drawing::Point(244, 366);
+            this->lblQuestion->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
             this->lblQuestion->Name = L"lblQuestion";
-            this->lblQuestion->Size = System::Drawing::Size(579, 83);
+            this->lblQuestion->Size = System::Drawing::Size(868, 128);
             this->lblQuestion->TabIndex = 4;
             this->lblQuestion->Text = L"Question";
             this->lblQuestion->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
@@ -630,8 +637,9 @@ private: System::Windows::Forms::Panel^ panel4;
             // 
             this->pbxQuestions->Dock = System::Windows::Forms::DockStyle::Fill;
             this->pbxQuestions->Location = System::Drawing::Point(0, 0);
+            this->pbxQuestions->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->pbxQuestions->Name = L"pbxQuestions";
-            this->pbxQuestions->Size = System::Drawing::Size(887, 597);
+            this->pbxQuestions->Size = System::Drawing::Size(1330, 918);
             this->pbxQuestions->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
             this->pbxQuestions->TabIndex = 5;
             this->pbxQuestions->TabStop = false;
@@ -647,9 +655,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->gbxOptions->Controls->Add(this->rdbOpt3);
             this->gbxOptions->Controls->Add(this->rdbOpt2);
             this->gbxOptions->Controls->Add(this->rdbOpt1);
-            this->gbxOptions->Location = System::Drawing::Point(259, 371);
+            this->gbxOptions->Location = System::Drawing::Point(388, 571);
+            this->gbxOptions->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->gbxOptions->Name = L"gbxOptions";
-            this->gbxOptions->Size = System::Drawing::Size(387, 151);
+            this->gbxOptions->Size = System::Drawing::Size(580, 232);
             this->gbxOptions->TabIndex = 6;
             this->gbxOptions->Visible = false;
             // 
@@ -662,9 +671,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->rdbOpt4->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 19, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
             this->rdbOpt4->ForeColor = System::Drawing::Color::White;
-            this->rdbOpt4->Location = System::Drawing::Point(33, 95);
+            this->rdbOpt4->Location = System::Drawing::Point(50, 151);
+            this->rdbOpt4->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->rdbOpt4->Name = L"rdbOpt4";
-            this->rdbOpt4->Size = System::Drawing::Size(175, 34);
+            this->rdbOpt4->Size = System::Drawing::Size(260, 48);
             this->rdbOpt4->TabIndex = 3;
             this->rdbOpt4->TabStop = true;
             this->rdbOpt4->Text = L"radioButton4";
@@ -680,9 +690,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->rdbOpt3->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 19, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
             this->rdbOpt3->ForeColor = System::Drawing::Color::White;
-            this->rdbOpt3->Location = System::Drawing::Point(186, 95);
+            this->rdbOpt3->Location = System::Drawing::Point(282, 151);
+            this->rdbOpt3->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->rdbOpt3->Name = L"rdbOpt3";
-            this->rdbOpt3->Size = System::Drawing::Size(175, 34);
+            this->rdbOpt3->Size = System::Drawing::Size(260, 48);
             this->rdbOpt3->TabIndex = 2;
             this->rdbOpt3->TabStop = true;
             this->rdbOpt3->Text = L"radioButton3";
@@ -698,9 +709,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->rdbOpt2->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 19, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
             this->rdbOpt2->ForeColor = System::Drawing::Color::White;
-            this->rdbOpt2->Location = System::Drawing::Point(186, 29);
+            this->rdbOpt2->Location = System::Drawing::Point(282, 45);
+            this->rdbOpt2->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->rdbOpt2->Name = L"rdbOpt2";
-            this->rdbOpt2->Size = System::Drawing::Size(175, 34);
+            this->rdbOpt2->Size = System::Drawing::Size(260, 48);
             this->rdbOpt2->TabIndex = 1;
             this->rdbOpt2->TabStop = true;
             this->rdbOpt2->Text = L"radioButton2";
@@ -715,9 +727,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->rdbOpt1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 19, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
             this->rdbOpt1->ForeColor = System::Drawing::Color::White;
-            this->rdbOpt1->Location = System::Drawing::Point(33, 29);
+            this->rdbOpt1->Location = System::Drawing::Point(50, 45);
+            this->rdbOpt1->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->rdbOpt1->Name = L"rdbOpt1";
-            this->rdbOpt1->Size = System::Drawing::Size(175, 34);
+            this->rdbOpt1->Size = System::Drawing::Size(260, 48);
             this->rdbOpt1->TabIndex = 0;
             this->rdbOpt1->TabStop = true;
             this->rdbOpt1->Text = L"radioButton1";
@@ -742,9 +755,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->pbxTimer->Anchor = System::Windows::Forms::AnchorStyles::Top;
             this->pbxTimer->BackColor = System::Drawing::Color::Transparent;
             this->pbxTimer->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxTimer.Image")));
-            this->pbxTimer->Location = System::Drawing::Point(426, 16);
+            this->pbxTimer->Location = System::Drawing::Point(639, 25);
+            this->pbxTimer->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->pbxTimer->Name = L"pbxTimer";
-            this->pbxTimer->Size = System::Drawing::Size(41, 42);
+            this->pbxTimer->Size = System::Drawing::Size(62, 65);
             this->pbxTimer->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
             this->pbxTimer->TabIndex = 7;
             this->pbxTimer->TabStop = false;
@@ -758,9 +772,10 @@ private: System::Windows::Forms::Panel^ panel4;
                 static_cast<System::Byte>(0)));
             this->lbltime->ForeColor = System::Drawing::Color::White;
             this->lbltime->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"lbltime.Image")));
-            this->lbltime->Location = System::Drawing::Point(409, 77);
+            this->lbltime->Location = System::Drawing::Point(614, 118);
+            this->lbltime->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
             this->lbltime->Name = L"lbltime";
-            this->lbltime->Size = System::Drawing::Size(20, 29);
+            this->lbltime->Size = System::Drawing::Size(28, 40);
             this->lbltime->TabIndex = 9;
             this->lbltime->Text = L" ";
             // 
@@ -776,9 +791,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->lblProgress->BackColor = System::Drawing::Color::Transparent;
             this->lblProgress->Font = (gcnew System::Drawing::Font(L"Segoe UI", 20, System::Drawing::FontStyle::Bold));
             this->lblProgress->ForeColor = System::Drawing::Color::Cyan;
-            this->lblProgress->Location = System::Drawing::Point(20, 20);
+            this->lblProgress->Location = System::Drawing::Point(30, 31);
+            this->lblProgress->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
             this->lblProgress->Name = L"lblProgress";
-            this->lblProgress->Size = System::Drawing::Size(182, 37);
+            this->lblProgress->Size = System::Drawing::Size(267, 54);
             this->lblProgress->TabIndex = 0;
             this->lblProgress->Text = L"Progress: 0%";
             // 
@@ -795,10 +811,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->pnlRestart->Controls->Add(this->lblLastScore);
             this->pnlRestart->Controls->Add(this->lblGameState);
             this->pnlRestart->Cursor = System::Windows::Forms::Cursors::Hand;
-            this->pnlRestart->Location = System::Drawing::Point(170, 67);
-            this->pnlRestart->Margin = System::Windows::Forms::Padding(10);
+            this->pnlRestart->Location = System::Drawing::Point(255, 103);
+            this->pnlRestart->Margin = System::Windows::Forms::Padding(15);
             this->pnlRestart->Name = L"pnlRestart";
-            this->pnlRestart->Size = System::Drawing::Size(562, 476);
+            this->pnlRestart->Size = System::Drawing::Size(843, 732);
             this->pnlRestart->TabIndex = 10;
             this->pnlRestart->Visible = false;
             this->pnlRestart->VisibleChanged += gcnew System::EventHandler(this, &QuestionForm::pnlRestart_VisibleChanged);
@@ -810,9 +826,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->lblLevel2Feedback->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 18, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
             this->lblLevel2Feedback->ForeColor = System::Drawing::SystemColors::ControlLightLight;
-            this->lblLevel2Feedback->Location = System::Drawing::Point(218, 2);
+            this->lblLevel2Feedback->Location = System::Drawing::Point(327, 3);
+            this->lblLevel2Feedback->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
             this->lblLevel2Feedback->Name = L"lblLevel2Feedback";
-            this->lblLevel2Feedback->Size = System::Drawing::Size(598, 261);
+            this->lblLevel2Feedback->Size = System::Drawing::Size(878, 360);
             this->lblLevel2Feedback->TabIndex = 3;
             this->lblLevel2Feedback->Text = resources->GetString(L"lblLevel2Feedback.Text");
             this->lblLevel2Feedback->TextAlign = System::Drawing::ContentAlignment::TopCenter;
@@ -824,9 +841,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->btnRestart->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"btnRestart.BackgroundImage")));
             this->btnRestart->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
             this->btnRestart->Controls->Add(this->lblRestart);
-            this->btnRestart->Location = System::Drawing::Point(173, 335);
+            this->btnRestart->Location = System::Drawing::Point(260, 515);
+            this->btnRestart->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->btnRestart->Name = L"btnRestart";
-            this->btnRestart->Size = System::Drawing::Size(196, 98);
+            this->btnRestart->Size = System::Drawing::Size(294, 151);
             this->btnRestart->TabIndex = 2;
             this->btnRestart->Click += gcnew System::EventHandler(this, &QuestionForm::btnRestart_Click);
             // 
@@ -838,9 +856,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->lblRestart->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 17, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
             this->lblRestart->ForeColor = System::Drawing::Color::White;
-            this->lblRestart->Location = System::Drawing::Point(25, 23);
+            this->lblRestart->Location = System::Drawing::Point(38, 35);
+            this->lblRestart->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
             this->lblRestart->Name = L"lblRestart";
-            this->lblRestart->Size = System::Drawing::Size(168, 66);
+            this->lblRestart->Size = System::Drawing::Size(252, 102);
             this->lblRestart->TabIndex = 0;
             this->lblRestart->Text = L"Restart";
             this->lblRestart->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
@@ -852,9 +871,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->lblLastScore->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 30, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
             this->lblLastScore->ForeColor = System::Drawing::Color::Red;
-            this->lblLastScore->Location = System::Drawing::Point(171, 215);
+            this->lblLastScore->Location = System::Drawing::Point(256, 331);
+            this->lblLastScore->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
             this->lblLastScore->Name = L"lblLastScore";
-            this->lblLastScore->Size = System::Drawing::Size(231, 63);
+            this->lblLastScore->Size = System::Drawing::Size(346, 97);
             this->lblLastScore->TabIndex = 1;
             this->lblLastScore->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
             // 
@@ -865,9 +885,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->lblGameState->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 34, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
             this->lblGameState->ForeColor = System::Drawing::Color::White;
-            this->lblGameState->Location = System::Drawing::Point(16, 83);
+            this->lblGameState->Location = System::Drawing::Point(24, 128);
+            this->lblGameState->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
             this->lblGameState->Name = L"lblGameState";
-            this->lblGameState->Size = System::Drawing::Size(524, 110);
+            this->lblGameState->Size = System::Drawing::Size(786, 169);
             this->lblGameState->TabIndex = 0;
             this->lblGameState->Text = L"GAME OVER";
             this->lblGameState->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
@@ -879,9 +900,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->pnlScore->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
             this->pnlScore->Controls->Add(this->lblScoreText);
             this->pnlScore->Controls->Add(this->lblFinalScore);
-            this->pnlScore->Location = System::Drawing::Point(266, 200);
+            this->pnlScore->Location = System::Drawing::Point(399, 308);
+            this->pnlScore->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->pnlScore->Name = L"pnlScore";
-            this->pnlScore->Size = System::Drawing::Size(355, 200);
+            this->pnlScore->Size = System::Drawing::Size(532, 308);
             this->pnlScore->TabIndex = 12;
             this->pnlScore->Visible = false;
             this->pnlScore->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &QuestionForm::pnlScore_Paint);
@@ -890,9 +912,10 @@ private: System::Windows::Forms::Panel^ panel4;
             // 
             this->lblScoreText->Font = (gcnew System::Drawing::Font(L"Segoe UI", 20, System::Drawing::FontStyle::Bold));
             this->lblScoreText->ForeColor = System::Drawing::Color::White;
-            this->lblScoreText->Location = System::Drawing::Point(40, 20);
+            this->lblScoreText->Location = System::Drawing::Point(60, 31);
+            this->lblScoreText->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
             this->lblScoreText->Name = L"lblScoreText";
-            this->lblScoreText->Size = System::Drawing::Size(275, 40);
+            this->lblScoreText->Size = System::Drawing::Size(412, 62);
             this->lblScoreText->TabIndex = 0;
             this->lblScoreText->Text = L"Final Score : ";
             this->lblScoreText->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
@@ -902,9 +925,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->lblFinalScore->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
                 | System::Windows::Forms::AnchorStyles::Right));
             this->lblFinalScore->Font = (gcnew System::Drawing::Font(L"Segoe UI", 36, System::Drawing::FontStyle::Bold));
-            this->lblFinalScore->Location = System::Drawing::Point(-43, 80);
+            this->lblFinalScore->Location = System::Drawing::Point(-64, 123);
+            this->lblFinalScore->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
             this->lblFinalScore->Name = L"lblFinalScore";
-            this->lblFinalScore->Size = System::Drawing::Size(441, 65);
+            this->lblFinalScore->Size = System::Drawing::Size(662, 100);
             this->lblFinalScore->TabIndex = 1;
             this->lblFinalScore->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
             // 
@@ -918,10 +942,11 @@ private: System::Windows::Forms::Panel^ panel4;
             this->panel1->Controls->Add(this->pbxUser);
             this->panel1->Controls->Add(this->button1);
             this->panel1->Cursor = System::Windows::Forms::Cursors::Hand;
+            this->panel1->Dock = System::Windows::Forms::DockStyle::Fill;
             this->panel1->Location = System::Drawing::Point(0, 0);
-            this->panel1->Margin = System::Windows::Forms::Padding(10);
+            this->panel1->Margin = System::Windows::Forms::Padding(15);
             this->panel1->Name = L"panel1";
-            this->panel1->Size = System::Drawing::Size(887, 597);
+            this->panel1->Size = System::Drawing::Size(1330, 918);
             this->panel1->TabIndex = 13;
             this->panel1->Visible = false;
             // 
@@ -932,21 +957,23 @@ private: System::Windows::Forms::Panel^ panel4;
             this->panel5->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"panel5.BackgroundImage")));
             this->panel5->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
             this->panel5->Controls->Add(this->lblDescription);
-            this->panel5->Location = System::Drawing::Point(155, 64);
+            this->panel5->Location = System::Drawing::Point(232, 98);
+            this->panel5->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->panel5->Name = L"panel5";
-            this->panel5->Size = System::Drawing::Size(347, 253);
+            this->panel5->Size = System::Drawing::Size(520, 389);
             this->panel5->TabIndex = 3;
             // 
             // lblDescription
             // 
             this->lblDescription->AutoSize = true;
             this->lblDescription->BackColor = System::Drawing::Color::Transparent;
-            this->lblDescription->Font = (gcnew System::Drawing::Font(L"Cooper Black", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+            this->lblDescription->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
             this->lblDescription->ForeColor = System::Drawing::SystemColors::ButtonHighlight;
-            this->lblDescription->Location = System::Drawing::Point(22, 63);
+            this->lblDescription->Location = System::Drawing::Point(33, 97);
+            this->lblDescription->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
             this->lblDescription->Name = L"lblDescription";
-            this->lblDescription->Size = System::Drawing::Size(34, 19);
+            this->lblDescription->Size = System::Drawing::Size(43, 29);
             this->lblDescription->TabIndex = 2;
             this->lblDescription->Text = L".....";
             this->lblDescription->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
@@ -954,9 +981,10 @@ private: System::Windows::Forms::Panel^ panel4;
             // pictureBox3
             // 
             this->pictureBox3->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox3.Image")));
-            this->pictureBox3->Location = System::Drawing::Point(0, 2);
+            this->pictureBox3->Location = System::Drawing::Point(0, 3);
+            this->pictureBox3->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->pictureBox3->Name = L"pictureBox3";
-            this->pictureBox3->Size = System::Drawing::Size(357, 278);
+            this->pictureBox3->Size = System::Drawing::Size(536, 428);
             this->pictureBox3->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
             this->pictureBox3->TabIndex = 1;
             this->pictureBox3->TabStop = false;
@@ -967,9 +995,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->pbxUser->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
                 | System::Windows::Forms::AnchorStyles::Right));
             this->pbxUser->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxUser.Image")));
-            this->pbxUser->Location = System::Drawing::Point(244, 167);
+            this->pbxUser->Location = System::Drawing::Point(366, 257);
+            this->pbxUser->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->pbxUser->Name = L"pbxUser";
-            this->pbxUser->Size = System::Drawing::Size(333, 362);
+            this->pbxUser->Size = System::Drawing::Size(500, 557);
             this->pbxUser->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
             this->pbxUser->TabIndex = 0;
             this->pbxUser->TabStop = false;
@@ -982,9 +1011,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->button1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
             this->button1->ForeColor = System::Drawing::Color::White;
-            this->button1->Location = System::Drawing::Point(610, 97);
+            this->button1->Location = System::Drawing::Point(915, 149);
+            this->button1->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->button1->Name = L"button1";
-            this->button1->Size = System::Drawing::Size(107, 30);
+            this->button1->Size = System::Drawing::Size(160, 46);
             this->button1->TabIndex = 3;
             this->button1->Text = L"Skip";
             this->button1->UseVisualStyleBackColor = true;
@@ -992,7 +1022,6 @@ private: System::Windows::Forms::Panel^ panel4;
             // 
             // pnlDecryption
             // 
-            this->pnlDecryption->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom));
             this->pnlDecryption->BackColor = System::Drawing::Color::Transparent;
             this->pnlDecryption->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pnlDecryption.BackgroundImage")));
             this->pnlDecryption->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
@@ -1000,10 +1029,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->pnlDecryption->Controls->Add(this->label1);
             this->pnlDecryption->Controls->Add(this->btnProceed);
             this->pnlDecryption->Cursor = System::Windows::Forms::Cursors::Hand;
-            this->pnlDecryption->Location = System::Drawing::Point(12, 14);
-            this->pnlDecryption->Margin = System::Windows::Forms::Padding(10);
+            this->pnlDecryption->Location = System::Drawing::Point(18, 22);
+            this->pnlDecryption->Margin = System::Windows::Forms::Padding(15);
             this->pnlDecryption->Name = L"pnlDecryption";
-            this->pnlDecryption->Size = System::Drawing::Size(875, 583);
+            this->pnlDecryption->Size = System::Drawing::Size(1312, 897);
             this->pnlDecryption->TabIndex = 11;
             this->pnlDecryption->Visible = false;
             this->pnlDecryption->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &QuestionForm::pnlDecryption_Paint);
@@ -1013,9 +1042,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->label2->AutoSize = true;
             this->label2->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            this->label2->Location = System::Drawing::Point(594, 116);
+            this->label2->Location = System::Drawing::Point(891, 178);
+            this->label2->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
             this->label2->Name = L"label2";
-            this->label2->Size = System::Drawing::Size(181, 384);
+            this->label2->Size = System::Drawing::Size(273, 528);
             this->label2->TabIndex = 2;
             this->label2->Text = resources->GetString(L"label2.Text");
             this->label2->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
@@ -1025,9 +1055,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->label1->AutoSize = true;
             this->label1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 9.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            this->label1->Location = System::Drawing::Point(68, 116);
+            this->label1->Location = System::Drawing::Point(102, 178);
+            this->label1->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
             this->label1->Name = L"label1";
-            this->label1->Size = System::Drawing::Size(415, 448);
+            this->label1->Size = System::Drawing::Size(587, 700);
             this->label1->TabIndex = 1;
             this->label1->Text = resources->GetString(L"label1.Text");
             this->label1->TextAlign = System::Drawing::ContentAlignment::TopCenter;
@@ -1041,9 +1072,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->btnProceed->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
             this->btnProceed->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            this->btnProceed->Location = System::Drawing::Point(679, 534);
+            this->btnProceed->Location = System::Drawing::Point(1018, 822);
+            this->btnProceed->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->btnProceed->Name = L"btnProceed";
-            this->btnProceed->Size = System::Drawing::Size(117, 37);
+            this->btnProceed->Size = System::Drawing::Size(176, 57);
             this->btnProceed->TabIndex = 0;
             this->btnProceed->Text = L"Proceed";
             this->btnProceed->UseVisualStyleBackColor = false;
@@ -1080,9 +1112,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->panel3->BackColor = System::Drawing::Color::Transparent;
             this->panel3->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"panel3.BackgroundImage")));
             this->panel3->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
-            this->panel3->Location = System::Drawing::Point(632, 7);
+            this->panel3->Location = System::Drawing::Point(948, 11);
+            this->panel3->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->panel3->Name = L"panel3";
-            this->panel3->Size = System::Drawing::Size(19, 31);
+            this->panel3->Size = System::Drawing::Size(28, 48);
             this->panel3->TabIndex = 14;
             // 
             // panel4
@@ -1091,9 +1124,10 @@ private: System::Windows::Forms::Panel^ panel4;
             this->panel4->BackColor = System::Drawing::Color::Transparent;
             this->panel4->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"panel4.BackgroundImage")));
             this->panel4->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
-            this->panel4->Location = System::Drawing::Point(631, 46);
+            this->panel4->Location = System::Drawing::Point(946, 71);
+            this->panel4->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->panel4->Name = L"panel4";
-            this->panel4->Size = System::Drawing::Size(21, 21);
+            this->panel4->Size = System::Drawing::Size(32, 32);
             this->panel4->TabIndex = 15;
             // 
             // tmrUnlock
@@ -1104,9 +1138,11 @@ private: System::Windows::Forms::Panel^ panel4;
             // pbxLevel3Unlock
             // 
             this->pbxLevel3Unlock->Dock = System::Windows::Forms::DockStyle::Fill;
+            this->pbxLevel3Unlock->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxLevel3Unlock.Image")));
             this->pbxLevel3Unlock->Location = System::Drawing::Point(0, 0);
+            this->pbxLevel3Unlock->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->pbxLevel3Unlock->Name = L"pbxLevel3Unlock";
-            this->pbxLevel3Unlock->Size = System::Drawing::Size(887, 597);
+            this->pbxLevel3Unlock->Size = System::Drawing::Size(1330, 918);
             this->pbxLevel3Unlock->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
             this->pbxLevel3Unlock->TabIndex = 14;
             this->pbxLevel3Unlock->TabStop = false;
@@ -1114,11 +1150,11 @@ private: System::Windows::Forms::Panel^ panel4;
             // 
             // QuestionForm
             // 
-            this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+            this->AutoScaleDimensions = System::Drawing::SizeF(9, 20);
             this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
             this->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"$this.BackgroundImage")));
             this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
-            this->ClientSize = System::Drawing::Size(887, 597);
+            this->ClientSize = System::Drawing::Size(1330, 918);
             this->Controls->Add(this->panel1);
             this->Controls->Add(this->panel4);
             this->Controls->Add(this->panel3);
@@ -1138,6 +1174,7 @@ private: System::Windows::Forms::Panel^ panel4;
             this->Controls->Add(this->pbxLevel3Unlock);
             this->DoubleBuffered = true;
             this->KeyPreview = true;
+            this->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
             this->Name = L"QuestionForm";
             this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
             this->Text = L"Questions";
@@ -1556,7 +1593,8 @@ private: System::Windows::Forms::Panel^ panel4;
                 ctrl->Enabled = true;
             }
         }
-    }
+	}
+		   // Method to show the highest scores
 
        private: void ShowHighestScores() {
            // Create the HighestScore form instance

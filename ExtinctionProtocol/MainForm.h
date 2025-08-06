@@ -148,7 +148,7 @@ namespace ExtinctionProtocol {
 			this->label2->ForeColor = System::Drawing::SystemColors::ControlLightLight;
 			this->label2->Location = System::Drawing::Point(221, 446);
 			this->label2->Name = L"label2";
-			this->label2->Size = System::Drawing::Size(648, 48);
+			this->label2->Size = System::Drawing::Size(961, 66);
 			this->label2->TabIndex = 4;
 			this->label2->Text = L"Once you\'ve made your choice, enter what you\'d like me to call you \r\nduring our j"
 				L"ourney";
@@ -163,7 +163,7 @@ namespace ExtinctionProtocol {
 			this->label1->ForeColor = System::Drawing::SystemColors::ControlLightLight;
 			this->label1->Location = System::Drawing::Point(0, 0);
 			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(1036, 50);
+			this->label1->Size = System::Drawing::Size(1490, 74);
 			this->label1->TabIndex = 3;
 			this->label1->Text = L"Hey Captain, I\'ll be your assistant throughout this mission but before we begin c"
 				L"hoose one of the \r\navailable assistants to accompany you";
@@ -179,7 +179,7 @@ namespace ExtinctionProtocol {
 			this->textBox1->ForeColor = System::Drawing::SystemColors::InfoText;
 			this->textBox1->Location = System::Drawing::Point(407, 497);
 			this->textBox1->Name = L"textBox1";
-			this->textBox1->Size = System::Drawing::Size(253, 22);
+			this->textBox1->Size = System::Drawing::Size(253, 33);
 			this->textBox1->TabIndex = 2;
 			this->textBox1->TextAlign = System::Windows::Forms::HorizontalAlignment::Center;
 			// 

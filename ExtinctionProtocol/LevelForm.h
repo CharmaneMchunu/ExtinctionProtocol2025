@@ -103,20 +103,23 @@ namespace ExtinctionProtocol {
 				static_cast<System::Byte>(0)));
 			this->lblLevel->ForeColor = System::Drawing::Color::White;
 			this->lblLevel->Location = System::Drawing::Point(0, 0);
+			this->lblLevel->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->lblLevel->Name = L"lblLevel";
-			this->lblLevel->Size = System::Drawing::Size(149, 61);
+			this->lblLevel->Size = System::Drawing::Size(224, 94);
 			this->lblLevel->TabIndex = 0;
 			this->lblLevel->Text = L"Lvl 1";
 			this->lblLevel->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
+			this->lblLevel->Click += gcnew System::EventHandler(this, &LevelForm::lblLevel_Click);
 			// 
 			// button1
 			// 
 			this->button1->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
 			this->button1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 17, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->button1->Location = System::Drawing::Point(347, 485);
+			this->button1->Location = System::Drawing::Point(520, 746);
+			this->button1->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
 			this->button1->Name = L"button1";
-			this->button1->Size = System::Drawing::Size(188, 56);
+			this->button1->Size = System::Drawing::Size(282, 86);
 			this->button1->TabIndex = 3;
 			this->button1->Text = L"Begin";
 			this->button1->UseVisualStyleBackColor = true;
@@ -131,10 +134,11 @@ namespace ExtinctionProtocol {
 			this->lblStoryline->Font = (gcnew System::Drawing::Font(L"Segoe UI", 15, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->lblStoryline->ForeColor = System::Drawing::Color::White;
-			this->lblStoryline->Location = System::Drawing::Point(10, 12);
+			this->lblStoryline->Location = System::Drawing::Point(15, 18);
+			this->lblStoryline->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->lblStoryline->Name = L"lblStoryline";
-			this->lblStoryline->Padding = System::Windows::Forms::Padding(50, 0, 50, 0);
-			this->lblStoryline->Size = System::Drawing::Size(879, 543);
+			this->lblStoryline->Padding = System::Windows::Forms::Padding(75, 0, 75, 0);
+			this->lblStoryline->Size = System::Drawing::Size(1318, 835);
 			this->lblStoryline->TabIndex = 4;
 			this->lblStoryline->Text = L"(Story line)";
 			this->lblStoryline->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
@@ -146,8 +150,9 @@ namespace ExtinctionProtocol {
 			this->pbxLevel->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->pbxLevel->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxLevel.Image")));
 			this->pbxLevel->Location = System::Drawing::Point(0, 0);
+			this->pbxLevel->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
 			this->pbxLevel->Name = L"pbxLevel";
-			this->pbxLevel->Size = System::Drawing::Size(887, 597);
+			this->pbxLevel->Size = System::Drawing::Size(1330, 918);
 			this->pbxLevel->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
 			this->pbxLevel->TabIndex = 5;
 			this->pbxLevel->TabStop = false;
@@ -167,9 +172,10 @@ namespace ExtinctionProtocol {
 			this->panel1->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"panel1.BackgroundImage")));
 			this->panel1->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->panel1->Controls->Add(this->lblStoryline);
-			this->panel1->Location = System::Drawing::Point(-6, 170);
+			this->panel1->Location = System::Drawing::Point(-9, 262);
+			this->panel1->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
 			this->panel1->Name = L"panel1";
-			this->panel1->Size = System::Drawing::Size(900, 557);
+			this->panel1->Size = System::Drawing::Size(1350, 857);
 			this->panel1->TabIndex = 7;
 			// 
 			// pnlLevelsback
@@ -179,24 +185,26 @@ namespace ExtinctionProtocol {
 			this->pnlLevelsback->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pnlLevelsback.BackgroundImage")));
 			this->pnlLevelsback->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->pnlLevelsback->Controls->Add(this->lblLevel);
-			this->pnlLevelsback->Location = System::Drawing::Point(369, 65);
+			this->pnlLevelsback->Location = System::Drawing::Point(554, 100);
+			this->pnlLevelsback->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
 			this->pnlLevelsback->Name = L"pnlLevelsback";
-			this->pnlLevelsback->Size = System::Drawing::Size(149, 61);
+			this->pnlLevelsback->Size = System::Drawing::Size(224, 94);
 			this->pnlLevelsback->TabIndex = 6;
 			// 
 			// LevelForm
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+			this->AutoScaleDimensions = System::Drawing::SizeF(9, 20);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::White;
 			this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
-			this->ClientSize = System::Drawing::Size(887, 597);
+			this->ClientSize = System::Drawing::Size(1330, 918);
 			this->Controls->Add(this->pnlLevelsback);
 			this->Controls->Add(this->panel1);
 			this->Controls->Add(this->button1);
 			this->Controls->Add(this->pbxLevel);
 			this->DoubleBuffered = true;
 			this->ForeColor = System::Drawing::SystemColors::ControlText;
+			this->Margin = System::Windows::Forms::Padding(4, 5, 4, 5);
 			this->Name = L"LevelForm";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"Level";
@@ -306,5 +314,7 @@ namespace ExtinctionProtocol {
 	}
 	private: System::Void lblStoryline_Click(System::Object^ sender, System::EventArgs^ e) {
 	}
-	};
+	private: System::Void lblLevel_Click(System::Object^ sender, System::EventArgs^ e) {
+	}
+};
 }

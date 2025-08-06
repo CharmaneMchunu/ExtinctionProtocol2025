@@ -55,7 +55,7 @@ Question que7 = Question("Which crew member is MOST important for survival in de
 
 Option opt25 = Option("True", "Images/Lv3 Question 5 A.png", true);
 Option opt26 = Option("False", "Images/Lv3 Question 5 B.png", false);
-Question que8 = Question("Taking a scientist who can find resources on other planets will be beneficial.", "Images/scientist1.jpg", { opt25, opt26 }, "TF");
+Question que8 = Question("Taking a scientist who can find resources on other planets will be beneficial.", "Images/Scien.jpg", { opt25, opt26 }, "TF");
 
 //level 2 questions
 
@@ -95,10 +95,10 @@ Option opt51 = Option("Shut down non-essential systems", "Images/Lv1 Question 6 
 Option opt52 = Option("Keep all systems running", "Images/Lv1 Question 6 B.png", false);
 Option opt53 = Option("Use emergency power", "Images/Lv1 Question 6 A.png", false);
 Option opt54 = Option("Broadcast distress signals", "Images/Lv1 Question 6 B.png", false);
-Question que16 = Question("What is the best way to conserve power when stranded in deep space?", "Images/Lv3 Question 3.png", { opt51, opt52, opt53, opt54 }, "M");
+Question que16 = Question("What is the best way to conserve power when stranded in deep space?", "Images/Lv2 PowerSaving.png", { opt51, opt52, opt53, opt54 }, "M");
 
-Option opt47 = Option("You Captain", "Images/Lv1 Question 5 A.png", true);
-Option opt48 = Option("The last remaining crew member", "Images/Lv1 Question 5 B.png", false);
+Option opt47 = Option("You Captain", "Images/Lv1 Question 5 A.png", false);
+Option opt48 = Option("The last remaining crew members", "Images/Lv1 Question 5 B.png", true);
 Option opt49 = Option("Everyone", "Images/Lv1 Question 5 A.png", false);
 Option opt50 = Option("Nobody", "Images/Lv1 Question 5 B.png", false);
 Question que15 = Question("Who should be the last survivor to reach the planet?", "Images/last survivor.jpg", { opt47, opt48, opt49, opt50 }, "M");
@@ -123,7 +123,7 @@ Question que18 = Question("Encrypted Code: \"83 70 68 76\" \n Key: -1", "Images/
 
 Option opt63 = Option("True", "Images/lvl3Q1.jpg", true);
 Option opt64 = Option("False", "Images/lvl3Q1.jpg", false);
-Question que19 = Question("A logical inconsistency:If all humans need oxygen to survive,and Captain Maren doesn’t need oxygen,then Captain Maren is not human.", "Images/lvl3Q1.jpg", { opt63,opt64 }, "M");
+Question que19 = Question("A logical inconsistency:If all humans need oxygen to survive,and Captain doesn’t need oxygen,then Captain is not human.", "Images/lvl3Q1.jpg", { opt63,opt64 }, "M");
 
 Option opt67 = Option("17", "Images/lvl3Q2.jpg", false);
 Option opt68 = Option("19", "Images/lvl3Q2.jpg", false);
@@ -172,7 +172,7 @@ Question que27 = Question("Choose the correct sequence based on previous logic s
 
 
 Level lev1 = Level("MISSION 1: OPERATION ESCAPE\n"
-    "It's the year 2098 and Earth is dying. The skies are red, the oceans are boiling, and the cities are in ruins. The last survivors rush towards the EX-7 Arkship, humanity's only chance of survival. Alert, Alert! \"Captain, we have a problem! The spaceship is not ready! The fuel reserves are unstable, the oxygen supply is low, and we don't have enough space for everyone!\" You, Captain Juno Vox, are the only person skilled enough to pilot the EX-7 Arkship and must make quick life-or-death decisions.\n\n"
+    "It's the year 2098 and Earth is dying. The skies are red, the oceans are boiling, and the cities are in ruins. The last survivors rush towards the EX-7 Arkship, humanity's only chance of survival. Alert, Alert! \"Captain, we have a problem! The spaceship is not ready! The fuel reserves are unstable, the oxygen supply is low, and we don't have enough space for everyone!\" You, Captain, are the only person skilled enough to pilot the EX-7 Arkship and must make quick life-or-death decisions.\n\n"
     "Your Mission is to Collect essential resources for the journey by answering critical questions.\n\n"
     "Gameplay:\n"
     "- Answer questions correctly to gain fuel.\n"
@@ -193,7 +193,9 @@ Level lev3 = Level(" You have landed on planet Zuplidon with your crew. The decr
     "THERE IS NO TURNING BACK...\n\n", { que19, que20, que21, que22, que23, que24, que25,que26, que27 });
 
 
-Level Conclusion = Level("Write your conclusion here....", {});
+Level Conclusion = Level("The Trial is complete.\n"
+    "You have proven the clarity of your mind and the strength of your unity.\n"
+    "Welcome to Zuplidon.\n", {});
 Level chapters[4] = { lev1, lev2, lev3, Conclusion }; // Initializers levels into an array
 
 
@@ -215,7 +217,12 @@ void loadNextLevel() {
 
         LevelForm^ secondForm = gcnew LevelForm();
         string scurlevel = "Level " + std::to_string(currLevel + 1);
+        if (currLevel == 3) {
 
+			scurlevel = "END!";  
+
+        }
+  
         secondForm->BackgroundImage = Image::FromFile("Images/Level " + (currLevel + 1) + ".png");
         secondForm->pbxLevel->Image = Image::FromFile("Images/Level " + (currLevel + 1) + ".png"); // Changes levelform background image to correspond to levels theme image
         secondForm->lblLevel->Text = gcnew System::String(scurlevel.c_str());
